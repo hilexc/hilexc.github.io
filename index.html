@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<script>
+/* 기본 화면 모드는 라이트 — 첫 페인트 전에 적용해 깜빡임 없이 시작 */
+document.documentElement.setAttribute('data-theme','light');
+</script>
+<link rel="icon" href="data:,">
+<title>김철 — UX/UI 디자이너 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;
+  --bg:#f4f4f1; --ink:#111113; --sub:#5c5c60; --faint:#9a9aa0;
+  --line:#dededa; --card:#fff; --blue:#0f3fe1; --green:#d2f304;
+  --nav:rgba(244,244,241,.86); --inv:#111113; --inv-ink:#f4f4f1;
+  --section-gap:240px; /* 모든 섹션 사이 간격 — 하나의 리듬으로 통일 */
+}
+:root[data-theme="dark"]{color-scheme:dark;
+  --bg:#101012; --ink:#f2f2ef; --sub:#b9b9be; --faint:#7c7c83;
+  --line:#2a2a2e; --card:#1a1a1d; --blue:#7d97ff; --green:#d2f304;
+  --nav:rgba(16,16,18,.86); --inv:#f2f2ef; --inv-ink:#111113;
+}
+*{box-sizing:border-box}
+/* 모든 포커스 표시 제거 — 'Figma에서 보기' 링크 포함, 브라우저 기본 아웃라인까지 */
+*:focus,*:focus-visible{outline:none!important}
+::-moz-focus-inner{border:0}
+html{scroll-behavior:smooth;background:var(--bg);transition:background .3s;scrollbar-gutter:stable}
+/* 팝업이 열려 있는 동안 배경(메인 화면) 스크롤 잠금 — 모바일에서도 동작하도록 body를 고정 */
+html.scroll-locked{overflow:hidden;overscroll-behavior:none}
+html.scroll-locked body{overflow:hidden;overscroll-behavior:none;position:fixed;left:0;right:0;width:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:36px}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+::selection{background:var(--green);color:#111}
+header{position:fixed;inset:0 0 auto;z-index:50;background:var(--nav);
+  padding-top:max(env(safe-area-inset-top,0px),0px);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+/* 로고 — 심플 버전과 같은 이름 표기: 김철 볼드 + KIM CHUL */
+.logo{font-size:15px;font-weight:500;color:var(--sub);display:flex;align-items:center;gap:6px;min-height:36px;white-space:nowrap}
+.logo b{color:var(--ink);font-weight:600}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:15px;font-weight:600;padding:8px 2px;border-bottom:2px solid var(--ink)}
+.nav-links a:hover{color:var(--blue);border-color:var(--blue)}
+.theme-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;
+  border:1.5px solid var(--line);background:var(--card);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.theme-btn:active{border-color:var(--blue)}
+.chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-toggle .sun{display:none}
+[data-theme="dark"] .theme-toggle .sun{display:block}
+[data-theme="dark"] .theme-toggle .moon{display:none}
+.theme-btn svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.anno{position:relative;display:inline-block;white-space:nowrap;padding:0 .07em;margin:0 -.07em}
+.anno>svg{position:absolute;pointer-events:none;overflow:visible}
+.anno.circle>svg{left:-4%;top:-9%;width:108%;height:118%}
+.anno.under>svg{left:-1%;bottom:-.16em;width:102%;height:.24em}
+.anno path{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;
+  stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease .15s}
+.anno.under path{stroke-width:7}
+.in .anno path,.anno.in path{stroke-dashoffset:0}
+.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase;margin:0 0 22px}
+h2.big{font-size:clamp(38px,5.4vw,68px);line-height:1.16;letter-spacing:-.035em;font-weight:800;margin:0}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .anno path,  html{scroll-behavior:auto}
+}
+.hero{padding:168px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,6.6vw,88px);line-height:1.14;letter-spacing:-.04em;font-weight:800;margin:0}
+.hero-sub{margin:44px 0 0;font-size:18px;line-height:1.7;color:var(--sub);max-width:560px;word-break:keep-all}
+.hero-sub b{color:var(--ink)}
+.hero-cta{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;
+  font-size:15px;font-weight:700;border:1.5px solid var(--ink);transition:.2s}
+.pill.solid{background:var(--ink);color:var(--bg)}
+.pill:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.hero-visual{position:relative}
+.shot-stack{position:relative;aspect-ratio:4/3.1}
+.shot-stack figure{position:absolute;inset:0;margin:0;border-radius:18px;overflow:hidden;
+  border:1px solid var(--line);background:var(--card);opacity:0;transform:rotate(1.6deg) translateY(10px);
+  transition:opacity .8s ease,transform .8s ease;box-shadow:0 24px 60px rgba(0,0,0,.13)}
+.shot-stack figure.on{opacity:1;transform:rotate(-1.2deg)}
+.shot-stack img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot-cap{margin-top:18px;font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:12px}
+.shot-cap b{color:var(--ink)}
+.hand-note{position:absolute;z-index:2;top:-64px;right:6px;transform:rotate(4deg);
+  font-size:15px;font-weight:700;color:var(--blue);text-align:center}
+.hand-note svg{width:44px;height:52px;display:block;margin:2px auto 0;overflow:visible}
+.hand-note path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);margin-top:84px}
+.metric{padding:34px 26px;border-left:1px solid var(--line)}
+.metric:first-child{border-left:0;padding-left:0}
+.metric .num{font-size:clamp(38px,4.4vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.metric .num sup{font-size:.42em;color:var(--blue);font-weight:800}
+.metric .lab{margin-top:10px;font-size:14px;color:var(--sub);line-height:1.5;word-break:keep-all}
+/* 섹션 간격: section 단독 선택자는 .wrap{padding:0 32px}의 클래스 명시도에 밀려
+   padding-top이 0으로 덮였다(여백이 실제로는 없었던 원인). section.wrap으로
+   명시도를 높이고, 앵커 이동 시 제목이 고정 헤더 아래에 오도록 scroll-margin을 둔다. */
+section.wrap{margin-top:var(--section-gap);scroll-margin-top:104px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:76px}
+.principle .p-icon{height:52px}
+.principle .p-icon svg{width:52px;height:44px;overflow:visible}
+.principle .p-icon path,.principle .p-icon circle{fill:none;stroke:var(--blue);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.principle .p-no{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--sub);margin:20px 0 12px}
+.principle h3{font-size:22px;letter-spacing:-.02em;margin:0 0 12px;word-break:keep-all}
+.principle p{margin:0;font-size:16px;line-height:1.75;color:var(--sub);word-break:keep-all}
+.statement{margin-top:200px;font-size:clamp(32px,4.4vw,56px);line-height:1.3;
+  letter-spacing:-.03em;font-weight:400;word-break:keep-all}
+.more-link{display:flex;justify-content:flex-end;margin-top:56px}
+.more-link a{font-size:16px;font-weight:700;padding:10px 2px}
+.more-link a:hover{color:var(--blue)}
+.arrow{display:inline-block;transition:transform .2s}
+a:hover .arrow,button:hover .arrow{transform:translateX(4px)}
+.feat{margin-top:90px;display:flex;flex-direction:column;gap:130px}
+.feat-item{display:grid;grid-template-columns:1fr 1.35fr;gap:64px;align-items:center;text-align:left;width:100%;padding:0}
+.feat-item.flip{grid-template-columns:1.35fr 1fr}
+.feat-item.flip .feat-txt{order:2}
+.feat-item.flip .feat-media{order:1}
+.feat-badge{display:inline-flex;align-items:center;gap:7px;background:#0d1322;color:#fff;
+  font-size:12.5px;font-weight:800;padding:7px 13px;border-radius:999px;margin-bottom:20px}
+.feat-badge .spark{background:linear-gradient(90deg,var(--green),#5b83ff,var(--green));
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sparkflow 5s linear infinite}
+@keyframes sparkflow{to{background-position:200% 0}}
+.feat-txt h3{font-size:clamp(34px,4vw,54px);letter-spacing:-.035em;line-height:1.12;margin:0;transition:color .2s}
+.feat-item:hover h3{color:var(--blue)}
+.feat-txt .f-sub{font-size:19px;color:var(--sub);margin:16px 0 0;line-height:1.6;word-break:keep-all}
+.feat-txt .f-meta{font-size:14px;color:var(--faint);margin:18px 0 0;font-weight:600}
+.feat-txt .f-go{display:inline-block;margin-top:28px;font-size:16px;font-weight:700}
+.feat-media{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  background:var(--card);aspect-ratio:16/10.4}
+.feat-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;
+  transition:opacity .55s ease,transform .8s ease}
+.feat-media img.alt{opacity:0}
+.feat-item:hover .feat-media img.alt{opacity:1}
+.feat-item:hover .feat-media img{transform:scale(1.025)}
+.work-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.work-head h2{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.035em;margin:0;font-weight:800}
+.work-head h2 sup{font-size:.38em;color:var(--blue);font-weight:800;letter-spacing:0}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:44px}
+.filter{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);
+  font-size:14.5px;font-weight:700;color:var(--sub);transition:.2s;min-height:40px}
+.filter sup{color:var(--blue);font-size:11px;margin-left:3px}
+.filter:hover{border-color:var(--ink);color:var(--ink)}
+.filter.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filter.on sup{color:var(--green)}
+.rows{margin-top:26px;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:56px 1.1fr 1.4fr 64px;align-items:center;gap:20px;
+  width:100%;text-align:left;padding:30px 6px;border-bottom:1px solid var(--line);transition:background .2s}
+.row:hover{background:var(--card)}
+.row .r-ico{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);display:grid;place-items:center;font-weight:800;font-size:17px;overflow:hidden}
+.row .r-ico img{width:100%;height:100%;object-fit:cover;object-position:top}
+.row .r-name{font-size:clamp(20px,2.4vw,27px);font-weight:800;letter-spacing:-.025em;transition:color .2s}
+.row:hover .r-name{color:var(--blue)}
+.row .r-name .ai-tag{font-size:11px;vertical-align:super;color:var(--blue);font-weight:800;margin-left:5px}
+.row .r-desc{font-size:15.5px;color:var(--sub);line-height:1.55;word-break:keep-all}
+.row .r-arrow{justify-self:end;font-size:38px;font-weight:300;line-height:1;transition:.2s}
+.row:hover .r-arrow{color:var(--blue);transform:translateX(6px)}
+.row.hide{display:none}
+.philosophy{background:var(--inv);color:var(--inv-ink);border-radius:28px;
+  padding:clamp(44px,6vw,84px);margin-top:70px}
+.philosophy .eyebrow{color:var(--green)}
+[data-theme="dark"] .philosophy .eyebrow{color:var(--blue)}
+.philosophy h3{font-size:clamp(30px,4.2vw,52px);line-height:1.3;letter-spacing:-.03em;margin:0;word-break:keep-all}
+.philosophy h3 .hl{background:var(--green);color:#111;padding:0 .14em;border-radius:6px}
+.philosophy p{margin:30px 0 0;font-size:17px;line-height:1.85;opacity:.78;max-width:760px;word-break:keep-all}
+.exp{margin-top:90px;border-top:1px solid var(--line)}
+.exp-row{border-bottom:1px solid var(--line)}
+.exp-head{display:grid;grid-template-columns:210px 104px 1fr 40px;gap:28px;align-items:start;
+  width:100%;text-align:left;padding:30px 6px}
+.exp-row .e-when{font-size:14.5px;font-weight:700;color:var(--sub);padding-top:5px}
+/* 회사 로고 — 전부 흑백 단색, 하얏트 로고 크기를 기준으로 형태별 상한을 나눠
+   가로형·정사각형·세로형 로고의 차지 면적이 비슷하게 보이도록 맞춤 */
+.exp-row .e-logo{display:flex;align-items:center;justify-content:flex-start;height:48px}
+.exp-row .e-logo img{max-width:96px;max-height:40px;width:auto;height:auto;object-fit:contain}
+.exp-row .e-logo img.is-wide{max-width:96px;max-height:32px}
+.exp-row .e-logo img.is-square{max-width:52px;max-height:38px}
+.exp-row .e-logo img.is-tall{max-width:52px;max-height:48px}
+[data-theme="dark"] .exp-row .e-logo img{filter:invert(1)}
+.exp-row .e-co{font-size:21px;font-weight:800;letter-spacing:-.02em;transition:color .2s}
+.exp-head:hover .e-co,.exp-row.open .e-co{color:var(--blue)}
+.exp-row .e-co .free{font-size:11px;font-weight:800;background:#000;color:#fff;
+  padding:3px 9px;border-radius:999px;vertical-align:3px;margin-left:7px}
+[data-theme="dark"] .exp-row .e-co .free{background:#fff;color:#000}
+.exp-row .e-role{display:block;font-size:14px;color:var(--blue);font-weight:700;margin-top:6px}
+.exp-row .e-plus{font-size:30px;font-weight:300;line-height:1;justify-self:end;transition:transform .3s}
+.exp-row.open .e-plus{transform:rotate(45deg);color:var(--blue)}
+.exp-row .e-body{display:grid;grid-template-rows:0fr;visibility:hidden;
+  transition:grid-template-rows .35s ease,visibility 0s .35s}
+.exp-row.open .e-body{grid-template-rows:1fr;visibility:visible;
+  transition:grid-template-rows .35s ease}
+.exp-row .e-body-inner{overflow:hidden;min-height:0}
+.exp-row .e-desc{font-size:15.5px;line-height:1.75;color:var(--sub);word-break:keep-all;
+  max-width:760px;margin:0;padding:0 6px 32px 244px}
+
+.hero-now{display:flex;gap:10px;align-items:flex-start;margin:26px 0 0;font-size:15.5px;
+  font-weight:600;line-height:1.65;color:var(--ink);max-width:560px;word-break:keep-all}
+.now-dot{flex:none;width:10px;height:10px;border-radius:3px;background:var(--green);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);margin-top:7px}
+.strengths{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.strength{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:30px 24px 28px}
+.strength-icon{display:block;width:42px;height:42px;margin-bottom:18px}
+.strength:nth-child(odd) .strength-icon{--si:var(--green)}
+.strength:nth-child(even) .strength-icon{--si:var(--blue)}
+.strength h3{font-size:17.5px;font-weight:800;letter-spacing:-.02em;margin:0 0 10px}
+.strength p{margin:0;font-size:14px;line-height:1.7;color:var(--sub);word-break:keep-all}
+.strength-icon .si-main{fill:var(--si)}
+.strength-icon .si-soft{fill:var(--si);fill-opacity:.26}
+.strength-icon .si-cut{fill:var(--card)}
+.strength-icon .si-dot{fill:none;stroke:var(--si);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 5}
+.exp-row .e-detail{padding:2px 6px 38px 244px;max-width:980px}
+.exp-row .e-sub{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;word-break:keep-all}
+.exp-row .e-meta{font-size:13.5px;font-weight:700;color:var(--blue);margin:0 0 16px;word-break:keep-all}
+.exp-row .e-desc{font-size:15.5px;line-height:1.75;color:var(--sub);word-break:keep-all;max-width:760px;margin:0 0 12px;padding:0}
+.e-points{margin:18px 0 0;padding:0;list-style:none;max-width:760px}
+.e-points li{position:relative;padding:9px 0 9px 28px;border-bottom:1px solid var(--line);
+  font-size:15px;line-height:1.6;word-break:keep-all}
+.e-points li::before{content:"";position:absolute;left:2px;top:17px;width:13px;height:5px;
+  border-radius:3px;background:var(--green);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.e-duties{margin-top:30px;max-width:820px}
+.e-duties h4{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--blue);margin:0 0 6px}
+.e-duties h4 span{color:var(--faint);letter-spacing:0;margin-left:8px}
+.e-section h5{font-size:15.5px;font-weight:800;letter-spacing:-.01em;margin:22px 0 2px}
+.e-duty{padding:14px 0 4px;border-bottom:1px solid var(--line)}
+.e-duty-t{font-size:15.5px;font-weight:700;margin:0;word-break:keep-all}
+.e-duty-link{margin-left:10px;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+.e-duty-link:hover{text-decoration:underline;text-underline-offset:3px}
+.e-duty ul,.e-history{margin:8px 0 10px;padding:0;list-style:none}
+.e-duty li,.e-history li{position:relative;padding:4px 0 4px 18px;font-size:14.5px;
+  line-height:1.65;color:var(--sub);word-break:keep-all}
+.e-duty li::before,.e-history li::before{content:"";position:absolute;left:2px;top:13px;
+  width:6px;height:6px;border-radius:2px;background:var(--faint)}
+.contact-lead{margin:44px 0 0;font-size:17px;line-height:1.75;color:var(--sub);
+  max-width:640px;word-break:keep-all}
+.f-ds{color:var(--faint);font-size:12.5px}
+.gallery .g-frame{display:block;width:100%;padding:0;cursor:zoom-in;text-align:left}
+/* 이미지 뷰어 — 전체화면 라이트박스: 확대·축소, 드래그 이동, 좌우 스와이프로 이전/다음 */
+dialog#lightbox{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;
+  background:#0b0b0e;color:#f4f4f1;overflow:hidden;overscroll-behavior:contain}
+dialog#lightbox::backdrop{background:#0b0b0e}
+.lb-stage{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;cursor:zoom-in;
+  touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.lb-stage.zoomed{cursor:grab}
+.lb-stage.dragging{cursor:grabbing}
+/* 그리드 중앙 정렬은 화면보다 긴 이미지에서 행 높이가 내용만큼 커져 위치가 밀리므로,
+   절대 위치 + translate(-50%,-50%)로 항상 화면 중심에 고정한다 */
+#lbImg{position:absolute;left:50%;top:50%;max-width:none;border-radius:6px;
+  box-shadow:0 24px 80px rgba(0,0,0,.55);pointer-events:none;
+  transform-origin:center;will-change:transform;-webkit-user-drag:none}
+#lbImg.anim{transition:transform .3s cubic-bezier(.22,.61,.36,1),opacity .3s ease}
+.lb-bar{position:absolute;left:0;right:0;z-index:3;display:flex;align-items:center;gap:10px;
+  padding:14px 16px;transition:opacity .25s ease}
+.lb-top{top:0;padding-top:calc(14px + env(safe-area-inset-top,0px));
+  background:linear-gradient(rgba(11,11,14,.72),rgba(11,11,14,0))}
+.lb-bottom{bottom:0;padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:linear-gradient(rgba(11,11,14,0),rgba(11,11,14,.78))}
+dialog#lightbox.chrome-off .lb-bar,dialog#lightbox.chrome-off .lb-nav{opacity:0;pointer-events:none}
+.lb-count{margin:0 auto 0 4px;font-size:14px;font-weight:700;letter-spacing:.06em;
+  color:rgba(244,244,241,.92);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.lb-count b{color:var(--green);font-weight:800}
+.lb-btn{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;
+  border:1px solid rgba(244,244,241,.22);background:rgba(20,20,24,.55);color:#f4f4f1;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  transition:border-color .2s,background .2s,opacity .25s;-webkit-tap-highlight-color:transparent}
+.lb-btn:hover{border-color:var(--green)}
+.lb-btn:active{background:rgba(210,243,4,.18)}
+.lb-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
+.lb-btn .ic-compress{display:none}
+dialog#lightbox.is-fs .lb-btn .ic-expand{display:none}
+dialog#lightbox.is-fs .lb-btn .ic-compress{display:block}
+.lb-zoom{display:flex;align-items:center;gap:2px;padding:2px;border-radius:999px;
+  border:1px solid rgba(244,244,241,.22);background:rgba(20,20,24,.55);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lb-zoom .lb-btn{width:40px;height:40px;border:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.lb-zoom-pct{min-width:58px;height:40px;padding:0 4px;border-radius:999px;font-size:13.5px;
+  font-weight:700;color:#f4f4f1;font-variant-numeric:tabular-nums}
+.lb-zoom-pct:hover{color:var(--green)}
+#lbCap{margin:0;max-width:880px;font-size:14px;line-height:1.6;color:rgba(244,244,241,.92);
+  word-break:keep-all;text-shadow:0 1px 8px rgba(0,0,0,.7)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:48px;height:48px}
+.lb-prev{left:16px}
+.lb-next{right:16px}
+.lb-nav[disabled]{opacity:.28;pointer-events:none}
+.lb-hint{position:absolute;left:50%;top:calc(78px + env(safe-area-inset-top,0px));z-index:3;margin:0;
+  transform:translate(-50%,-6px);padding:9px 16px;border-radius:999px;white-space:nowrap;
+  border:1px solid rgba(244,244,241,.18);background:rgba(20,20,24,.6);color:rgba(244,244,241,.9);
+  font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+.lb-hint.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){
+  .lb-nav{width:44px;height:44px}
+  .lb-prev{left:10px}
+  .lb-next{right:10px}
+  .lb-bar{padding-left:12px;padding-right:12px;gap:8px}
+  .lb-zoom-pct{min-width:50px}
+  #lbCap{font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  #lbImg.anim,.lb-bar,.lb-btn,.lb-hint{transition:none}
+}
+@media (max-width:900px){
+  .strengths{grid-template-columns:1fr 1fr}
+  .exp-row .e-detail{padding:2px 2px 30px}
+}
+@media (max-width:480px){.strengths{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  .exp-row .e-body,.exp-row.open .e-body,.exp-row .e-plus{transition:none}
+}
+/* Skills — 심플 버전 레이아웃: 테두리 없이 로고·이름·설명 세로 배치 */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:44px 48px;margin-top:56px}
+.skill .skill-logo{display:block;width:42px;height:42px;object-fit:contain;margin-bottom:14px}
+.skill h3{font-size:17px;font-weight:650;letter-spacing:-.01em;color:var(--ink);line-height:1.4;margin:0 0 6px}
+.skill p{margin:0;font-size:14px;line-height:1.6;color:var(--sub);word-break:keep-all}
+.notes{margin-top:64px;border-top:1px solid var(--line)}
+.note{border-bottom:1px solid var(--line)}
+.note button{width:100%;display:grid;grid-template-columns:64px 1fr 40px;gap:18px;align-items:center;
+  text-align:left;padding:32px 6px}
+.note .n-no{font-size:14px;font-weight:800;color:var(--blue)}
+.note h3{font-size:clamp(20px,2.6vw,28px);letter-spacing:-.025em;margin:0;word-break:keep-all}
+.note .n-plus{font-size:30px;font-weight:300;justify-self:end;transition:transform .3s}
+.note.open .n-plus{transform:rotate(45deg);color:var(--blue)}
+.note .n-body{display:none;padding:0 6px 36px 82px;font-size:16px;line-height:1.85;color:var(--sub);max-width:840px;word-break:keep-all}
+.note.open .n-body{display:block}
+.contact-mail{display:inline-block;margin-top:52px;font-size:clamp(27px,5.6vw,61px);font-weight:500;
+  letter-spacing:-.035em;color:var(--blue);word-break:break-all;padding:6px 0}
+.copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);
+  border-radius:999px;padding:11px 20px;font-size:14.5px;font-weight:700;background:var(--card);transition:.2s}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.send-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);
+  border:1.5px solid var(--ink);
+  font-size:14.5px;font-weight:700;padding:11px 20px;border-radius:999px;transition:.2s}
+.send-btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+footer{margin-top:var(--section-gap);border-top:1px solid var(--line);padding:44px 0 60px}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.foot .f-copy{font-size:14px;color:var(--sub)}
+.foot nav{display:flex;gap:26px}
+.foot nav a{font-size:14.5px;font-weight:700;padding:8px 2px}
+.foot nav a:hover{color:var(--blue)}
+.f-update{display:inline-flex;align-items:center;gap:9px;margin:0;padding:8px 14px;
+  border:1.5px solid var(--line);border-radius:999px;background:var(--card);
+  font-size:13.5px;font-weight:700;color:var(--sub);white-space:nowrap}
+.update-dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 1px rgba(17,17,19,.55);animation:update-blink 1.8s ease-in-out infinite}
+@keyframes update-blink{
+  0%,100%{opacity:1;box-shadow:0 0 0 1px rgba(17,17,19,.55),0 0 0 0 rgba(210,243,4,.55)}
+  50%{opacity:.45;box-shadow:0 0 0 1px rgba(17,17,19,.55),0 0 0 6px rgba(210,243,4,0)}
+}
+.back-top{position:fixed;right:24px;z-index:60;width:48px;height:48px;border-radius:50%;
+  bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:none;place-items:center;border:1.5px solid var(--line);background:var(--card);
+  box-shadow:0 10px 28px rgba(0,0,0,.14);
+  transition:transform .25s ease,background .2s ease,border-color .2s ease;
+  -webkit-tap-highlight-color:transparent}
+.back-top.show{display:grid;animation:back-top-in .25s ease}
+@keyframes back-top-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.back-top svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s ease}
+.back-top:hover{background:var(--blue);border-color:var(--blue);transform:translateY(-2px)}
+.back-top:hover svg{stroke:#fff}
+.back-top:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){
+  .update-dot{animation:none}
+  .back-top{transition:none;animation:none}
+}
+dialog#case{border:0;padding:0;background:var(--bg);color:var(--ink);overscroll-behavior:contain;
+  width:min(1020px,calc(100vw - 28px));max-height:calc(100dvh - 36px);border-radius:24px;overflow:hidden}
+dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
+.dlg-head{position:sticky;top:0;z-index:3;background:var(--bg);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:22px 34px;border-bottom:1px solid var(--line)}
+.dlg-head .d-title{font-size:21px;font-weight:800;letter-spacing:-.02em}
+.dlg-head .d-actions{display:flex;gap:10px;align-items:center}
+.figma-link{font-size:14px;font-weight:700;color:var(--blue);padding:9px 4px;white-space:nowrap}
+.dlg-close{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);
+  display:grid;place-items:center;font-size:19px;flex:none}
+.dlg-close:hover{border-color:var(--ink)}
+.dlg-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  max-height:calc(100dvh - 130px);padding:44px 34px 60px}
+.dlg-body h2{font-size:clamp(32px,4.6vw,52px);letter-spacing:-.035em;line-height:1.18;margin:0;word-break:keep-all}
+.d-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.d-meta span{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--sub)}
+.d-meta span.ai{background:#0d1322;border-color:#0d1322;color:#fff}
+.d-meta span.ai i{font-style:normal;background:linear-gradient(90deg,var(--green),#5b83ff,var(--green));
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:sparkflow 5s linear infinite}
+.team{margin-top:48px;border-top:1px solid var(--line);padding-top:34px}
+.team .t-lab{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--sub);margin-bottom:22px}
+.team-row{display:flex;align-items:center;flex-wrap:wrap;row-gap:16px}
+.member{display:flex;align-items:center}
+.avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none;
+  overflow:hidden;background:#eaeaea;border:2px solid var(--ink)}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar.ai{background:#0d1322;margin-left:-14px}
+.avatar.ai img{width:32px;height:32px;object-fit:contain}
+.member .m-text{margin-left:22px}
+.member .m-name{font-size:16.5px;font-weight:800}
+.member .m-role{font-size:13.5px;color:var(--sub);margin-top:2px;word-break:keep-all}
+.team-plus{font-size:22px;color:var(--faint);margin:0 22px;font-weight:300}
+.team-note{margin-top:20px;font-size:15px;line-height:1.75;color:var(--sub);word-break:keep-all}
+.cpis{display:grid;grid-template-columns:1fr 1fr;margin-top:52px;border-top:1px solid var(--line)}
+.cpi{padding:30px 28px 30px 0;border-bottom:1px solid var(--line)}
+.cpi:nth-child(even){padding-left:28px;border-left:1px solid var(--line)}
+.cpi .c-lab{font-size:12.5px;font-weight:800;letter-spacing:.13em;color:var(--blue);margin-bottom:12px}
+.cpi p{margin:0;font-size:16.5px;line-height:1.7;word-break:keep-all}
+.d-desc{margin-top:44px;font-size:17px;line-height:1.85;color:var(--sub);word-break:keep-all}
+.d-points{margin:30px 0 0;padding:0;list-style:none}
+.d-points li{position:relative;padding:13px 0 13px 30px;border-bottom:1px solid var(--line);
+  font-size:15.5px;line-height:1.65;word-break:keep-all}
+.d-points li::before{content:"";position:absolute;left:2px;top:21px;width:14px;height:5px;
+  border-radius:3px;background:var(--green);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.gallery{margin-top:54px;display:flex;flex-direction:column;gap:44px}
+.gallery figure{margin:0}
+.gallery .g-frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card)}
+.gallery img{width:100%}
+/* 모바일 화면은 가로 전체로 늘리지 않고 실제 모바일 비율 너비로 가운데 정렬 */
+.gallery figure.is-mobile{width:100%;max-width:420px;margin:0 auto}
+/* 아주 긴 전체 페이지(72타임)는 모바일 브라우저 이미지 높이 한계(8192px)를 넘지 않게
+   조각으로 나눠 이음매 없이 한 페이지처럼 이어 붙인다 */
+.gallery figure.slice-mid,.gallery figure.slice-last{margin-top:-44px}
+.gallery figure.slice-first .g-frame{border-radius:16px 16px 0 0;border-bottom:0}
+.gallery figure.slice-mid .g-frame{border-radius:0;border-top:0;border-bottom:0}
+.gallery figure.slice-last .g-frame{border-radius:0 0 16px 16px;border-top:0}
+.gallery figure.is-mobile figcaption{text-align:center}
+.gallery figcaption{margin-top:14px;font-size:14px;color:var(--sub);line-height:1.6;word-break:keep-all}
+.next-btn{margin-top:64px;width:100%;display:flex;justify-content:space-between;align-items:center;
+  border-top:1px solid var(--line);padding:34px 4px 6px;text-align:left}
+.next-btn .n-lab{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--sub)}
+.next-btn .n-name{font-size:clamp(24px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;margin-top:8px}
+.next-btn:hover .n-name{color:var(--blue)}
+.next-btn .n-arrow{font-size:42px;font-weight:300}
+.toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-16px);z-index:90;
+  background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:700;line-height:1.5;
+  max-width:min(92vw,560px);text-align:center;word-break:keep-all;
+  padding:14px 24px;border-radius:999px;opacity:0;pointer-events:none;transition:.3s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){
+  :root{--section-gap:150px}
+  .wrap{padding:0 20px}
+  .nav-links{gap:18px}
+  .nav-links a{font-size:14px}
+  .hero{padding-top:124px}
+  .hero-grid{grid-template-columns:1fr;gap:70px}
+  .hand-note{top:-58px}
+  .metrics{grid-template-columns:1fr 1fr;margin-top:64px}
+  .metric{padding:26px 18px}
+  .metric:nth-child(odd){border-left:0;padding-left:0}
+  .metric:nth-child(n+3){border-top:1px solid var(--line)}
+  .principles{grid-template-columns:1fr;gap:48px;margin-top:56px}
+  .statement{margin-top:130px}
+  .feat{gap:84px;margin-top:64px}
+  .feat-item,.feat-item.flip{grid-template-columns:1fr;gap:26px}
+  .feat-item.flip .feat-txt{order:1}
+  .feat-item.flip .feat-media{order:2}
+  .row{grid-template-columns:46px 1fr 44px;gap:14px;padding:24px 2px}
+  .row .r-ico{width:42px;height:42px}
+  .row .r-ico{grid-column:1;grid-row:1}
+  .row .r-name{grid-column:2;grid-row:1}
+  .row .r-desc{grid-column:2;grid-row:2;font-size:14px}
+  .row .r-arrow{grid-column:3;grid-row:1;font-size:30px}
+  .exp-head{grid-template-columns:1fr auto 32px;gap:10px 14px;padding:26px 2px}
+  .exp-row .e-when{grid-column:1;grid-row:1;padding-top:0;align-self:center}
+  .exp-row .e-logo{grid-column:2;grid-row:1;height:40px;justify-content:flex-start}
+  .exp-row .e-logo img{max-width:80px;max-height:34px}
+  .exp-row .e-logo img.is-wide{max-width:80px;max-height:28px}
+  .exp-row .e-logo img.is-square{max-width:44px;max-height:32px}
+  .exp-row .e-logo img.is-tall{max-width:44px;max-height:40px}
+  .exp-row .e-main{grid-column:1 / span 2;grid-row:2}
+  .exp-row .e-plus{grid-column:3;grid-row:1 / span 2}
+  .skills{grid-template-columns:1fr 1fr;gap:36px 28px}
+  .note button{grid-template-columns:44px 1fr 32px;gap:12px}
+  .note .n-body{padding-left:56px}
+  .cpis{grid-template-columns:1fr}
+  .cpi:nth-child(even){padding-left:0;border-left:0}
+  .dlg-head{padding:16px 20px}
+  .figma-link{display:none}
+  .dlg-body{padding:32px 20px 48px}
+  .team-plus{margin:0 14px}
+  .back-top{right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+}
+@media (max-width:480px){
+  .logo svg{width:60px}
+  .nav-links{gap:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="김철 홈"><b>김철</b> KIM CHUL</a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#about">about</a>
+      <a href="#work">work</a>
+      <a href="#contact">contact</a>
+      <button class="theme-btn theme-toggle" type="button" aria-label="다크 모드로 전환" aria-pressed="false">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 13.2A8.4 8.4 0 1 1 10.8 4a6.8 6.8 0 0 0 9.2 9.2Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div class="reveal">
+        <h1>안녕하세요,<br>
+          <span class="anno circle">UX/UI<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M22 16 C60 2, 150 2, 182 18 C198 27, 196 52, 172 66 C132 86, 48 84, 20 64 C2 51, 6 26, 34 14"/></svg></span> 디자이너<br>
+          김철입니다<span style="color:var(--blue)">.</span>
+        </h1>
+        <p class="hero-sub">10년째 사용자의 <b>‘왜 안 되지?’</b>를 <b>‘오, 편하네!’</b>로 바꾸는 디자이너입니다.
+          기획자·개발자·퍼블리셔와 호흡을 맞추며 디지털 플랫폼의 UI/UX를 처음부터 끝까지 도맡아 왔습니다.</p>
+        <p class="hero-now"><span class="now-dot" aria-hidden="true"></span>SK Hynix AX/OpEx 관리회계 UXUI 피그마 디자인 업무를 담당하는 차장으로 현재 재직 중입니다.</p>
+        <div class="hero-cta">
+          <a class="pill solid" href="#work">작업 보기 <span class="arrow">→</span></a>
+          <a class="pill" href="#contact">문의하기</a>
+        </div>
+      </div>
+      <div class="hero-visual reveal">
+        <div class="hand-note">최근 작업
+          <svg viewBox="0 0 44 52" aria-hidden="true"><path d="M34 4 C30 20, 24 34, 14 44 M6 36 L14 45 L24 42"/></svg>
+        </div>
+        <div class="shot-stack" id="shotStack">
+          <figure class="on" data-name="드르륵에셋" data-sub="AI 에이전트 관리 어드민"><img src="assets/projects/drrr-asset/agent-basic-info.png" alt="드르륵에셋 AI 에이전트 기본 정보 관리 화면"></figure>
+          <figure data-name="디자인 시스템" data-sub="컬러 20 · 타이포 21 · 컴포넌트 15"><img src="assets/projects/design-system/style-guide-overview.png" alt="디자인 시스템 스타일 가이드 전체 화면"></figure>
+          <figure data-name="서포트MK" data-sub="회원·결제·락커 관리 관리자 웹"><img src="assets/projects/supportmk/pc-payment-list.png" alt="서포트MK 전체 결제 내역 화면"></figure>
+          <figure data-name="SEOHO ELECTRIC-CMS" data-sub="항만 크레인 모니터링 시스템"><img src="assets/projects/seoho-electric-cms/overview.jpg" alt="SEOHO ELECTRIC-CMS 크레인 모니터링 화면"></figure>
+        </div>
+        <div class="shot-cap"><span><b id="shotName">드르륵에셋</b> · <span id="shotSub">AI 에이전트 관리 어드민</span></span><span id="shotIdx">1 / 4</span></div>
+      </div>
+    </div>
+
+    <div class="metrics reveal">
+      <div class="metric"><div class="num">10<sup>년</sup></div><div class="lab">UX/UI 디자인 경력<br>프리랜서 포함</div></div>
+      <div class="metric"><div class="num">20</div><div class="lab">포트폴리오 프로젝트<br>관리자 웹부터 디바이스 UI까지</div></div>
+      <div class="metric"><div class="num">15</div><div class="lab">참여 100% 프로젝트<br>기획부터 화면까지 단독 책임</div></div>
+      <div class="metric"><div class="num">9</div><div class="lab">함께한 회사<br>대표부터 팀장, 차장까지</div></div>
+    </div>
+  </div>
+
+
+  <!-- PRINCIPLES -->
+  <section class="wrap" id="principles">
+    <div class="reveal">
+      <p class="eyebrow">How I Work</p>
+      <h2 class="big">흩어진 정보를<br><span class="anno under">한 화면<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C60 6, 140 6, 196 11"/></svg></span>에 모읍니다.</h2>
+    </div>
+    <div class="principles">
+      <div class="principle reveal">
+        <div class="p-icon"><svg viewBox="0 0 52 44"><path d="M6 36 L46 8 M10 8 L44 36"/></svg></div>
+        <p class="p-no">01 — STRUCTURE</p>
+        <h3>흩어진 정보는 한 화면에</h3>
+        <p>주문·결제·로그처럼 여기저기 흩어진 현황을 한 대시보드에 모읍니다. 사용자는 화면을 오가지 않고, 지금 처리해야 할 일을 바로 확인합니다.</p>
+      </div>
+      <div class="principle reveal">
+        <div class="p-icon"><svg viewBox="0 0 52 44"><path d="M40 10 A17 17 0 1 0 44 26 M44 8 L44 20 L33 17"/></svg></div>
+        <p class="p-no">02 — FLOW</p>
+        <h3>작은 화면에서도 흐름은 그대로</h3>
+        <p>PC에서 설계한 흐름이 모바일과 워치에서도 끊기지 않게 합니다. 화면이 작아져도 단계와 순서는 같고, 보여주는 양만 줄입니다.</p>
+      </div>
+      <div class="principle reveal">
+        <div class="p-icon"><svg viewBox="0 0 52 44"><path d="M26 6 V38 M10 22 H42 M42 8 l4-4 M46 14 l5-2"/></svg></div>
+        <p class="p-no">03 — SYSTEM</p>
+        <h3>화면은 구조로 남아야 합니다</h3>
+        <p>컬러·타이포·컴포넌트를 상태와 사이즈까지 정의해 둡니다. 다음 화면을 만들 때도, 다른 사람이 이어받을 때도 기준이 흔들리지 않습니다.</p>
+      </div>
+    </div>
+    <p class="statement reveal">AI와 질의응답하며 구조를 정리하고,<br>판단은 사람이 합니다.</p>
+    <div class="more-link reveal"><a href="#about">자세한 이야기 <span class="arrow">→</span></a></div>
+  </section>
+
+
+  <!-- FEATURED -->
+  <section class="wrap" id="featured">
+    <div class="reveal">
+      <p class="eyebrow">Selected Work</p>
+      <h2 class="big"><span class="anno circle">직접<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M24 14 C70 2, 150 4, 180 20 C196 30, 192 54, 166 67 C124 86, 46 82, 20 62 C4 49, 8 25, 38 13"/></svg></span> 설계하고,<br><span class="anno under">끝까지 만들었습니다<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C60 6, 140 7, 196 10"/></svg></span>.</h2>
+    </div>
+    <div class="feat">
+      <button class="feat-item reveal" data-open="drrr">
+        <span class="feat-txt">
+          <span class="feat-badge"><span class="spark">✦ AI 협업</span> Gemini와 함께 설계</span>
+          <h3>드르륵에셋</h3>
+          <p class="f-sub">AI 에이전트 설정부터 프롬프트, 대화 로그, 이상 징후까지 한 어드민에서 관리합니다.</p>
+          <p class="f-meta">2026.4 · 관리자 웹 · UXUI 디자인 · 참여 100%</p>
+          <span class="f-go">자세히 보기 <span class="arrow">→</span></span>
+        </span>
+        <span class="feat-media">
+          <img src="assets/projects/drrr-asset/agent-basic-info.png" alt="드르륵에셋 기본 정보 관리 화면">
+          <img class="alt" src="assets/projects/drrr-asset/log-realtime.png" alt="드르륵에셋 실시간 대화 로그 화면">
+        </span>
+      </button>
+      <button class="feat-item flip reveal" data-open="design-system">
+        <span class="feat-txt">
+          <h3>디자인 시스템</h3>
+          <p class="f-sub">기획부터 제작까지 직접 만든 스타일 가이드. 컬러 20개, 타이포 21개, 컴포넌트 15개를 하나의 기준으로 정리했습니다.</p>
+          <p class="f-meta">2024.4 · 기획 · UXUI 디자인 · 참여 100%</p>
+          <span class="f-go">자세히 보기 <span class="arrow">→</span></span>
+        </span>
+        <span class="feat-media">
+          <img src="assets/projects/design-system/style-guide-overview.png" alt="디자인 시스템 스타일 가이드 전체 화면">
+          <img class="alt" src="assets/projects/design-system/button-guide.png" alt="디자인 시스템 버튼 가이드 화면">
+        </span>
+      </button>
+      <button class="feat-item reveal" data-open="supportmk">
+        <span class="feat-txt">
+          <h3>서포트MK</h3>
+          <p class="f-sub">피트니스 회원·결제·락커·출석을 한 흐름에서 이어서 처리하는 관리자 웹입니다.</p>
+          <p class="f-meta">2024.6 · 관리자 웹 · PC + 모바일 · 참여 100%</p>
+          <span class="f-go">자세히 보기 <span class="arrow">→</span></span>
+        </span>
+        <span class="feat-media">
+          <img src="assets/projects/supportmk/pc-payment-list.png" alt="서포트MK 전체 결제 내역 화면">
+          <img class="alt" src="assets/projects/supportmk/pc-locker-grid.png" alt="서포트MK 락커 사용 현황 화면">
+        </span>
+      </button>
+      <button class="feat-item flip reveal" data-open="seoho">
+        <span class="feat-txt">
+          <h3>SEOHO ELECTRIC-CMS</h3>
+          <p class="f-sub">항만 크레인의 위치와 상태를 도면 위에 겹쳐 보여주는 실시간 모니터링 시스템입니다.</p>
+          <p class="f-meta">2025.3 · 모니터링 · 관리자 웹 · 참여 100%</p>
+          <span class="f-go">자세히 보기 <span class="arrow">→</span></span>
+        </span>
+        <span class="feat-media">
+          <img src="assets/projects/seoho-electric-cms/overview.jpg" alt="SEOHO ELECTRIC-CMS Overview 화면">
+          <img class="alt" src="assets/projects/seoho-electric-cms/estop.jpg" alt="SEOHO ELECTRIC-CMS E-STOP 화면">
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ALL WORK -->
+  <section class="wrap" id="work">
+    <div class="work-head reveal">
+      <div>
+        <p class="eyebrow">All Work</p>
+        <h2>Work<sup>20</sup></h2>
+      </div>
+      <p style="color:var(--sub);font-size:16px;margin:0;max-width:380px;line-height:1.7;word-break:keep-all">대표작 네 개는 위에서 깊게, 전체 스무 개는 여기서 한눈에. 눌러서 케이스를 열어보세요.</p>
+    </div>
+    <div class="filters reveal" id="filters" role="group" aria-label="프로젝트 분류">
+      <button class="filter on" data-filter="all">전체<sup>20</sup></button>
+      <button class="filter" data-filter="admin">관리자 웹<sup>9</sup></button>
+      <button class="filter" data-filter="service">서비스<sup>4</sup></button>
+      <button class="filter" data-filter="landing">랜딩페이지<sup>3</sup></button>
+      <button class="filter" data-filter="device">디바이스<sup>3</sup></button>
+      <button class="filter" data-filter="system">디자인 시스템<sup>1</sup></button>
+    </div>
+    <div class="rows reveal" id="rows"></div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="wrap" id="about">
+    <div class="reveal">
+      <p class="eyebrow">About</p>
+      <h2 class="big">경험을 <span class="anno under">구조<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C60 6, 140 6, 196 11"/></svg></span>로<br>남깁니다.</h2>
+    </div>
+    <div class="philosophy reveal">
+      <p class="eyebrow">Philosophy</p>
+      <h3>화면은 예쁘게 끝나는 게 아니라,<br><span class="hl">다음 사람이 이어받을 수 있는 구조</span>로 남아야 합니다.</h3>
+      <p>삼성 Sales Portal부터 AI 에이전트 어드민, 항만 크레인 모니터링까지 — 복잡한 업무 화면을 오래 다뤄왔습니다.
+        기획자·개발자·퍼블리셔 사이에서 기준을 세우고, Figma 디자인 시스템으로 그 기준을 팀 전체가 쓸 수 있게 만드는 일이 강점입니다.
+        현재는 SK Hynix AX/OpEx 관리회계 모듈의 UXUI 피그마 디자인 업무를 담당하는 차장으로 재직 중입니다.</p>
+    </div>
+
+    <div class="reveal">
+      <p class="eyebrow" style="margin-top:120px">Strengths — 핵심 역량</p>
+      <div class="strengths">
+        <div class="strength"><svg class="strength-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect class="si-soft" x="3" y="7" width="33" height="27" rx="3"/><path class="si-main" d="M3 10a3 3 0 0 1 3-3h27a3 3 0 0 1 3 3v4H3z"/><circle class="si-cut" cx="8" cy="10.5" r="1.3"/><circle class="si-cut" cx="12.5" cy="10.5" r="1.3"/><rect class="si-main" x="8" y="19" width="14" height="3" rx="1.5"/><rect class="si-main" x="8" y="25" width="20" height="3" rx="1.5" fill-opacity=".4"/><rect class="si-main" x="31" y="20" width="14" height="22" rx="3"/><rect class="si-cut" x="33.5" y="23.5" width="9" height="13" rx="1"/><rect class="si-main" x="35" y="26" width="6" height="2.4" rx="1.2"/><rect class="si-soft" x="35" y="30.5" width="6" height="2.4" rx="1.2"/><circle class="si-cut" cx="38" cy="39.5" r="1.2"/></svg><h3>플랫폼 UI/UX</h3><p>쇼핑몰·코인·SaaS·Admin 플랫폼의 앱/웹 UI/UX를 3년 이상 담당했습니다.</p></div>
+        <div class="strength"><svg class="strength-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect class="si-main" x="5" y="5" width="17" height="17" rx="3"/><circle class="si-cut" cx="13.5" cy="13.5" r="4.5"/><rect class="si-soft" x="26" y="5" width="17" height="17" rx="3"/><rect class="si-main" x="30.5" y="9.5" width="9" height="9" rx="2"/><rect class="si-soft" x="5" y="26" width="17" height="17" rx="3"/><rect class="si-main" x="8.5" y="32" width="10" height="5" rx="2.5"/><rect class="si-main" x="26" y="26" width="17" height="17" rx="3"/><rect class="si-cut" x="29" y="31.5" width="11" height="6" rx="3"/><circle class="si-main" cx="36.5" cy="34.5" r="2.1"/></svg><h3>디자인 시스템</h3><p>Figma 기반 디자인 시스템을 10~200페이지 규모로 구축해 일관된 경험을 만듭니다.</p></div>
+        <div class="strength"><svg class="strength-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="si-soft" cx="36" cy="27" r="13"/><path class="si-dot" d="M20.5 13.5Q27 5.5 32.5 10.5"/><rect class="si-main" x="4" y="12" width="16" height="28" rx="2"/><rect class="si-cut" x="7.5" y="16" width="3.4" height="4" rx=".8"/><rect class="si-cut" x="13.1" y="16" width="3.4" height="4" rx=".8"/><rect class="si-cut" x="7.5" y="23" width="3.4" height="4" rx=".8"/><rect class="si-cut" x="13.1" y="23" width="3.4" height="4" rx=".8"/><rect class="si-cut" x="10" y="33" width="4" height="7" rx="1"/><circle class="si-main" cx="36" cy="18" r="5.5"/><path class="si-main" d="M27 40c0-6 4-9 9-9s9 3 9 9z"/></svg><h3>B2B / B2C</h3><p>기업용 포털부터 소비자 서비스까지, 사용자와 비즈니스 양쪽을 이해하고 설계합니다.</p></div>
+        <div class="strength"><svg class="strength-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect class="si-soft" x="9" y="4" width="25" height="36" rx="3"/><path class="si-main" d="M26 4l8 8h-8z" fill-opacity=".45"/><rect class="si-main" x="14" y="15" width="11" height="3.4" rx="1.7"/><rect class="si-main" x="14" y="22" width="16" height="2.8" rx="1.4" fill-opacity=".45"/><rect class="si-main" x="14" y="27.5" width="13" height="2.8" rx="1.4" fill-opacity=".45"/><circle class="si-main" cx="35" cy="35" r="10"/><path class="si-cut" d="M32.5 30.5L39.5 35l-7 4.5z"/></svg><h3>제안과 프로토타입</h3><p>제안서와 고충실도 프로토타입으로 이해관계자를 설득하고 방향을 확정합니다.</p></div>
+      </div>
+    </div>
+
+    <p class="eyebrow reveal" style="margin-top:120px">Experience — 경력 사항</p>
+    <div class="exp reveal" id="expList" style="margin-top:0"></div>
+
+    <div class="reveal">
+      <p class="eyebrow" style="margin-top:120px">Skills</p>
+      <div class="skills" style="margin-top:0">
+        <div class="skill"><img class="skill-logo" src="assets/skill-photoshop.svg" alt="" width="42" height="42"><h3>Adobe Photoshop</h3><p>사진 편집, 이미지 리터칭, 디지털 아트워크 제작, 목업 디자인</p></div>
+        <div class="skill"><img class="skill-logo" src="assets/skill-illustrator.svg" alt="" width="42" height="42"><h3>Adobe Illustrator</h3><p>로고 디자인, 벡터 그래픽 제작, 아이콘 디자인, 브랜드 요소 제작</p></div>
+        <div class="skill"><img class="skill-logo" src="assets/skill-figma.svg" alt="" width="42" height="42"><h3>Figma</h3><p>UI/UX 디자인, 프로토타입 제작, 웹사이트 디자인, 협업 프로젝트 관리</p></div>
+        <div class="skill"><img class="skill-logo" src="assets/skill-muse.svg" alt="" width="42" height="42"><h3>Muse</h3><p>AI 어시스턴트 활용, 아이디어 정리와 작업 보조, 문서·포트폴리오 제작 지원</p></div>
+        <div class="skill"><img class="skill-logo" src="assets/skill-gemini.webp" alt="" width="42" height="42"><h3>Gemini</h3><p>AI와 질의응답하며 기획·화면 구조 정리, 프롬프트 기반 디자인 작업 지원</p></div>
+        <div class="skill"><img class="skill-logo" src="assets/skill-powerpoint.svg" alt="" width="42" height="42"><h3>PowerPoint</h3><p>프레젠테이션 디자인, 비즈니스 문서 작성, 시각적 커뮤니케이션</p></div>
+        <div class="skill"><img class="skill-logo" src="assets/skill-excel.svg" alt="" width="42" height="42"><h3>Excel</h3><p>데이터 필터링 및 정렬, 데이터 분석 및 시각화, 매크로(VBA) 기초 활용</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NOTES -->
+  <section class="wrap" id="notes">
+    <div class="reveal">
+      <p class="eyebrow">Notes</p>
+      <h2 class="big">일하며 정리한<br><span class="anno under">생각<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C60 6, 140 7, 196 10"/></svg></span>들입니다.</h2>
+    </div>
+    <div class="notes reveal">
+      <div class="note">
+        <button aria-expanded="false"><span class="n-no">01</span><h3>AI 협업은 숨기지 않고 팀으로 보여줍니다</h3><span class="n-plus">+</span></button>
+        <div class="n-body">드르륵에셋은 Gemini와 질의응답하며 화면 구조와 요구사항을 정리해 디자인한 프로젝트입니다. AI가 정리한 초안을 사람이 검토하고 판단하는 과정을 케이스 안에 팀 구성으로 그대로 드러냈습니다. 도구를 썼다는 사실보다, 어디까지 맡기고 어디서 판단했는지가 중요하다고 봅니다.</div>
+      </div>
+      <div class="note">
+        <button aria-expanded="false"><span class="n-no">02</span><h3>디자인 시스템은 상태까지 정의해야 시스템입니다</h3><span class="n-plus">+</span></button>
+        <div class="n-body">버튼 하나도 Default·Hover·Focus·Disabled 상태와 사이즈가 정해져 있지 않으면 화면마다 조금씩 달라집니다. 컬러 20개, 타이포 21개, 컴포넌트 15개를 상태와 사이즈까지 나눠 정의한 이유입니다. 기준이 문서로 남아 있어야 다음 화면도, 다른 사람의 작업도 흔들리지 않습니다.</div>
+      </div>
+      <div class="note">
+        <button aria-expanded="false"><span class="n-no">03</span><h3>관리자 웹의 핵심은 ‘지금 할 일’이 보이는가입니다</h3><span class="n-plus">+</span></button>
+        <div class="n-body">주문관리, 결제·락커 관리, 크레인 모니터링까지 — 운영자가 매일 여는 화면은 예쁜 것보다 지금 처리해야 할 일이 먼저 보여야 합니다. 현황을 한 화면에 모으고, 단계가 보이게 하고, 예외(지연·만료·이상 징후)를 눈에 띄게 만드는 것이 제가 반복해서 적용해온 방식입니다.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section class="wrap" id="contact" style="padding-bottom:0">
+    <div class="reveal">
+      <p class="eyebrow">Contact</p>
+      <h2 class="big">새로운 프로젝트에<br><span class="anno circle">함께<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M24 14 C70 2, 150 4, 180 20 C196 30, 192 54, 166 67 C124 86, 46 82, 20 62 C4 49, 8 25, 38 13"/></svg></span>하고 싶습니다.</h2>
+      <p class="contact-lead">새로운 플랫폼을 만들거나, 디자인 시스템을 세우거나, 복잡한 B2B 경험을 정리해야 한다면 이야기를 나눠보고 싶습니다.</p>
+      <span class="contact-mail">mindn8@naver.com</span>
+      <div class="copy-row">
+        <button class="chip" id="copyMail">이메일 복사</button>
+        <a class="send-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfOqYYTMC-eTb0386g7jA_QXdsg-tCrrROw45dDkuawpDwAtA/viewform" target="_blank" rel="noopener">문의하기 <span class="arrow">↗</span></a>
+        <a class="chip" href="#work">작업 다시 보기 ↑</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p class="f-copy">© 2026. 김철 KIM CHUL — UX/UI Designer<br><span class="f-ds">Design System · #D2F304 · #0F3FE1 · Pretendard</span></p>
+    <p class="f-update"><span class="update-dot" aria-hidden="true"></span>2026.12 업데이트</p>
+    <nav aria-label="푸터 메뉴">
+      <a href="#about">about</a>
+      <a href="#work">work</a>
+      <a href="#contact">contact</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="back-top" type="button" aria-label="맨 위로 이동" title="맨 위로">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
+</button>
+
+<dialog id="case" aria-label="프로젝트 상세">
+  <div class="dlg-head">
+    <span class="d-title" id="dlgTitle"></span>
+    <span class="d-actions">
+      <a class="figma-link" id="dlgFigma" href="#" target="_blank" rel="noopener">Figma에서 보기 ↗</a>
+      <button class="dlg-close" id="dlgClose" aria-label="닫기">✕</button>
+    </span>
+  </div>
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
+
+<dialog id="lightbox" aria-label="이미지 크게 보기">
+  <div class="lb-stage" id="lbStage">
+    <!-- 초기 빈 src의 broken image 경고를 피하려고 src 없이 hidden으로 시작, 열 때 채운다 -->
+    <img id="lbImg" alt="" hidden draggable="false">
+  </div>
+  <div class="lb-bar lb-top">
+    <p class="lb-count" id="lbCount"></p>
+    <div class="lb-zoom" role="group" aria-label="확대 축소">
+      <button class="lb-btn" id="lbZoomOut" type="button" aria-label="축소">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+      </button>
+      <button class="lb-zoom-pct" id="lbZoomPct" type="button" aria-label="원래 크기로 보기">100%</button>
+      <button class="lb-btn" id="lbZoomIn" type="button" aria-label="확대">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+    </div>
+    <button class="lb-btn" id="lbFs" type="button" aria-label="전체화면 전환">
+      <svg class="ic-expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg>
+      <svg class="ic-compress" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg>
+    </button>
+    <button class="lb-btn" id="lbClose" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <button class="lb-btn lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 이미지">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg>
+  </button>
+  <button class="lb-btn lb-nav lb-next" id="lbNext" type="button" aria-label="다음 이미지">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg>
+  </button>
+  <p class="lb-hint" id="lbHint">더블탭·핀치로 확대 · 좌우 스와이프로 이동</p>
+  <div class="lb-bar lb-bottom">
+    <p id="lbCap"></p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status">이메일이 복사되었습니다</div>
+<script>
+/* 다크/라이트 토글 — 메인 스크립트와 분리해 다른 코드 오류와 무관하게 항상 동작 */
+(function(){
+  var root=document.documentElement;
+  function sync(){
+    var dark=root.getAttribute('data-theme')==='dark';
+    document.querySelectorAll('.theme-toggle').forEach(function(btn){
+      btn.setAttribute('aria-pressed',dark?'true':'false');
+      btn.setAttribute('aria-label',dark?'라이트 모드로 전환':'다크 모드로 전환');
+      var lab=btn.querySelector('.theme-label');
+      if(lab) lab.textContent=dark?'라이트 모드':'다크 모드';
+    });
+  }
+  document.querySelectorAll('.theme-toggle').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      root.setAttribute('data-theme',
+        root.getAttribute('data-theme')==='dark'?'light':'dark');
+      sync();
+    });
+  });
+  sync();
+})();
+</script>
+<script>
+var PROJECTS=[
+{id:"drrr",name:"드르륵에셋",cat:"admin",when:"AI 에이전트 어드민",period:"2026.4",ai:true,
+ title:"AI 에이전트 관리 어드민 웹",role:"UXUI 디자인 · 참여 100%",meta:"드르륵에셋 · (주)알알알코리아",
+ card:"AI 에이전트 설정·프롬프트·대화 로그를 따로 관리해야 함.",
+ desc:"(주)알알알코리아의 드르륵에셋 서비스에서 AI 에이전트를 관리하는 1920px PC 관리자 웹입니다. 에이전트 설정부터 프롬프트, 대화 로그, 이상 징후, 인기 키워드 통계까지 한 어드민에서 확인할 수 있게 구성했습니다.",
+ context:"(주)알알알코리아 드르륵에셋 서비스의 AI 에이전트 관리용 어드민 웹.",
+ problem:"AI 에이전트 설정·프롬프트·대화 로그를 따로 관리해야 함.",
+ idea:"에이전트 설정·프롬프트·로그·통계를 한 어드민에서 연결.",
+ solution:"에이전트 설정·프롬프트·로그·이상 징후·통계를 한 화면에 모음.",
+ points:["AI 에이전트 설정 — 기본 정보(이름·AI 모델·페르소나·음성), 외부 API 연동, 금칙어 설정", "프롬프트 관리 — 시스템 프롬프트와 상황별 템플릿, 템플릿 변수 설정", "로그 모니터링 — 실시간 대화 로그와 금칙어 위반·가짜정보 시도·개인정보 탈취 시도 같은 이상 징후 감지", "통계/대시보드 — 인기 키워드 분석으로 대화 흐름 확인"],
+ gallery:[["assets/projects/drrr-asset/agent-basic-info.png", "AI 에이전트 설정 · 기본 정보 관리 — 에이전트 이름·AI 모델·페르소나·음성 설정"], ["assets/projects/drrr-asset/agent-api-integration.png", "AI 에이전트 설정 · 외부 API 연동 — 에이전트가 사용하는 외부 API 연결 관리"], ["assets/projects/drrr-asset/agent-forbidden-words.png", "AI 에이전트 설정 · 금칙어 설정 — 에이전트가 쓰지 말아야 할 표현 관리"], ["assets/projects/drrr-asset/prompt-system.png", "프롬프트 관리 · 시스템 프롬프트 — 에이전트 동작 기준이 되는 시스템 프롬프트 관리"], ["assets/projects/drrr-asset/prompt-template.png", "프롬프트 관리 · 상황별 템플릿 — 상황마다 쓰는 응답 템플릿 관리"], ["assets/projects/drrr-asset/prompt-template-variables.png", "프롬프트 관리 · 상황별 템플릿 변수 설정 — 템플릿에 들어가는 변수 설정"], ["assets/projects/drrr-asset/log-realtime.png", "로그 모니터링 · 실시간 대화 로그 — 에이전트와 고객의 대화를 실시간으로 확인"], ["assets/projects/drrr-asset/log-anomaly.png", "로그 모니터링 · 이상 징후 감지 — 금칙어 위반·가짜정보 시도·개인정보 탈취 시도 감지"], ["assets/projects/drrr-asset/dashboard-keywords.png", "통계/대시보드 · 인기 키워드 분석 — 대화에서 자주 나온 키워드 확인"]]},
+{id:"design-system",name:"디자인 시스템",cat:"system",when:"컬러·타이포·컴포넌트",period:"2024.4",
+ title:"기획부터 제작까지 직접 만든 디자인 시스템",role:"기획 · UXUI 디자인 · 참여 100%",meta:"디자인 시스템 · Design System",
+ figma:"https://www.figma.com/design/WDo5DP0KwDFcSZs3MdcVl4/%EC%99%B8%EB%B6%99%EC%9A%A9_%EC%8A%A4%ED%83%80%EC%9D%BC-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1&t=YdZxS2rA4BF5fgfQ-1",
+ card:"기획부터 제작까지 직접 구축함.",
+ desc:"컬러, 타이포그래피, 컴포넌트를 하나의 기준으로 정리한 디자인 시스템입니다. 기획부터 제작까지 직접 맡아, 브랜드 메인 컬러 #D2F304와 서브 컬러 #0F3FE1을 중심으로 컬러 20개, Pretendard 타이포 21개, 버튼·셀렉트 박스·인풋 박스·토글·라디오·체크박스 등 컴포넌트 15개를 정의했습니다.",
+ context:"화면마다 달라지는 스타일을 하나의 기준으로 묶는 스타일 가이드.",
+ problem:"화면마다 컬러·폰트·입력 컴포넌트 모양이 달라질 수 있음.",
+ idea:"컬러·타이포·컴포넌트를 상태와 사이즈까지 나눠 한 기준으로 정의.",
+ solution:"컬러 20개, 타이포 21개, 컴포넌트 15개를 하나의 스타일 가이드로 정리함.",
+ points:["컬러·타이포·컴포넌트 기획부터 제작까지 직접 담당", "브랜드 메인 #D2F304 · 서브 #0F3FE1 중심 컬러 20개 — 브랜드·시스템·라인·배경·상태 컬러로 구분", "Pretendard 타이포 21개 — Display·Headline·Title 등 단계별 스케일", "컴포넌트 15개 — 버튼·셀렉트 박스·인풋 박스·토글·라디오·체크박스, 상태와 사이즈까지 정의"],
+ gallery:[["assets/projects/design-system/style-guide-overview.png", "전체 가이드 한눈에 보기 — 버튼·셀렉트 박스·인풋 박스·컬러 가이드·토글·체크 박스·타이포그래피 프레임 전체"], ["assets/projects/design-system/input-box-components.png", "인풋 박스 컴포넌트 — Default·Hover·Focus·In-Put·Completion·Disabled 상태 정의"], ["assets/projects/design-system/checkbox-components.png", "토글·체크 박스·라디오 버튼 컴포넌트 — 선택 상태별 정의"], ["assets/projects/design-system/button-guide.png", "버튼 가이드 — 기본·라운드 6px·라운드 최대 케이스와 BG·Line 강조/비강조, 아이콘 포함 예시"], ["assets/projects/design-system/button-select-components.png", "버튼 컴포넌트 — 스타일·라운드·사이즈별 버튼 변형 정의"]]},
+{id:"supportmk",name:"서포트MK",cat:"admin",when:"회원·결제·락커 관리",period:"2024.6",
+ title:"피트니스 회원·결제·락커 관리 관리자 웹",role:"UXUI 디자인 · 참여 100%",meta:"서포트MK · SupportMK",
+ figma:"https://www.figma.com/design/lPCwANOIeIZPyqxtj9sfa1/%EC%99%B8%EB%B6%99%EC%9A%A9_supportMK?node-id=0-1",
+ card:"회원·결제·락커·출석을 따로 관리해야 함.",
+ desc:"피트니스·체육시설의 회원, 결제, 락커, 출석을 관리하는 관리자 웹입니다. Figma 파일에 참여 100%, 김철 담당으로 표기된 작업으로, 운영자가 매일 반복하는 등록·조회·정산 업무를 PC와 모바일에서 빠르게 처리할 수 있게 설계했습니다.",
+ context:"피트니스·체육시설 관리자용 회원·결제·락커 관리 웹.",
+ problem:"회원·결제·락커·출석을 따로 관리해야 함.",
+ idea:"회원·결제·락커를 따로 찾지 않고 한 흐름에서 이어서 처리.",
+ solution:"회원·결제·락커를 한 관리자 화면에서 연결해 관리.",
+ points:["회원등록·회원 현황·회원관리·락커 현황·SMS·수입/지출·설정·통계 메뉴 구조", "결제 건수·금액, 카드·현금·미수를 나누어 보는 정산 화면", "회원 한 명의 방문·결제·락커·수강·상담 이력을 모은 회원관리 화면", "PC와 모바일에서 락커 사용 상태를 그리드로 확인하는 락커 현황"],
+ gallery:[["assets/projects/supportmk/pc-payment-list.png", "PC · 전체 결제 내역 — 통계 사이드바를 연 상태에서 결제 건수·금액, 카드·현금·미수 현황과 조건별 필터, 결제 목록 확인"], ["assets/projects/supportmk/pc-locker-grid.png", "PC · 락커 사용 현황 — 전체 락커 그리드에서 사용·만료 상태와 메모, 사용기간 확인"], ["assets/projects/supportmk/pc-locker-popup.png", "PC · 락커 사용 현황 팝업 — 사용중 필터로 사용 중인 락커만 모아 확인"], ["assets/projects/supportmk/pc-member-manage.png", "PC · 회원관리 — 회원 상세와 방문내역, 결제·락커·수강·상담 내역을 한 화면에서 확인"], ["assets/projects/supportmk/pc-payment-add.png", "PC · 결제 추가 — 수강권·대여 결제 기간과 입실 조건, 카드·현금·미수금 입력"], ["assets/projects/supportmk/mobile-payment-list.png", "모바일 · 통계 / 전체 결제 내역 — 결제 현황과 검색 조건, 결제 목록을 세로 화면에 맞춰 구성"], ["assets/projects/supportmk/mobile-locker-status.png", "모바일 · 락커 사용 현황 — 구간별 사용중·사용가능·만료 수와 락커 번호 그리드 확인"], ["assets/projects/supportmk/mobile-payment-add.png", "모바일 · 결제 추가 — 수강권 기간·횟수·입실 요일과 결제 금액 입력"]]},
+{id:"seoho",name:"SEOHO ELECTRIC-CMS",cat:"admin",when:"항만 크레인 모니터링",period:"2025.3",
+ title:"항만 크레인 모니터링 시스템 (CMS) 관리자 웹",role:"UXUI 디자인 · 참여 100%",meta:"SEOHO ELECTRIC-CMS · Crane Monitoring System",
+ figma:"https://www.figma.com/design/TCMwqo1aReDkPn65AtEGtu/%EC%99%B8%EB%B6%99%EC%9A%A9_SEOHO-ELECTRIC-CMS?node-id=0-1",
+ card:"크레인 상태와 고장을 실시간으로 파악하기 어려움.",
+ desc:"항만 크레인의 상태를 실시간으로 모니터링하는 Crane Monitoring System 관리자 웹입니다. Figma 파일에 참여 100%, 기간 2025.3으로 표기된 작업으로, 크레인 도면 위에 위치와 상태 정보를 겹쳐 보여주는 대시보드를 중심으로 구성했습니다.",
+ context:"항만 크레인 운영·모니터링 담당자용 시스템.",
+ problem:"항만 크레인 상태와 고장을 실시간으로 파악하기 어려움.",
+ idea:"크레인 상태를 현장에 가지 않고도 한 화면에서 확인.",
+ solution:"크레인 위치·상태·E-STOP·고장 통계를 한 화면에 모음.",
+ points:["크레인 도면 위에 위치·상태를 겹쳐 보는 Overview 실시간 모니터링 대시보드", "3D 도면 위에 E-Stop 위치를 표시하는 E-STOP/Gate/MA 화면", "Spreader Degrade/Misc 신호를 설정하는 Forcing 화면", "호이스트 드라이브·모터 사양과 스프레더·로드셀 상태를 확인하는 상세 화면"],
+ gallery:[["assets/projects/seoho-electric-cms/overview.jpg", "Overview — 크레인 실시간 대시보드, 풍속·하중·스프레더·위치 상태와 AGV Lane"], ["assets/projects/seoho-electric-cms/estop.jpg", "E-STOP/Gate/MA — 크레인 3D 도면 위에 E-Stop·Motion Stop 위치 표시"], ["assets/projects/seoho-electric-cms/forcing.png", "Forcing — Spreader Degrade/Misc, 강제 신호와 Degrade 상태 설정"], ["assets/projects/seoho-electric-cms/drive.jpg", "Drive (Hoist) — 호이스트 드라이브·모터 사양과 Brake 상태"], ["assets/projects/seoho-electric-cms/spreader.png", "Spreader — 스프레더 상태, 헤드락·로드셀과 Micro Motion 현황"]]},
+{id:"doubleclick",name:"더블클릭",cat:"admin",when:"주문관리 OMS",period:"2024.7",
+ title:"쇼핑몰 주문관리 관리자 웹 (OMS)",role:"관리자 웹 · 대시보드 · UXUI 디자인 · 참여 100%",meta:"더블클릭 · DOUBLE CLICK",
+ figma:"https://www.figma.com/design/aVwn5wbTmBFHEtueb5BK08/%EC%99%B8%EB%B6%99%EC%9A%A9_%EB%8D%94%EB%B8%94%ED%81%B4%EB%A6%AD?node-id=0-1",
+ card:"주문 현황이 흩어져 발송 단계를 한눈에 보기 어려움.",
+ desc:"쇼핑몰의 주문·취소·반품·교환을 한 번에 관리하는 주문관리 관리자 웹입니다. 신규 주문부터 발송대기·배송중·배송완료·보류와 지연까지, 운영자가 지금 처리해야 할 일을 대시보드에서 바로 확인할 수 있게 구성했습니다.",
+ context:"쇼핑몰 운영자용 주문관리 관리자 웹.",
+ problem:"주문·취소·반품·교환 현황이 흩어져 발송 단계를 한눈에 보기 어려움.",
+ idea:"발송 단계를 일일이 열어보지 않고 상태를 한눈에 확인.",
+ solution:"주문 상태와 발송 단계, 메모·로그를 한 대시보드에 모음.",
+ points:["주문·취소·반품·교환 현황을 한눈에 보는 운영 대시보드, 그래프 ↔ 표 전환으로 같은 데이터를 두 가지 방식으로 확인", "주문관리 목록 — 전체·신규주문·배송대기중·배송중·배송완료·보류·지연 탭과 기간·필터, 엑셀다운로드", "발송준비 → 송장입력 → 송장전송 → 발송완료 단계가 보이는 주문 상세, 배송·주문 정보와 메모·로그", "클레임관리(취소·반품·교환)·통계·공지사항·환경설정 오픈마켓 설정까지 이어지는 메뉴 구조"],
+ gallery:[["assets/projects/doubleclick/dashboard-order.webp", "메인 대시보드 — 주문·취소·반품·교환 현황과 공지사항, 메모, 매출 그래프"], ["assets/projects/doubleclick/dashboard-table.webp", "대시보드 표 보기 — 그래프와 표를 전환해 같은 현황을 확인"], ["assets/projects/doubleclick/order-list.webp", "주문관리 목록 — 전체·신규주문·배송대기중·배송중·배송완료·보류·지연 탭, 기간 검색과 필터, 주문 목록과 엑셀다운로드"], ["assets/projects/doubleclick/order-detail.webp", "주문관리 상세보기 — 발송 단계, 배송 정보, 주문 정보, 메모와 로그"], ["assets/projects/doubleclick/claim-cancel.webp", "클레임관리 취소 — 취소·반품·교환 탭에서 취소승인·취소거절·주문삭제 처리"], ["assets/projects/doubleclick/statistics.webp", "통계 — 일간·주간·월간·연간 결제금액과 주문건수 그래프, 월간 집계내역 표"], ["assets/projects/doubleclick/notice-list.webp", "공지사항 — 전체·긴급공지·일반공지·업데이트 분류와 필독 공지 목록"], ["assets/projects/doubleclick/settings-market.webp", "환경설정 오픈마켓 설정 — 쇼핑몰 계정 목록과 API 기본정보 입력"]]},
+{id:"deltati",name:"델타티",cat:"admin",when:"광고 성과 분석",period:"2024.9",
+ title:"네이버 광고 성과 분석 대시보드",role:"대시보드 · 관리자 웹 · UXUI 디자인 · 참여 100%",meta:"델타티 · ΔT",
+ figma:"https://www.figma.com/design/NV94Y9bNHhYkOKD6jXgmcM/%EC%99%B8%EB%B6%99%EC%9A%A9_%EB%8D%B8%ED%83%80%ED%8B%B0?node-id=0-1",
+ card:"채널별로 흩어진 광고 성과를 비교하기 어려움.",
+ desc:"네이버 광고 성과를 채널별·일간·위치기반으로 나눠 보여주는 광고 성과 분석 대시보드입니다. 파워링크, 블로그, 플레이스, 유튜브의 지표를 한 화면에서 비교할 수 있게 정리했습니다.",
+ context:"광고주·마케터용 네이버 광고 성과 대시보드.",
+ problem:"파워링크·블로그·플레이스·유튜브 성과, 채널별로 흩어져 있음.",
+ idea:"채널을 오가며 비교하지 않고 같은 기준으로 성과를 나란히 보기.",
+ solution:"채널별·일간·위치기반 성과를 한 대시보드에서 비교.",
+ points:["파워링크·블로그·플레이스·유튜브 채널별 성과 비교", "일간 노출·클릭·소진액과 방문자·조회수 추이 확인", "위치기반 플레이스 방문·리뷰·스마트콜·예약 지표", "키워드 분석·통계·ROI 개선으로 이어지는 메뉴 구조"],
+ gallery:[["assets/projects/deltati/channel-summary.png", "채널별 광고 현황 — 파워링크·블로그·유튜브별 키워드 조회수와 평균순위"], ["assets/projects/deltati/daily-summary.png", "일간 나의 광고 현황 — 노출수·클릭수·소진액과 방문자, 조회수 지표"], ["assets/projects/deltati/location-summary.png", "위치기반 내 광고 현황 — 플레이스 방문수·리뷰수·스마트콜·예약과 유입 정보"]]},
+{id:"coinfeed",name:"코인피드",cat:"service",when:"코인 모의투자",period:"2024.11",
+ title:"코인 모의투자 서비스 (CoinFeed)",role:"UXUI 디자인 · 참여 100%",meta:"코인피드 · CoinFeed",
+ figma:"https://www.figma.com/design/tTbarvgJszjZaTu04vXjBa/%EC%99%B8%EB%B6%99%EC%9A%A9_coin?node-id=0-1&t=fuG0A6ZWOYidIqDN-1",
+ card:"거래·투자내역·랭킹·공지 정보가 흩어져 한눈에 보기 어려움.",
+ desc:"코인 모의투자 서비스 코인피드의 모바일 앱과 PC 웹 화면입니다. 거래하기에서 코인 목록을 확인하고, 투자내역에서 보유 코인과 거래내역을, 랭킹에서 대회와 전체 순위를, 공지사항에서 긴급공지·업데이트·일반공지를 확인할 수 있게 구성했습니다.",
+ context:"코인 모의투자 서비스(코인피드) 사용자용 모바일 앱·PC 웹.",
+ problem:"거래·투자내역·랭킹·공지 정보가 흩어져 한눈에 보기 어려움.",
+ idea:"거래·보유·랭킹을 한 흐름으로 연결.",
+ solution:"거래하기·투자내역·랭킹·공지사항을 한 서비스에 모음.",
+ points:["거래하기 — 업비트·빗썸 KRW 코인 목록, 현재가·전일대비·거래대금 확인", "투자내역 — 거래소별 요약, 보유코인, 거래내역을 한 흐름에서 확인", "랭킹 — 대회목록과 전체 순위, 내정보·거래내역·보유코인을 PC와 모바일에서 확인", "공지사항 — 긴급공지·업데이트·일반공지 분류와 코인·심볼 검색"],
+ gallery:[["assets/projects/coinfeed/pc-trade.png", "PC · 거래하기 — 아이콘 ICX 차트·호가·매수, 내 수익률·수익률 TOP 10·체결내역·코인 목록 확인"], ["assets/projects/coinfeed/pc-investment.png", "PC · 투자내역 — 거래소·요약·보유코인·거래내역 확인"], ["assets/projects/coinfeed/pc-ranking.png", "PC · 랭킹 — 내정보와 전체 순위, 코인별 주문 랭킹, 거래내역·보유코인 확인"], ["assets/projects/coinfeed/pc-notice.png", "PC · 공지사항 — 전체·긴급공지·업데이트·일반공지 목록 확인"], ["assets/projects/coinfeed/mobile-trade.png", "모바일 · 거래하기 — 업비트-KRW 코인 목록, 현재가·전일대비·거래대금 확인"], ["assets/projects/coinfeed/mobile-investment.png", "모바일 · 투자내역 — 거래소·요약·보유코인·거래내역 확인"], ["assets/projects/coinfeed/mobile-ranking.png", "모바일 · 랭킹 — 대회목록과 전체 순위 확인"], ["assets/projects/coinfeed/mobile-notice.png", "모바일 · 공지사항 — 긴급공지·업데이트·일반공지 목록 확인"]]},
+{id:"e61",name:"E61 Smart Watch",cat:"device",when:"온도 측정 UI",period:"2024.5",
+ title:"온도 측정 스마트워치 디바이스 UI",role:"웨어러블 · 디바이스 UI · UXUI 디자인 · 참여 100%",meta:"E61 Smart Watch",
+ figma:"https://www.figma.com/design/z4WlaubfytX5QAkLu0GM4f/%EC%99%B8%EB%B6%99%EC%9A%A9_E61-smart?node-id=0-1",
+ card:"작은 화면에서 온도 설정과 기록을 보기 어려움.",
+ desc:"온도를 측정하는 스마트워치 E61의 디바이스 UI입니다. Figma 파일에 김철 담당으로 표기된 작업으로, 작은 화면에서 홈·온도·샷 타이머·온도 기록·환경설정까지 전체 화면을 한눈에 보고 조절할 수 있게 구성했습니다.",
+ context:"온도 측정 스마트워치 사용자용 디바이스 UI.",
+ problem:"작은 워치 화면에서 온도 설정과 기록을 보기 어려움.",
+ idea:"온도·알람·설정을 한 흐름으로 연결.",
+ solution:"온도 설정·기록·알람을 작은 화면에 맞게 단순화.",
+ points:["홈에서 시계·알람·온도·샷 타이머·데이터 기록·환경설정으로 이어지는 구조", "현재 온도와 변화 추이를 함께 보는 온도 화면과 온도 기록", "샷 횟수·온도 기록을 날짜별로 확인하는 히스토리 화면", "표시 단위 °C·°F, 민감도, 자동 종료 등 디바이스 설정 항목"],
+ gallery:[["assets/projects/e61-smart/screens-grid.png", "E61 전체 화면 — 홈, 온도, 샷 타이머, 온도 기록, 환경설정 등 스마트워치 화면 전체"]]},
+{id:"wvidos",name:"w비도스",cat:"admin",when:"구매대행 셀러 관리",period:"2023.6",
+ title:"구매대행 셀러용 상품 수집·주문·정산 관리 웹 서비스",role:"UXUI 디자인 · 참여 80%",meta:"w비도스 · W.DOS",
+ figma:"https://www.figma.com/design/i3EAZRVguPI1p7AUa4566D/%EC%99%B8%EB%B6%80%EC%9A%A9-w%EB%B9%84%EB%8F%84%EC%8A%A4?node-id=0-1&t=mHmt9DGCtdRzybQ4-1",
+ card:"상품 수집·등록·재고·주문·정산·통계가 흩어져 여러 화면을 오가며 확인해야 함.",
+ desc:"(주)비도스의 구매대행 셀러용 웹 서비스 w비도스(W.DOS)입니다. 상품 수집부터 대기상품 관리, 결제·정산, 통계분석, 마켓 설정 템플릿까지 셀러가 매일 반복하는 업무를 한 관리자 웹에서 이어서 처리할 수 있게 구성했습니다.",
+ context:"구매대행 셀러용 상품 수집·주문·정산 관리 웹 서비스.",
+ problem:"상품 수집·등록·재고·주문·정산·통계가 흩어져 여러 화면을 오가며 확인해야 함.",
+ idea:"수집부터 결제·정산·통계까지 한 서비스 흐름으로 연결.",
+ solution:"상품수집·대기상품·결제관리·통계분석·마켓 설정 템플릿을 한 관리자 웹에 모음.",
+ points:["상품수집설정·대기상품관리 — 수집 조건 설정부터 대기상품 등록까지 한 흐름으로 연결", "결제관리 — 결제 내역과 정산 현황을 한 화면에서 확인", "통계분석-매출통계 — 매출 통계를 확인하는 분석 화면", "마켓 설정 템플릿(쿠팡) — 마켓별 등록 템플릿 설정, 정기점검·404 안내 화면까지 포함"],
+ gallery:[["assets/projects/wvidos/main.svg", "메인화면 — 상품 수집·주문·정산 현황을 한눈에 확인"], ["assets/projects/wvidos/payment.svg", "결제관리 — 결제 내역과 정산 현황 확인"], ["assets/projects/wvidos/product-collect-settings.svg", "상품수집설정 — 상품 수집 조건과 등록 설정 관리"], ["assets/projects/wvidos/waiting-products.svg", "대기상품관리 — 수집된 대기상품 확인과 등록 관리"], ["assets/projects/wvidos/market-template-coupang.svg", "마켓 설정 템플릿-쿠팡 — 쿠팡 마켓 등록 템플릿 설정"], ["assets/projects/wvidos/statistics-sales.svg", "통계분석-매출통계 — 매출 통계 확인"], ["assets/projects/wvidos/maintenance.svg", "정기점검 — 정기점검 안내 화면"], ["assets/projects/wvidos/not-found.svg", "404 — 페이지를 찾을 수 없을 때 안내 화면"]]},
+{id:"amberroad",name:"AMBERROAD",cat:"admin",when:"Miner Report",period:"2024.4",
+ title:"데이터 분석·리포트 생성 Miner Report 관리자 웹",role:"UXUI 디자인 · 참여 100%",meta:"AMBERROAD · Miner Report",
+ figma:"https://www.figma.com/design/62Y9gpXvt8ITp4VWsH8G3Y/%EC%99%B8%EB%B6%80%EC%9A%A9_-AMBERROAD--Miner-Report-UI?node-id=0-1&t=hhzeRFq5SmRSurWK-1",
+ card:"분석할 데이터가 파일·DB·API 여러 곳에 흩어져 등록부터 분석까지 흐름이 끊김.",
+ desc:"데이터 분석·리포트 생성용 웹 서비스 Miner Report의 사용자용 관리자 웹입니다. 파일·SQL·REST API 등 여러 방식으로 데이터를 등록하고, Report 목록과 프로젝트 진행률을 한곳에서 확인할 수 있게 구성했습니다.",
+ context:"데이터 분석·리포트 생성용 웹 서비스 Miner Report 사용자용 관리자 웹.",
+ problem:"분석할 데이터가 파일·DB·API 여러 곳에 흩어져 등록부터 분석까지 흐름이 끊김.",
+ idea:"파일·SQL·REST API 등록 방식을 한 화면에 모아 등록→분석→리포트 흐름으로 연결.",
+ solution:"데이터 등록·Report 목록·프로젝트 진행률을 한 관리자 웹에 모음.",
+ points:["Report 목록 — 생성된 Report와 프로젝트 진행률을 한 화면에서 확인", "데이터 등록 — 파일·SQL·REST API 등록 방식을 한 화면에 모아 등록부터 분석까지 연결", "데이터 등록 팝업 — FTP 파일을 그리드 보기와 리스트 보기로 전환해 선택"],
+ gallery:[["assets/projects/amberroad/report-list.png", "Report 목록 — 생성된 Report와 프로젝트 진행률 확인"], ["assets/projects/amberroad/data-register.png", "데이터 등록 — 파일·SQL·REST API 방식으로 분석 데이터 등록"], ["assets/projects/amberroad/popup1.png", "데이터 등록-팝업1 — FTP 파일 그리드 보기에서 등록할 파일 선택"], ["assets/projects/amberroad/popup2.png", "데이터 등록-팝업2 — FTP 파일 리스트 보기에서 등록할 파일 선택"], ["assets/projects/amberroad/data-integration.png", "데이터 통합"]]},
+{id:"ai-coding-mate",name:"AI 코딩메이트",cat:"service",when:"블록코딩 실시간 수업",period:"2026.9",
+ title:"학생·강사 실시간 블록코딩 수업 플랫폼",role:"UXUI 디자인 · 참여 50%",meta:"AI 코딩메이트 · 블록코딩 프로그램",
+ card:"블록코딩·수업 진행·학생 모니터링이 따로 흩어져 실시간 수업 흐름이 끊김.",
+ desc:"네이버 엔트리의 블록코딩 화면을 클론해, 실시간 코딩 수업에 맞게 확장한 윈도우 데스크톱 앱 AI 코딩메이트입니다. 학생은 블록 코딩과 파이썬 코드를 오가며 미션을 수행하고 AI 코치에게 오류를 질문할 수 있고, 강사는 학생별 코딩 화면을 모니터링하며 발표·원격지원으로 바로 개입할 수 있게 구성했습니다.",
+ context:"학생·강사용 실시간 블록코딩 수업 데스크톱 앱. 네이버 엔트리 블록코딩 화면 클론 기반.",
+ problem:"블록코딩·수업 진행·학생 모니터링이 따로 흩어져 실시간 수업 흐름이 끊김.",
+ idea:"코딩 화면 옆에 미션·참여자·화상·공유 화면을 붙여 수업 흐름을 한 화면에 유지.",
+ solution:"블록코딩·파이썬·AI 코치·모니터링·발표·원격지원을 학생/강사 화면으로 나눠 한 앱에 모음.",
+ points:["학생 수업화면 — 블록 코딩과 파이썬 코드 탭 전환, 오늘의 미션·과제 제출·참여자 목록을 한 화면에서 확인", "AI 코치 — 오류 원인과 해결 방법을 질문·답변으로 안내, 추천 블록을 작업 영역에 바로 넣기", "강사 모니터링 — 학생별 코딩 화면과 오류·질문·미시작 상태를 한눈에 확인하고 원격지원·발표 요청", "발표·원격지원 — 발표 중 상태와 남은 시간을 상단에 표시, 1:1 원격지원 연결 범위를 명확히 안내", "입장 흐름 — 학생코드 로그인부터 장치·권한 점검, 강사 승인 대기까지 단계별 안내"],
+ gallery:[["assets/projects/ai-coding-mate/st-block-coding.png", "학생 · 수업화면 블록코딩 — 오늘의 미션, 블록 팔레트와 작업 영역, 실행 화면, 강사·학생 화상과 공유 화면을 한 화면에 구성"], ["assets/projects/ai-coding-mate/st-python.png", "학생 · 수업화면 파이썬 — 블록을 파이썬 코드로 변환해 보여주고 변환된 엔트리 블록과 동기화 상태 확인"], ["assets/projects/ai-coding-mate/st-ai-coach.png", "학생 · AI 코치 — 들여쓰기 오류처럼 막힌 지점의 원인과 해결 방법을 질문·답변으로 안내"], ["assets/projects/ai-coding-mate/st-login.png", "학생 · 로그인 — 강사에게 부여받은 12자리 학생코드로 입장, 웹사이트 계정 로그인도 지원"], ["assets/projects/ai-coding-mate/st-waiting.png", "학생 · 입장대기 — 내 정보 확인, 카메라·마이크·네트워크 장치 점검과 강사 승인 대기 상태 안내"], ["assets/projects/ai-coding-mate/tc-monitoring.png", "강사 · 모니터링화면 — 학생별 코딩 화면과 오류·질문·정상·미시작 상태를 한눈에 확인, 입장대기 승인·거절"], ["assets/projects/ai-coding-mate/tc-class.png", "강사 · 수업화면 — 모니터링·블록 코딩·파이썬 코드 탭과 미션·공지 수정, 과제 확인, AI 질문 요약"], ["assets/projects/ai-coding-mate/st-presentation.png", "학생 · 발표화면 — 발표 중 상태와 남은 시간을 상단에 표시하고 공유 화면으로 발표 내용 전달"], ["assets/projects/ai-coding-mate/st-remote.png", "학생 · 원격지원 — 1:1 원격지원 연결 중 상태와 허용 범위(화면 보기·마우스·키보드)를 상단에 명확히 표시"]]},
+{id:"railobse",name:"RAILOBSE",cat:"device",when:"레일 마모 측정 장비",period:"2026.10",
+ title:"레일 마모 측정 장비 디바이스 UI",role:"디바이스 UI · UXUI 디자인 · 참여 100%",meta:"RAILOBSE · 레일 마모 측정",
+ card:"디바이스 연결부터 스캔·측정결과·캘리브레이션까지 현장 작업 흐름이 흩어져 있음.",
+ desc:"철도 레일의 마모를 측정하는 장비 RAILOBSE의 디바이스 UI입니다. 디바이스 연결과 작업프로필 설정부터 오토·매뉴얼 스캔, 측정결과, 데이터 내보내기, 캘리브레이션까지 현장 작업자가 장비를 들고 이동하며 순서대로 처리하는 흐름을 한 화면 체계로 구성했습니다.",
+ context:"레일 마모 측정 장비 현장 작업자용 디바이스 UI.",
+ problem:"디바이스 연결부터 스캔·측정결과·캘리브레이션까지 현장 작업 흐름이 흩어져 있음.",
+ idea:"연결 → 작업프로필 → 스캔 → 결과 → 데이터 순서를 왼쪽 메뉴 흐름으로 고정.",
+ solution:"디바이스·작업프로필·오토스캔·매뉴얼스캔·스캔결과·데이터·캘리브레이션을 한 장비 화면에 모음.",
+ points:["디바이스 연결 — 배터리·센서·이동모터·연결·준비 상태를 점 표시로 한눈에 확인", "작업프로필 — 노선·킬로미터·트랙 번호와 레일 타입, 진행방향, 총 이동거리·측정 주기·이동 속도 설정 후 불러오기·저장하기", "오토/매뉴얼스캔 — 좌·우 장비 상태(배터리·센서·이동모터·연결상태·캘리브레이션)를 확인하고 Scan 시작, 진행 중에는 이동거리 진행률과 좌·우 레일 그래프, W1·W2·W3 값을 실시간 표시", "측정결과·데이터 — 마모량 그래프와 좌·우 레일 단면 프로파일, OK/NG 판정을 확인하고 측정 데이터를 폴더·플랫폼으로 내보내기", "캘리브레이션 — 블록 스캔 → 자동 정렬·보정 → 반복 검증 → CAL 적용 4단계를 단계 표시와 검증 수치(PASS·RMS 등)로 안내"],
+ gallery:[["assets/projects/railobse/auto-scan.png", "오토스캔 진행중 — 총 이동거리 진행률, 현재 측정 위치·측정 주기·남은 거리·작업 예상시간과 좌·우 레일 그래프, W1·W2·W3 값, 정지·일시정지 버튼"], ["assets/projects/railobse/measurement-result.png", "측정결과 — 구간별 마모량 그래프와 모두·좌측레일·우측레일 단면 프로파일, OK/NG 판정과 W1·W2·W3 값 확인"], ["assets/projects/railobse/device-connection.png", "디바이스 연결 — 장비 이름·MAC 주소와 배터리·센서·이동모터·연결·준비 상태 확인, 장비 추가"], ["assets/projects/railobse/work-profile.png", "작업프로필 — 노선·킬로미터·트랙 번호, 레일 타입과 진행방향, 총 이동거리·측정 주기·이동 속도 등 측정 계획 설정"], ["assets/projects/railobse/auto-manual-scan.png", "오토/매뉴얼스캔 — 측정 계획과 좌·우 장비 상태(배터리·센서·이동모터·연결상태·캘리브레이션)를 확인하고 Scan 시작"], ["assets/projects/railobse/data.png", "데이터 — 측정 목록과 마지막 측정 그래프를 확인하고 폴더·플랫폼으로 내보내기"], ["assets/projects/railobse/calibration.png", "캘리브레이션 — 블록 스캔부터 자동 정렬·보정, 반복 검증, CAL 적용까지 단계별 진행과 검증 수치 확인"]]},
+{id:"kbs-lifelong",name:"KBS 평생교육센터",cat:"service",when:"평생교육 PC 웹",period:"2026.9",
+ title:"KBS미디어 평생교육센터 PC 웹 페이지",role:"UXUI 디자인 · 참여 100%",meta:"KBS 평생교육센터 · PC 웹",
+ card:"강좌 탐색부터 자격과정·평생교육이용권 안내까지 한 흐름으로 이어져야 함.",
+ desc:"KBS미디어 평생교육센터의 PC 웹 페이지입니다. 추천강좌와 분야별 강좌를 탐색하는 메인부터 타로마스터 자격과정 페이지, 평생교육이용권 전용관까지, 강좌를 찾고 자격과정과 이용권 사용 방법을 확인하는 흐름을 구성했습니다.",
+ context:"KBS미디어 평생교육센터 수강생용 PC 웹 페이지.",
+ problem:"강좌 탐색부터 자격과정·평생교육이용권 안내까지 한 흐름으로 이어져야 함.",
+ idea:"메인에서 추천·분야별 강좌를 보여주고, 자격과정과 이용권은 전용 페이지로 분리해 깊게 안내.",
+ solution:"메인·타로 페이지·평생교육이용권 페이지를 같은 헤더와 강좌 카드 체계로 연결.",
+ points:["메인 — 전체강좌·추천강좌·분야별 강좌 탐색과 평생교육이용권 사용 안내, 센터 소개까지 한 페이지에 구성", "타로 페이지 — 타로마스터 기본·심화·자격과정 강의와 강사소개, 자격증 발급 안내, 수강 후기까지 자격과정 설득 흐름으로 구성", "평생교육이용권 페이지 — 이용권 사용 안내와 베스트·자격증·반려동물·AI 추천강좌를 전용관으로 모아 이용 가능한 강좌를 바로 확인", "검색·로그인·회원가입·고객센터를 상단에 고정해 긴 페이지에서도 탐색 흐름 유지"],
+ gallery:[["assets/projects/kbs-lifelong/main.webp", "PC · 메인 페이지 — 추천강좌·분야별 강좌 탐색부터 평생교육이용권 안내, 센터 소개, 제휴·협력기관까지 전체 페이지"], ["assets/projects/kbs-lifelong/tarot.webp", "PC · 타로 페이지 — 타로마스터 강의와 강사소개, 자격증 발급 안내, 수강 후기까지 전체 페이지"], ["assets/projects/kbs-lifelong/voucher.webp", "PC · 평생교육이용권 페이지 — 이용권 사용 안내와 베스트·자격증·반려동물·AI 추천강좌 전용관 전체 페이지"]]},
+{id:"2a-pro",name:"2A-Pro",cat:"device",when:"ADL-200A 운용 앱",period:"2024.10",
+ title:"측정 장비 ADL-200A 운용 모바일 앱",role:"UXUI 디자인 · 참여 100%",meta:"2A-Pro · ADL-200A",
+ figma:"https://www.figma.com/design/sIyS92dXI1miMOKO2YauwK/%EC%99%B8%EB%B6%80%EC%9A%A9_2apro?node-id=0-1&t=TJxuYYC1l4H4dcOB-1",
+ card:"장비 연결부터 ID·시간·채널 설정까지 현장에서 순서대로 처리해야 함.",
+ desc:"측정 장비 ADL-200A를 운용하는 모바일 앱 2A-Pro입니다. 장비 ID를 선택해 연결하고, 시간 동기화와 채널별 측정 설정(Sweep·Thermistor·측정 간격)까지 현장 작업자가 순서대로 처리하는 흐름을 큰 버튼과 단계별 선택 화면으로 구성했습니다.",
+ context:"ADL-200A 측정 장비 현장 운용자용 모바일 앱.",
+ problem:"장비 연결부터 ID·시간·채널 설정까지 현장에서 순서대로 처리해야 함.",
+ idea:"연결 → ID 설정 → 시간 설정 → 채널 설정 순서를 메인 메뉴 흐름으로 고정.",
+ solution:"Connect·Time Set·Memory/Format·Channel Set·Measurement를 한 메인 화면에 모음.",
+ points:["메인 — 장비 ID 확인과 Connect/Disconnect, Time Set·Memory/Format·Channel Set·Measurement 메뉴를 한 화면에 구성", "ID Set — 01~08 중 장비 ID를 골라 연결 대상을 명확히 지정", "Time Set — 현재 날짜·시간 확인과 Match device로 장비 시간 동기화", "Channel Set — 15개 채널 중 측정 채널을 복수 선택하고, 채널별 Sweep·Analog(Thermistor)·측정 간격 설정"],
+ gallery:[["assets/projects/2a-pro/main.jpg", "메인 — 장비 ID와 Connect 버튼, Time Set·Memory/Format·Channel Set·Measurement 메뉴"], ["assets/projects/2a-pro/id-set.jpg", "ID Set — 01~08 중 연결할 장비 ID 선택"], ["assets/projects/2a-pro/time-set.jpg", "Time Set — 현재 시간 확인과 Match device 시간 동기화"], ["assets/projects/2a-pro/channel-select.jpg", "Channel Set — 측정할 채널 복수 선택(03·05·11·12)"], ["assets/projects/2a-pro/channel-detail.jpg", "Channel Set 상세 — 채널별 Sweep·Thermistor·측정 간격 설정"]]},
+{id:"smart-moa-rack",name:"Smart Moa_Rack",cat:"admin",when:"랙 관제·관리 시스템",period:"2024.10",
+ title:"랙 상태 관제·등록·환경설정 관리자 웹",role:"UXUI 디자인 · 참여 70%",meta:"Smart Moa_Rack · 랙스마트모아",
+ figma:"https://www.figma.com/design/qhcjm0h1kpogiNi4TnDBWM/%EC%99%B8%EB%B6%80%EC%9A%A9_SMART-MoA_RACK?node-id=0-1",
+ card:"랙 상태·환경·장비 구성이 흩어져 장애를 한눈에 파악하기 어려움.",
+ desc:"공공기관 통신실의 랙을 관제·관리하는 관리자 웹 Smart Moa_Rack입니다. 전체 랙 현황에서 정상·장애·점검중·문열림 상태를 한눈에 보고, 랙환경설정(잠금장치·온습도·통신·충격감지), 랙 등록 관리, 기본장비 등록, 랙 내 장비 구성, 긴급 제어, 이벤트 로그와 통계까지 한 시스템에서 처리할 수 있게 구성했습니다.",
+ context:"공공기관 통신실 랙 관제·관리 담당자용 관리자 웹.",
+ problem:"랙 상태·환경·장비 구성이 흩어져 장애를 한눈에 파악하기 어려움.",
+ idea:"현황 → 환경설정 → 등록·구성 → 긴급 제어 → 로그·통계 흐름을 메뉴 구조로 고정.",
+ solution:"전체 랙 현황·랙환경설정·등록 관리·장비 구성·긴급 제어·이벤트 로그를 한 관리자 웹에 모음.",
+ points:["전체 랙 현황 — 부서별 등록 랙 트리와 랙 상태 그리드, 이벤트·경고 목록을 한 화면에서 확인", "랙환경설정 — 잠금장치·온/습도·통신·충격감지 정보를 전체/선택 랙 단위로 확인하고 변경", "랙 등록 관리·기본장비 등록·랙 내 장비 구성 — 랙과 장비 등록부터 랙 안 장비 배치까지 연결", "긴급 제어·이벤트 로그·온습도 통계 — 장애 대응과 이력 확인을 같은 상태 체계로 처리", "장비 선택 팝업 — RACK·Shelf·UPS 형태를 그림으로 골라 등록"],
+ gallery:[["assets/projects/smart-moa-rack/overview.png", "전체 랙 현황 — 부서별 등록 랙과 랙 상태 그리드, 이벤트·경고 현황 확인"], ["assets/projects/smart-moa-rack/env-setting.png", "랙환경설정 — 잠금장치·온/습도·통신·충격감지 정보 확인과 설정 변경"], ["assets/projects/smart-moa-rack/rack-register.png", "랙 등록 관리 — 그룹·랙 목록과 등록 정보 관리"], ["assets/projects/smart-moa-rack/device-register.png", "랙 기본장비 등록 — 장비 Type별 기본장비 목록 등록·관리"], ["assets/projects/smart-moa-rack/rack-composition.png", "랙 내 장비 구성 — 랙 안에 들어간 장비 구성 확인"], ["assets/projects/smart-moa-rack/emergency.png", "긴급 제어 — 랙 단위 긴급 제어 대상 조회와 실행"], ["assets/projects/smart-moa-rack/event-log.png", "이벤트 로그 — 기간·조건별 이벤트 이력 조회"], ["assets/projects/smart-moa-rack/temp-stats.png", "온습도 통계 — 랙별 온습도 통계 조회"], ["assets/projects/smart-moa-rack/popup-rack.png", "팝업 · RACK 선택 — 랙 형태(9U~42U Wide)를 그림으로 선택"], ["assets/projects/smart-moa-rack/popup-shelf-ups.png", "팝업 · Shelf/UPS 선택 — 선반과 UPS 형태를 그림으로 선택"]]},
+{id:"p5g",name:"P5G 통합관리시스템",cat:"admin",when:"테넌트·라이선스 관리",period:"2024.6",
+ title:"P5G 통합관리시스템 테넌트 관리 웹",role:"UXUI 디자인 · 참여 70%",meta:"P5G 통합관리시스템 · 구성관리",
+ figma:"https://www.figma.com/design/ufrJ0AK6hbnGlXBWffPkwv/%EC%99%B8%EB%B6%80%EC%9A%A9_P5G-%ED%86%B9%ED%95%A9%EA%B4%80%EB%A6%AC%EC%8B%9C%EC%8A%A4%ED%85%9C?node-id=0-1&t=2iDMjueY2JKxELJY-1",
+ card:"테넌트 정보와 라이선스 현황을 한곳에서 확인하고 등록해야 함.",
+ desc:"P5G(Private 5G) 통합관리시스템의 구성관리 영역 중 테넌트 관리 화면입니다. 사업자 정보 현황을 목록에서 확인하고, 신규 테넌트 기본 정보와 라이선스 관리 정보를 등록하는 흐름, NE 등록 팝업까지 구성했습니다. 하단에는 연결 상태와 CRITICAL 이벤트를 알리는 Event View 바를 고정했습니다.",
+ context:"P5G 통합관리시스템 운영자용 구성관리 웹.",
+ problem:"테넌트 정보와 라이선스 현황을 한곳에서 확인하고 등록해야 함.",
+ idea:"목록에서 현황을 보고, 등록 화면에서 기본 정보와 라이선스를 한 번에 입력.",
+ solution:"테넌트 목록·등록·NE 등록 팝업과 이벤트 알림 바를 한 화면 체계로 연결.",
+ points:["테넌트 목록 — 사업자명·고객타입·약정타입·Core 타입·수용지역·계약일 검색과 현황 테이블", "테넌트 등록 — 기본 정보(테넌트명·고객 유형·주소·위도/경도)와 라이선스 관리 정보를 한 화면에서 입력", "NE 등록 팝업 — 테넌트·NE 유형·NE ID·위치정보를 팝업에서 등록", "Event View — 연결 상태와 CRITICAL 이벤트를 하단에 고정해 어느 화면에서도 확인"],
+ gallery:[["assets/projects/p5g/list-data.png", "테넌트 관리 목록 — 사업자 정보 현황과 검색 조건, 테넌트 테이블 확인"], ["assets/projects/p5g/register.png", "테넌트 등록 — 기본 정보와 라이선스 관리 정보 입력"], ["assets/projects/p5g/register-event-popup.png", "팝업 · NE 등록 — 테넌트·NE 유형·NE ID·위치정보 등록 팝업"], ["assets/projects/p5g/list.png", "테넌트 관리 목록 — 테넌트명·고객 유형·라이선스 유형·만료일 검색 조건"]]},
+{id:"kakaka",name:"카카카",cat:"service",when:"신차 구매 AI·딜러 상담",period:"2025.6",
+ title:"신차 구매 AI 챗봇·딜러 상담 서비스 (사이드프로젝트)",role:"기획 · UXUI 디자인 · 참여 90%",meta:"카카카 · 사이드프로젝트",
+ figma:"https://www.figma.com/design/S5m5OFzWB5fOAIyHy5Br4z/%EC%B9%B4%EC%B9%B4%EC%B9%B4_6.18?node-id=0-1",
+ card:"차량 정보·랭킹·상담이 흩어져 신차 구매 판단이 어려움.",
+ desc:"신차 구매를 돕는 사이드프로젝트 카카카입니다. 기획과 디자인에 참여해, 차량검색과 실시간 랭킹, AI 차량 요약(장점·단점·추천), 딜러 상담 목록, AI 챗봇의 인기 질문과 구매 상담 대화, 회원가입까지 구매 판단부터 상담 연결까지의 흐름을 설계했습니다.",
+ context:"신차 구매 검토자용 차량 정보·AI 상담 서비스. 사이드프로젝트로 기획·디자인 참여.",
+ problem:"차량 정보·랭킹·상담이 흩어져 신차 구매 판단이 어려움.",
+ idea:"검색·랭킹으로 후보를 좁히고, AI 요약과 챗봇 상담으로 판단을 돕고, 딜러 상담으로 연결.",
+ solution:"차량검색·랭킹·AI 차량 요약·딜러 상담·AI 챗봇을 한 서비스 흐름으로 연결.",
+ points:["차량검색·랭킹 — 제조사·모델·상세모델 검색과 실시간 인기 차량 랭킹, 맞춤 추천", "차량 상세 — 카카카 AI 차량 요약(Positive·Negative·Recommendation)과 트림별 성능·가격 비교", "딜러 상담 — 딜러별 상담 목록과 안 읽은 메시지 수, 즐겨찾기 표시", "AI 챗봇 — 인기 질문, 유지비 계산기, 구매 시기·예산·목적을 묻는 구매 상담 대화와 대화 기록", "회원가입 — 이메일·휴대폰 인증과 약관 동의 흐름"],
+ gallery:[["assets/projects/kakaka/main-search.png", "차량검색 — 제조사·모델 검색과 카카카 랭킹, 맞춤 추천"], ["assets/projects/kakaka/ranking.png", "카카카 랭킹 — 실시간 인기 차량과 카카카 평점 확인"], ["assets/projects/kakaka/detail-ai-summary.png", "차량 상세 — AI 차량 요약과 트림별 가격·성능 비교"], ["assets/projects/kakaka/dealer-consult.png", "상담 — 딜러별 상담 목록과 안 읽은 메시지 확인"], ["assets/projects/kakaka/ai-chatbot-main.png", "AI 챗봇 메인 — AI 대화하기·유지비 계산기·랭킹·딜러 순위와 인기 질문"], ["assets/projects/kakaka/ai-chat.png", "AI 대화 — 구매 시기·예산·목적을 입력받는 구매 상담 대화"], ["assets/projects/kakaka/questions.png", "질문 — 인기 질문과 자주하는 질문 목록"], ["assets/projects/kakaka/signup.png", "회원가입 — 이메일·비밀번호·휴대폰 인증과 약관 동의"]]},
+{id:"madang",name:"마당 Madang",cat:"landing",when:"부동산 경매 멤버십 랜딩",period:"2024.6",
+ title:"부동산 경매 플랫폼 마당 멤버십·Mazit 랜딩 페이지",role:"UXUI 디자인 · 참여 100%",meta:"Madang Landing Page · 멤버십",
+ figma:"https://www.figma.com/design/IWcBm3CuS3Wj8JPDUCIwcr/%EC%99%B8%EB%B6%80%EC%9A%A9_%E1%84%89%E1%85%A1%E1%86%BC%E1%84%89%E1%85%A6%E1%84%91%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%B5-%E1%84%8B%E1%85%AC%E1%84%8C%E1%85%AE%E1%84%8C%E1%85%A1%E1%86%A8%E1%84%8B%E1%85%A5%E1%86%B8%E1%84%8B%E1%85%AD%E1%86%BC?node-id=0-1&t=OKAYof4M7YCym0So-1",
+ card:"멤버십 혜택과 커뮤니티 가치를 한 페이지에서 설득해야 함.",
+ desc:"부동산 경매 플랫폼 마당의 멤버십 랜딩 페이지와 커뮤니티 Mazit 소개 페이지입니다. 등기 무제한열람·권리분석 PLUS·입찰결과 PLUS 같은 멤버십 혜택을 한눈에 보여주고, 타사 멤버십과의 가격·서비스 비교, 무료체험 안내까지 가입 설득 흐름으로 구성했습니다.",
+ context:"부동산 경매 플랫폼 마당의 멤버십 가입 유도 랜딩 페이지.",
+ problem:"멤버십 혜택과 커뮤니티 가치를 한 페이지에서 설득해야 함.",
+ idea:"혜택 요약 → 가격 비교 → 서비스 비교 → 무료체험 순으로 설득 단계를 쌓음.",
+ solution:"멤버십 혜택·가격 비교·서비스 비교·Mazit 커뮤니티 소개를 한 랜딩 흐름으로 연결.",
+ points:["멤버십 혜택 — 등기 무제한열람·등기 신규발급·권리분석 PLUS·미납 관리비·입찰결과 PLUS를 아이콘 그리드로 요약", "가격 비교 — 타사 멤버십 91,000원과 마당+멤버십 18,900원을 나란히 비교", "서비스 비교 — 베이직과 마당+멤버십의 항목별 제공 범위를 표로 비교", "Mazit 소개 — 경매 전문가 물건추천·분석과 온/오프라인 스터디 커뮤니티 가치 안내"],
+ thumb:"assets/projects/madang/hero-thumb.jpg",
+ gallery:[["assets/projects/madang/membership-full.png", "PC · 멤버십 랜딩 페이지 전체 — Madang MEMBERSHIP 히어로, 멤버십 혜택, 가격·서비스 비교, 등기·권리분석·입찰결과 안내까지 한 페이지 흐름"], ["assets/projects/madang/mazit-full.png", "PC · Mazit 소개 페이지 전체 — 경매 전문가 물건추천·분석, 온/오프라인 스터디 커뮤니티와 이용 후기까지 한 페이지 흐름"]]},
+{id:"goseon",name:"고선생 화덕생선구이",cat:"landing",when:"브랜드 랜딩 페이지",period:"2024.5",
+ title:"화덕 생선구이 브랜드 랜딩 페이지",role:"UXUI 디자인 · 참여 100%",meta:"고선생화덕생선구이 Landing Page",
+ figma:"https://www.figma.com/design/rtJBNz1VPkAiKV9LhxkgYh/%EC%99%B8%EB%B6%80%EC%9A%A9_%E1%84%80%E1%85%A9%E1%84%89%E1%85%A5%E1%86%AB%E1%84%89%E1%85%A2%E1%86%BC%E1%84%92%E1%85%AA%E1%84%83%E1%85%A5%E1%86%A8%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%AB%E1%84%80%E1%85%AE%E1%84%8B%E1%85%B5?node-id=0-1&t=gY3MtqPVUnRSsN29-1",
+ card:"브랜드 이야기·메뉴·서비스·매장 안내를 한 페이지에서 보여줘야 함.",
+ desc:"강릉 화덕 생선구이 브랜드 고선생의 랜딩 페이지입니다. 500도 화덕에서 직접 굽는 생선구이를 히어로로 내세우고, 브랜드 이야기와 핵심 메뉴(메인·식사·사이드), 솥밥 메뉴 카드, 주문 안내, 특별 서비스와 매장 안내까지 한 페이지 흐름으로 구성했습니다.",
+ context:"화덕 생선구이 브랜드 고선생의 브랜드·메뉴 소개 랜딩 페이지.",
+ problem:"브랜드 이야기·메뉴·서비스·매장 안내를 한 페이지에서 보여줘야 함.",
+ idea:"히어로에서 핵심 메시지를 먼저 보여주고, 메뉴와 서비스로 신뢰를 쌓아 주문·매장 안내로 연결.",
+ solution:"히어로·브랜드·메뉴·주문 안내·특별 서비스·매장 안내를 한 랜딩 흐름으로 연결.",
+ points:["히어로 — High end 호텔 퀄리티, 500도 화덕에서 직접 굽는 화덕 생선구이 메시지와 대표 이미지", "메뉴 — 메인메뉴·식사메뉴·사이드메뉴 탭과 갈비솥밥·오징어솥밥·전복솥밥 카드", "주문 안내 — 화덕에서 구운 고급 요리를 집에서 만나는 오마카세 주문 배너", "특별 서비스 — 강릉 바다 신선한 식재료, 애완동물 동반, 전통 노하우, 셀프바 등 서비스 그리드"],
+ thumb:"assets/projects/goseon/hero-thumb.jpg",
+ gallery:[["assets/projects/goseon/full-page.jpg", "PC · 메인 페이지 전체 — 히어로부터 브랜드 소개, 메뉴, 주문 안내, 특별 서비스, 매장 안내까지 한 페이지 흐름"]]},
+{id:"72time",name:"72타임",cat:"landing",when:"명품 쇼핑 상세·배송 안내",period:"2025.5",
+ title:"명품 쇼핑 상품 상세·배송 안내 페이지",role:"UXUI 디자인 · 참여 100%",meta:"72타임 · 72TIME",
+ figma:"https://www.figma.com/design/yJD2IQXWIz4ZY9HsKyzVPv/%EC%99%B8%EB%B6%80%EC%9A%A9_72%ED%83%80%EC%9E%84?node-id=0-1&t=HhdshimGcJIZLpwN-1",
+ card:"해외 배송·정품 감정·배송 기간에 대한 불안이 구매를 막음.",
+ desc:"명품 쇼핑몰 72타임의 상품 상세 상단과 배송 안내 페이지입니다. 해외 배송과 국내 배송 상품을 구분해 안내하고, 3차 정품 감정 프로세스와 8단계 정품 검수, 취소·반품·교환, 포장 예시, 구매 전 체크포인트, A/S 안내까지 구매 전 불안을 줄이는 정보를 한 흐름으로 정리했습니다.",
+ context:"명품 쇼핑몰 72타임 구매자용 상품 상세·배송 안내 페이지.",
+ problem:"해외 배송·정품 감정·배송 기간에 대한 불안이 구매를 막음.",
+ idea:"배송 구분과 정품 감정 과정을 단계 그림으로 보여줘 구매 전 확인을 쉽게 함.",
+ solution:"해외/국내 배송 안내·정품 감정 프로세스·반품·포장·A/S 안내를 한 상세 흐름으로 연결.",
+ points:["상품 상단 — 해외 배송/국내 배송 상품 구분과 전세계 최저가 명품 쇼핑 메시지", "배송안내 — 3차 정품 감정 프로세스(이태리 물류센터 → 국내 본사 → 한국명품감정원)와 7일 이내 배송완료 안내", "8단계 정품 검수 — 부티크 선별부터 패킹 촬영까지 해외/국내 배송별 검수 단계 비교", "취소·반품·교환과 포장 예시 — 반품 비용, 올바른/잘못된 포장 예시, 구매 전 체크포인트", "A/S 안내 — 무상 A/S 기간과 절차, 고객센터 안내"],
+ thumb:"assets/projects/72time/top-overseas.jpg",
+ gallery:[["assets/projects/72time/part-1.jpg", "상품 상단·배송안내 — 전세계 최저가 명품 쇼핑 히어로, 해외 배송 배너, 3차 정품 감정 프로세스와 상품 관련 안내", "slice-first"],
+ ["assets/projects/72time/part-2.jpg", "배송/통관·취소/반품/교환 — 8단계 정품 검수, 반품 비용과 올바른/잘못된 포장 예시", "slice-mid"],
+ ["assets/projects/72time/part-3.jpg", "구매 전·반품/교환 체크포인트 — 불량으로 보기 어려운 사례와 소재 및 마감 안내", "slice-mid"],
+ ["assets/projects/72time/part-4.jpg", "A/S 안내·고객센터 — 안경/선글라스, 포장 및 구성품, 사용 시 주의사항, A/S 절차와 고객센터 안내", "slice-last", "상품 상세·배송 안내 페이지 전체 — 해외 배송 안내 상단부터 3차 정품 감정·8단계 정품 검수, 취소·반품·교환, 포장 예시, 체크포인트, A/S 안내와 고객센터까지 한 페이지 흐름 (국내 배송 상품은 상단 배너만 '본상품은 국내 배송입니다'로 교체)"]]}
+
+];
+
+var EXP=[
+ {
+  "when": "2026.10 – 재직중",
+  "co": "(주)플레이투게더",
+  "logo": "assets/logo-playtogether.png",
+  "logoCls": "is-wide",
+  "role": "SK Hynix AX/OpEx 관리회계 · 차장",
+  "free": "프리랜서",
+  "meta": "SK Hynix · 2026.10 – 재직중 · OpEx 관리회계 · 차장 · 프리랜서",
+  "sub": "",
+  "desc": [
+   "관리회계 모듈 UXUI 피그마 디자인 업무를 담당하는 차장으로 현재 재직 중입니다."
+  ],
+  "points": [],
+  "duties": [],
+  "groups": []
+ },
+ {
+  "when": "2025.11 – 2026.06",
+  "co": "(주)알알알코리아",
+  "logo": "assets/logo-rrrk.svg",
+  "logoCls": "is-wide",
+  "role": "디자인팀 팀장 · 8개월",
+  "free": "",
+  "meta": "(주)알알알코리아 · 2025.11 – 2026.06 · 8개월 · 디자인팀 팀장",
+  "sub": "AI 기반 실물자산 시세 조회 및 비교견적 플랫폼",
+  "desc": [
+   "(주)알알알코리아 디자인팀 팀장으로 AI 기반 실물자산 시세 조회 및 비교견적 플랫폼의 디자인을 총괄했습니다."
+  ],
+  "points": [
+   "전사 디자인 로드맵 설계",
+   "디자인 가이드라인 수립",
+   "IA(정보구조) 설계",
+   "고충실도 프로토타입 제작"
+  ],
+  "duties": [],
+  "groups": []
+ },
+ {
+  "when": "2025.01 – 2025.03",
+  "co": "(주)에코아이티",
+  "logo": "assets/logo-ecoit.png",
+  "logoCls": "is-wide",
+  "role": "Samsung Nerp부서 · 과장 · 3개월",
+  "free": "프리랜서",
+  "meta": "(주)에코아이티 · Samsung Nerp부서 · 과장 · 프리랜서 · 3개월",
+  "sub": "",
+  "desc": [
+   "(주)에코아이티 소속 프리랜서로 Samsung Nerp부서에서 과장으로 근무하며 Sales Portal UX/UI를 담당했습니다. 삼성 디자인가이드를 기반으로 시스템 변경을 적용했습니다.",
+   "삼성 R&D와 협력해 Sales Portal의 UX/UI를 담당했습니다. 대규모 조직이 쓰는 B2B 포털인 만큼, 기존 가이드 안에서 일관성을 지키며 시스템을 바꾸는 작업이 핵심이었습니다."
+  ],
+  "points": [
+   "삼성 디자인가이드 기반 시스템 변경 적용",
+   "삼성 R&D 협력 프로젝트",
+   "기획자·개발자·퍼블리셔와 협업해 UI/UX 단독 책임"
+  ],
+  "duties": [
+   {
+    "t": "비즈니스 요구사항에 대한 적절한 대처 및 리드",
+    "items": [
+     "삼성R&amp;D와 협력업체의 기획자 및 개발자, PM 등과 소통하며 업무 수행",
+     "신규 거래선, 법인 도입 등의 화면 구성 디자인 콘텐츠 관리"
+    ]
+   },
+   {
+    "t": "삼성 디자인가이드에 따른 시스템 변경사항을 일정 내에 적용",
+    "items": [
+     "삼성R&amp;D의 디자인가이드 토대로 기획, 개발팀 간의 기술적 이슈 협의 및 해결방안 도출",
+     "팝업을 최소화하며 불필요한 부분은 제거하고 간략하고 효율성있게 디자인 제작",
+     "사용자가 서비스를 사용하면서 편하고 쉽게 이해하도록 설계해서 개선하며 변경"
+    ]
+   },
+   {
+    "t": "PL급 디자인 수행업무 처리",
+    "items": [
+     "개발 일정에 지장 없이 일정 관리 철저",
+     "개발자별 각각 맡고 있는 프로젝트 기획 및 흐름 전부 파악"
+    ]
+   },
+   {
+    "t": "개발 일정에 지장 없이 일정 관리 철저",
+    "items": [
+     "기획자가 제작해야할 스토리보드가 업데이트가 안되어 개발자는 FIGMA내에서 최신 버전을 확인하며 개발이 이루어짐",
+     "정확한 시간, 어느부분이 어떻게 수정되었는지 모르기 때문에 기획자와 개발자 사이에서 직접 수정내용을 전달하며 진행함"
+    ]
+   },
+   {
+    "t": "퍼블리셔와 긴밀한 업무 수행 (CSS 및 세부적인 수정사항)",
+    "items": [
+     "디자이너가 혼자이기 때문에 삼성R&amp;D, 협력사 또는 PM에게 직접 물어보고 소통, 전달 이슈를 해결해야 함"
+    ]
+   }
+  ],
+  "groups": []
+ },
+ {
+  "when": "2024.10 – 2025.01",
+  "co": "(주)정데이타시스템",
+  "logo": "assets/logo-jds.png",
+  "logoCls": "is-square",
+  "role": "Samsung Nerp부서 · 과장 · 2개월",
+  "free": "프리랜서",
+  "meta": "(주)정데이타시스템 · Samsung Nerp부서 · 과장 · 프리랜서 · 2개월",
+  "sub": "",
+  "desc": [
+   "(주)정데이타시스템 소속 프리랜서로 Samsung Nerp부서에서 과장으로 근무하며 Sales Portal UX/UI를 담당했습니다. 삼성 디자인가이드를 기반으로 시스템 변경을 적용했습니다.",
+   "삼성 R&D와 협력해 Sales Portal의 UX/UI를 담당했습니다. 대규모 조직이 쓰는 B2B 포털인 만큼, 기존 가이드 안에서 일관성을 지키며 시스템을 바꾸는 작업이 핵심이었습니다."
+  ],
+  "points": [
+   "삼성 디자인가이드 기반 시스템 변경 적용",
+   "삼성 R&D 협력 프로젝트",
+   "기획자·개발자·퍼블리셔와 협업해 UI/UX 단독 책임"
+  ],
+  "duties": [
+   {
+    "t": "비즈니스 요구사항에 대한 적절한 대처 및 리드",
+    "items": [
+     "삼성R&amp;D와 협력업체의 기획자 및 개발자, PM 등과 소통하며 업무 수행",
+     "신규 거래선, 법인 도입 등의 화면 구성 디자인 콘텐츠 관리"
+    ]
+   },
+   {
+    "t": "삼성 디자인가이드에 따른 시스템 변경사항을 일정 내에 적용",
+    "items": [
+     "삼성R&amp;D의 디자인가이드 토대로 기획, 개발팀 간의 기술적 이슈 협의 및 해결방안 도출",
+     "팝업을 최소화하며 불필요한 부분은 제거하고 간략하고 효율성있게 디자인 제작",
+     "사용자가 서비스를 사용하면서 편하고 쉽게 이해하도록 설계해서 개선하며 변경"
+    ]
+   },
+   {
+    "t": "PL급 디자인 수행업무 처리",
+    "items": [
+     "개발 일정에 지장 없이 일정 관리 철저",
+     "개발자별 각각 맡고 있는 프로젝트 기획 및 흐름 전부 파악"
+    ]
+   },
+   {
+    "t": "개발 일정에 지장 없이 일정 관리 철저",
+    "items": [
+     "기획자가 제작해야할 스토리보드가 업데이트가 안되어 개발자는 FIGMA내에서 최신 버전을 확인하며 개발이 이루어짐",
+     "정확한 시간, 어느부분이 어떻게 수정되었는지 모르기 때문에 기획자와 개발자 사이에서 직접 수정내용을 전달하며 진행함"
+    ]
+   },
+   {
+    "t": "퍼블리셔와 긴밀한 업무 수행 (CSS 및 세부적인 수정사항)",
+    "items": [
+     "디자이너가 혼자이기 때문에 삼성R&amp;D, 협력사 또는 PM에게 직접 물어보고 소통, 전달 이슈를 해결해야 함"
+    ]
+   }
+  ],
+  "groups": []
+ },
+ {
+  "when": "2023.11 – 2024.07",
+  "co": "데이터봇",
+  "logo": "assets/logo-databot.svg",
+  "logoCls": "is-wide",
+  "role": "UI/UX 디자인 담당 팀장 · 9개월",
+  "free": "",
+  "meta": "(주)데이터봇 · 2023.11 – 2024.07 · 9개월 · UI/UX 디자인 담당 팀장",
+  "sub": "데이터봇 디지털 플랫폼 UI/UX",
+  "desc": [
+   "UI/UX 디자인 담당 팀장으로 디지털 플랫폼의 경험을 책임졌습니다. 복잡한 데이터를 다루는 제품에서 사용자가 길을 잃지 않도록 구조와 화면을 설계했습니다."
+  ],
+  "points": [
+   "디지털 플랫폼 UI/UX 단독 책임",
+   "기획자·개발자·퍼블리셔 협업",
+   "Figma 기반 디자인 시스템 구축 역량 발휘"
+  ],
+  "duties": [
+   {
+    "t": "프로젝트 계획 수립",
+    "items": [
+     "팀 목표 및 일정 설정, 자원 할당, 예산 편성 등"
+    ]
+   },
+   {
+    "t": "프로젝트 진행 상황 모니터링",
+    "items": [
+     "작업 진도율 체크, 이슈 발생 시 대응 방안 마련 등"
+    ]
+   },
+   {
+    "t": "프로젝트 완료 및 평가",
+    "items": [
+     "성과 분석, 개선 사항 도출 등"
+    ]
+   },
+   {
+    "t": "제품/서비스 설계 — 요구사항 분석, UI/UX 디자인, 프로토타입 제작",
+    "items": []
+   }
+  ],
+  "groups": []
+ },
+ {
+  "when": "2017.03 – 2022.06",
+  "co": "일삼헤르츠",
+  "logo": "assets/logo-13hertz.png",
+  "logoCls": "is-wide",
+  "role": "대표이사 및 디자인담당",
+  "free": "",
+  "meta": "(주)일삼헤르츠 · 2017.03 – 2022.06 · 대표이사 및 디자인담당",
+  "sub": "디웨일 · 집코디",
+  "desc": [
+   "대표이사이자 디자인담당으로 서비스를 만들고 운영했습니다. 그 전 13hz 대표 시절에는 족발야시장 브랜딩 및 CI와 집코디 베타를 진행했습니다."
+  ],
+  "points": [
+   "디웨일, 집코디 서비스 제작·운영",
+   "족발야시장 브랜딩 및 CI (13hz, 2015.07 – 2017.03)",
+   "사업과 디자인을 함께 책임진 경험"
+  ],
+  "duties": [],
+  "groups": [
+   {
+    "label": "법인 사업자",
+    "period": "2017.03 – 2022.06",
+    "sections": [
+     {
+      "h": "자사 서비스",
+      "entries": [
+       {
+        "t": "디웨일",
+        "items": [
+         "서비스 운영 (국외, 해외 상품 DB 제공 및 상품관리/판매솔루션) 및 중국 현지 배송대행지 설립"
+        ]
+       },
+       {
+        "t": "집코디",
+        "items": [
+         "인테리어 중개 플랫폼 및 인테리어 공사 진행"
+        ]
+       }
+      ]
+     },
+     {
+      "h": "연혁",
+      "history": [
+       "2017.03 (주)일삼헤르츠 법인 전환",
+       "2017.03 산업디자인 전문회사 취득-디자인진흥원",
+       "2017.04 기업부설연구소 설립-한국산업기술협회",
+       "2017.04 벤처인증-기술보증기금",
+       "2017.07 청년턴제 시행-창업진흥원",
+       "2017.10 현대카드 데이터크롤링 벤더 협약-약 5억원 계약",
+       "2017.11 R&D 사업으로 집코디 플랫폼 고도화",
+       "2018.03 신용보증기금 2030스타트업 보증협약-10억 융자",
+       "2019.10 기술신용평가 기술등급 T-3평가",
+       "2019.11 디웨일 데이터 수집 플랫폼 개발",
+       "2020.06 데이터 수집 기반 온라인 이커머스 플랫폼 오픈",
+       "2020.12 이커머스 오픈마켓 '몰리' 베타 서비스"
+      ]
+     },
+     {
+      "h": "업무 내용",
+      "entries": [
+       {
+        "t": "프로젝트 관리",
+        "items": [
+         "프로젝트 계획 수립 : 팀 목표 및 일정 설정, 자원 할당, 예산 편성 등",
+         "프로젝트 진행 상황 모니터링 : 작업 진도율 체크, 이슈 발생 시 대응 방안 마련 등",
+         "프로젝트 완료 및 평가 : 성과 분석, 개선 사항 도출 등"
+        ]
+       },
+       {
+        "t": "기술 프로듀서",
+        "items": [
+         "제품/서비스 설계 : 요구사항 분석, UI/UX 디자인, 프로토타입 제작 등",
+         "개발 프로세스 관리 : 코드 리뷰, 테스트, 성능 최적화 등",
+         "기술 문서 작성 : 제품/서비스 설명서, API 문서 등"
+        ]
+       },
+       {
+        "t": "위험 관리",
+        "items": [
+         "위험 요인 식별 : 예상치 못한 문제 발생 가능성 파악",
+         "위험 대응책 마련 : 대안 모색, 백업 플랜 수립 등",
+         "위험 추적 및 보고 : 문제 발생 시 원인 분석, 해결 방안 제시 등"
+        ]
+       },
+       {
+        "t": "인사, 노무, 회계 등 자금 운영",
+        "items": [
+         "직원 채용 및 교육",
+         "급여 지급 및 세금 납부",
+         "재무 상태 및 경영 실적 분석",
+         "자산 관리 및 투자 결정 등"
+        ]
+       },
+       {
+        "t": "전반적인 디자인 업무 총괄",
+        "items": [
+         "디자인 전략 수립",
+         "디자인 프로세스 관리",
+         "디자인 결과물 검토 및 수정",
+         "디자인 리소스 관리 및 공유"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2015.07 – 2017.03",
+  "co": "13hz",
+  "logo": "assets/logo-13hertz.png",
+  "logoCls": "is-wide",
+  "role": "대표이사 · 디자인 · 노무,인사 · 1년 7개월",
+  "free": "",
+  "meta": "13hz · 2015.07 – 2017.03 · 대표이사 · 디자인 · 노무,인사 · 1년 7개월",
+  "sub": "",
+  "desc": [
+   "족발야시장 브랜딩 및 CI를 진행하고, 집코디 베타 서비스를 만들었습니다."
+  ],
+  "points": [],
+  "duties": [],
+  "groups": [
+   {
+    "label": "개인 사업자",
+    "period": "2015.07 – 2017.03",
+    "sections": [
+     {
+      "h": "주요 프로젝트",
+      "entries": [
+       {
+        "t": "족발야시장",
+        "link": "https://xn--ih3bm7ju8bi1cb3a.com/",
+        "items": [
+         "브랜딩 및 CI 제작 이외 CI/BI, 화장품 패키지, 각종 인쇄물 등"
+        ]
+       },
+       {
+        "t": "집코디",
+        "items": [
+         "인테리어 중개 플랫폼 및 인테리어 공사 진행"
+        ]
+       }
+      ]
+     },
+     {
+      "h": "연혁",
+      "history": [
+       "2015.07 개인사업자 설립 13hz",
+       "2015.12 이화여자대학교 산학 협력관 입주",
+       "2017.01 집코디 서비스 베타 런칭",
+       "2017.02 집코디 상표권 출원"
+      ]
+     },
+     {
+      "h": "업무 내용",
+      "entries": [
+       {
+        "t": "경영관리",
+        "items": [
+         "회사의 경영 전략 수립 및 실행, 재무회계 처리, 인력 채용 및 관리, 조직 구성 및 운영 등을 담당",
+         "재무회계: 매출 및 지출 관리, 세무신고, 예산 편성 및 집행, 자산 및 부채 관리 등을 수행",
+         "인력 채용 및 관리: 직원 모집 및 선발, 교육 및 훈련, 급여 지급 및 보험 가입 등을 수행",
+         "조직 구성 및 운영: 부서별 역할 및 책임 설정, 업무 프로세스 개선 및 효율화, 조직 문화 조성 등을 수행"
+        ]
+       },
+       {
+        "t": "디자인 기획",
+        "items": [
+         "제품이나 서비스의 디자인 방향성을 결정하고, 이를 구체화하기 위한 계획을 수립",
+         "디자인 컨셉 도출: 고객 요구사항 분석, 시장 조사, 경쟁사 분석 등을 통해 디자인 컨셉을 도출",
+         "디자인 시안 제작: 디자인 프로그램을 이용하여 디자인 시안을 제작",
+         "디자인 수정 및 보완: 고객 피드백을 반영하여 디자인 시안을 수정하고 보완"
+        ]
+       },
+       {
+        "t": "디자인 구현",
+        "items": [
+         "디자인 시안을 실제 제품이나 서비스에 적용",
+         "제품/서비스 제작: 디자인 시안을 바탕으로 제품이나 서비스를 제작",
+         "인쇄물 제작: 디자인 시안을 바탕으로 인쇄물을 제작",
+         "마케팅 활동 지원: 제품이나 서비스 홍보를 위한 마케팅 활동을 지원"
+        ]
+       },
+       {
+        "t": "인사, 노무, 회계 등 자금 운영",
+        "items": [
+         "직원 채용 및 교육",
+         "급여 지급 및 세금 납부",
+         "재무 상태 및 경영 실적 분석",
+         "자산 관리 및 투자 결정 등"
+        ]
+       },
+       {
+        "t": "전반적인 디자인 업무 총괄",
+        "items": [
+         "디자인 전략 수립",
+         "디자인 프로세스 관리",
+         "디자인 결과물 검토 및 수정",
+         "디자인 리소스 관리 및 공유"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "when": "2012.08 – 2014.04",
+  "co": "한국윈텍",
+  "logo": "assets/logo-wintec.png",
+  "logoCls": "is-wide",
+  "role": "디자인팀 사원 · 1년 8개월",
+  "free": "",
+  "meta": "한국윈텍 · 2012.08 – 2014.04 · 디자인팀 사원 · 1년 8개월",
+  "sub": "",
+  "desc": [
+   "디자인팀 사원으로 실사 프린트와 디자인 업무를 담당했습니다."
+  ],
+  "points": [],
+  "duties": [
+   {
+    "t": "블라인드 패턴 디자인 담당",
+    "items": [
+     "블라인드 원단의 디자인 방향성을 결정하고, 이를 구체화하기 위한 계획을 수립",
+     "고객 요구사항 분석, 시장 조사, 경쟁사 분석 등을 통해 디자인 컨셉을 도출",
+     "디자인 프로그램을 이용하여 디자인 시안을 제작",
+     "고객 피드백을 반영하여 디자인 시안을 수정하고 보완"
+    ]
+   },
+   {
+    "t": "블라인드 프린트 담당",
+    "items": [
+     "자체 제작한 디자인 시안을 실제 블라인드에 적용",
+     "블라인드 원단에 직접 프린팅"
+    ]
+   }
+  ],
+  "groups": []
+ },
+ {
+  "when": "2012.05 – 2012.08",
+  "co": "하얏트리젠시 제주호텔",
+  "logo": "assets/logo-hyatt-regency.png",
+  "logoCls": "is-tall",
+  "role": "홍보마케팅팀 인턴 · 4개월",
+  "free": "",
+  "meta": "하얏트리젠시 제주호텔 · 2012.05 – 2012.08 · 홍보마케팅팀 인턴 · 4개월",
+  "sub": "",
+  "desc": [
+   "홍보마케팅팀 인턴으로 호텔 홍보마케팅 디자인을 담당하며 커리어를 시작했습니다."
+  ],
+  "points": [],
+  "duties": [
+   {
+    "t": "브랜드 디자인 가이드라인 구축",
+    "items": [
+     "인쇄물, 디스플레이, 아트웍, 기물 스타일링, 유니폼 등 호텔 전반적인 디자인 기획을 담당"
+    ]
+   },
+   {
+    "t": "인쇄물 디자인",
+    "items": [
+     "리플렛, 포스터, POP 등 디자인 기획 및 제작"
+    ]
+   },
+   {
+    "t": "디스플레이 디자인",
+    "items": [
+     "현수막, 배너 등 디자인 기획 및 제작"
+    ]
+   },
+   {
+    "t": "아트웍 디자인",
+    "items": [
+     "집기, 시즌별 데코 등 시각/인테리어 디자인작업을 수행"
+    ]
+   },
+   {
+    "t": "광고 전략 수립 및 진행",
+    "items": [
+     "방송, 신문, 잡지의 취재 지원 및 보도자료 작성, 배포, 광고 제작 등을 담당"
+    ]
+   },
+   {
+    "t": "다양한 패키지 디자인 및 판매",
+    "items": [
+     "시즌별로 어떤 프로모션들이 있는지 알리고, 이를 위한 패키지 디자인을 제작"
+    ]
+   },
+   {
+    "t": "지역사회와 교류 및 홍보 활동",
+    "items": [
+     "호텔의 이미지를 만들기 위해 지역사회와의 교류 및 홍보 활동을 기획하고 진행"
+    ]
+   }
+  ],
+  "groups": []
+ }
+];
+
+/* experience accordion render — 평소에는 회사·기간·역할만 보이고,
+   클릭하면 상세 설명이 펼쳐진다 (이력서 느낌은 유지, 흐름은 가볍게) */
+var expList=document.getElementById('expList');
+function expDetailHtml(e){
+  var html='<div class="e-detail">';
+  if(e.sub) html+='<p class="e-sub">'+e.sub+'</p>';
+  html+='<p class="e-meta">'+e.meta+'</p>';
+  html+=e.desc.map(function(t){return '<p class="e-desc">'+t+'</p>'}).join('');
+  if(e.points.length) html+='<ul class="e-points">'+e.points.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>';
+  if(e.duties.length){
+    html+='<div class="e-duties"><h4>업무 내용</h4>'+e.duties.map(function(d){
+      return '<div class="e-duty"><p class="e-duty-t">'+d.t+'</p>'+
+        (d.items.length?'<ul>'+d.items.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>':'')+'</div>';
+    }).join('')+'</div>';
+  }
+  e.groups.forEach(function(g){
+    html+='<div class="e-duties"><h4>'+g.label+(g.period?' <span>'+g.period+'</span>':'')+'</h4>'+
+      g.sections.map(function(sec){
+        var body='';
+        if(sec.entries) body=sec.entries.map(function(en){
+          return '<div class="e-duty"><p class="e-duty-t">'+en.t+
+            (en.link?'<a class="e-duty-link" href="'+en.link+'" target="_blank" rel="noopener" aria-label="'+en.t+' 사이트 새 탭으로 열기">사이트 보기 ↗</a>':'')+
+            '</p><ul>'+
+            en.items.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul></div>';
+        }).join('');
+        if(sec.history) body='<ul class="e-history">'+sec.history.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>';
+        return '<div class="e-section"><h5>'+sec.h+'</h5>'+body+'</div>';
+      }).join('')+'</div>';
+  });
+  return html+'</div>';
+}
+expList.innerHTML = EXP.map(function(e,i){
+  return '<div class="exp-row">'+
+    '<button class="exp-head" aria-expanded="false" aria-controls="exp-body-'+i+'">'+
+      '<span class="e-when">'+e.when+'</span>'+
+      '<span class="e-logo"><img src="'+e.logo+'" alt="" loading="lazy"'+(e.logoCls?' class="'+e.logoCls+'"':'')+'></span>'+
+      '<span class="e-main"><span class="e-co">'+e.co+(e.free?'<span class="free">'+e.free+'</span>':'')+'</span>'+
+      '<span class="e-role">'+e.role+'</span></span>'+
+      '<span class="e-plus" aria-hidden="true">+</span>'+
+    '</button>'+
+    '<div class="e-body" id="exp-body-'+i+'"><div class="e-body-inner">'+
+      expDetailHtml(e)+
+    '</div></div></div>';
+}).join('');
+expList.addEventListener('click',function(ev){
+  var head=ev.target.closest('.exp-head'); if(!head) return;
+  var row=head.parentElement, willOpen=!row.classList.contains('open');
+  /* 한 번에 하나의 항목만 펼친다 — 다른 항목을 열면 이전 항목은 닫힌다 */
+  expList.querySelectorAll('.exp-row.open').forEach(function(other){
+    other.classList.remove('open');
+    other.querySelector('.exp-head').setAttribute('aria-expanded','false');
+  });
+  row.classList.toggle('open',willOpen);
+  head.setAttribute('aria-expanded',willOpen);
+});
+
+/* Work 목록은 기간 최신순 — 같은 기간이면 기존 순서 유지(안정 정렬) */
+PROJECTS.sort(function(a,b){
+  function key(p){var t=p.period.split('.');return (+t[0])*100+(+t[1]);}
+  return key(b)-key(a);
+});
+
+/* work rows render */
+var rowsEl=document.getElementById('rows');
+rowsEl.innerHTML = PROJECTS.map(function(p){
+  return '<button class="row" data-cat="'+p.cat+'" data-open="'+p.id+'">'+
+    '<span class="r-ico"><img src="'+(p.thumb||p.gallery[0][0])+'" alt="" loading="lazy"></span>'+
+    '<span class="r-name">'+p.name+(p.ai?'<span class="ai-tag">AI 협업</span>':'')+'</span>'+
+    '<span class="r-desc">'+p.period+' · '+p.when+' — '+p.card+'</span>'+
+    '<span class="r-arrow">→</span></button>';
+}).join('');
+
+/* filters */
+document.getElementById('filters').addEventListener('click',function(e){
+  var btn=e.target.closest('.filter'); if(!btn) return;
+  document.querySelectorAll('.filter').forEach(function(f){f.classList.remove('on')});
+  btn.classList.add('on');
+  var cat=btn.dataset.filter;
+  document.querySelectorAll('.row').forEach(function(r){
+    r.classList.toggle('hide', cat!=='all' && r.dataset.cat!==cat);
+  });
+});
+
+/* case dialog */
+var dlg=document.getElementById('case'), dlgBody=document.getElementById('dlgBody');
+/* 팝업이 열려 있는 동안 뒤 메인 화면이 함께 스크롤되지 않도록 잠그고,
+   닫을 때 원래 스크롤 위치로 그대로 되돌린다 */
+var lockedScrollY=null;
+function lockScroll(){
+  if(lockedScrollY!==null) return;
+  lockedScrollY=window.scrollY||window.pageYOffset||0;
+  document.body.style.top=(-lockedScrollY)+'px';
+  document.documentElement.classList.add('scroll-locked');
+}
+function unlockScroll(){
+  if(lockedScrollY===null) return;
+  var y=lockedScrollY; lockedScrollY=null;
+  document.documentElement.classList.remove('scroll-locked');
+  document.body.style.top='';
+  var root=document.documentElement, prev=root.style.scrollBehavior;
+  root.style.scrollBehavior='auto';
+  window.scrollTo(0,y);
+  root.style.scrollBehavior=prev;
+}
+function openCase(id){
+  var idx=PROJECTS.findIndex(function(p){return p.id===id});
+  var p=PROJECTS[idx], next=PROJECTS[(idx+1)%PROJECTS.length];
+  document.getElementById('dlgTitle').textContent=p.name;
+  var fl=document.getElementById('dlgFigma');
+  if(p.figma){fl.href=p.figma; fl.style.display='';} else {fl.style.display='none';}
+  var team = p.ai
+    ? '<div class="member"><span class="avatar"><img src="assets/profile-avatar.webp" alt="김철 프로필 캐릭터"></span><span class="avatar ai"><img src="assets/skill-gemini.webp" alt="Gemini"></span></div>'+
+      '<div class="member"><div class="m-text"><div class="m-name">김철 × Gemini</div><div class="m-role">김철 — UXUI 디자인 · 참여 100% / Gemini — 질의응답으로 구조·요구사항 정리</div></div></div>'
+    : '<div class="member"><span class="avatar"><img src="assets/profile-avatar.webp" alt="김철 프로필 캐릭터"></span><div class="m-text"><div class="m-name">김철</div><div class="m-role">'+p.role+'</div></div></div>';
+  dlgBody.innerHTML =
+    '<h2>'+p.title+'</h2>'+
+    '<div class="d-meta"><span>'+p.period+'</span><span>'+p.meta+'</span><span>'+p.when+'</span><span>'+p.role+'</span>'+
+      (p.ai?'<span class="ai"><i>✦ AI 협업</i> Gemini와 함께 설계</span>':'')+'</div>'+
+    '<div class="team"><p class="t-lab">TEAM — 팀 구성</p><div class="team-row">'+team+'</div>'+
+      (p.ai?'<p class="team-note">Gemini와 질의응답하며 화면 구조와 요구사항을 정리하고, 판단과 디자인은 김철이 맡은 프로젝트입니다. AI를 숨기지 않고 팀원으로 드러내는 방식으로 협업했습니다.</p>':'')+
+    '</div>'+
+    '<div class="cpis">'+
+      '<div class="cpi"><p class="c-lab">CONTEXT</p><p>'+p.context+'</p></div>'+
+      '<div class="cpi"><p class="c-lab">PROBLEM</p><p>'+p.problem+'</p></div>'+
+      '<div class="cpi"><p class="c-lab">IDEA</p><p>'+p.idea+'</p></div>'+
+      '<div class="cpi"><p class="c-lab">SOLUTION</p><p>'+p.solution+'</p></div>'+
+    '</div>'+
+    '<p class="d-desc">'+p.desc+'</p>'+
+    '<ul class="d-points">'+p.points.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+
+    '<div class="gallery">'+p.gallery.map(function(g){
+      /* 모바일 화면(캡션 '모바일' 또는 카카카·2A-Pro 앱 화면)은 좁은 너비로 표시.
+         slice-* 는 긴 전체 페이지를 나눈 조각 — 캡션은 마지막 조각 아래에만 붙인다 */
+      var mob = g[1].indexOf('모바일')===0 || /\/kakaka\/|\/2a-pro\//.test(g[0]);
+      var cls = (mob?'is-mobile ':'')+(g[2]||'');
+      var figCap = g[3]!==undefined ? g[3] : (g[2]&&g[2]!=='slice-last' ? '' : g[1]);
+      return '<figure'+(cls?' class="'+cls.trim()+'"':'')+'><button class="g-frame'+(mob?' is-mobile':'')+'" type="button" data-zoom="'+g[0]+'" data-cap="'+g[1]+'" aria-label="이미지 크게 보기: '+g[1]+'"><img src="'+g[0]+'" alt="'+g[1]+'" loading="lazy"></button>'+(figCap?'<figcaption>'+figCap+'</figcaption>':'')+'</figure>';
+    }).join('')+'</div>'+
+    '<button class="next-btn" data-open="'+next.id+'"><span><span class="n-lab">NEXT PROJECT</span><div class="n-name">'+next.name+'</div></span><span class="n-arrow">→</span></button>';
+  dlgBody.scrollTop=0;
+  if(!dlg.open){
+    lockScroll();
+    if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
+  }
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-open]');
+  if(t) openCase(t.dataset.open);
+});
+document.getElementById('dlgClose').addEventListener('click',function(){dlg.close(); unlockScroll();});
+dlg.addEventListener('click',function(e){ if(e.target===dlg){ dlg.close(); unlockScroll(); } });
+/* Esc 키 등 어떤 경로로 닫혀도 배경 스크롤 잠금 해제 */
+dlg.addEventListener('close',unlockScroll);
+
+/* 갤러리 이미지 뷰어 — 케이스 팝업 위에 전체화면으로 겹쳐 열리고, 닫아도 배경 잠금은 유지.
+   핀치·더블탭·휠·버튼으로 확대/축소, 드래그로 이동, 좌우 스와이프·방향키·버튼으로 이전/다음.
+   모바일 터치는 iOS에서 Pointer Events가 끊기는 사례가 있어 Touch Events로 구현한다. */
+var lb=document.getElementById('lightbox'),
+    lbStage=document.getElementById('lbStage'),
+    lbImg=document.getElementById('lbImg'),
+    lbCap=document.getElementById('lbCap'),
+    lbCount=document.getElementById('lbCount'),
+    lbPrev=document.getElementById('lbPrev'),
+    lbNext=document.getElementById('lbNext'),
+    lbPct=document.getElementById('lbZoomPct'),
+    lbHint=document.getElementById('lbHint');
+var lbItems=[], lbIdx=0, lbBusy=false, lbHintShown=false;
+var lbScale=1, lbTx=0, lbTy=0, lbSwipeX=0, lbNavX=0, lbDismissY=0;
+var lbDispW=0, lbDispH=0, lbTall=false, lbAnimTimer=null;
+var LB_MAX=4;
+
+function lbRender(){
+  lbImg.style.transform='translate(-50%,-50%) translate('+(lbTx+lbSwipeX+lbNavX)+'px,'+(lbTy+lbDismissY)+'px) scale('+lbScale+')';
+  lbPct.textContent=Math.round(lbScale*100)+'%';
+  lbStage.classList.toggle('zoomed',lbScale>1.01);
+}
+function lbAnim(){
+  lbImg.classList.add('anim');
+  clearTimeout(lbAnimTimer);
+  lbAnimTimer=setTimeout(function(){lbImg.classList.remove('anim');},330);
+}
+/* 표시 크기 계산 — 기본은 화면에 맞춤(contain, 원본보다 키우지 않음).
+   모바일 화면(카카카·2A-Pro 앱 화면, 캡션이 '모바일'로 시작하는 코인피드·서포트MK 등)은
+   세로로 아무리 길어도 처음 열릴 때 화면 높이에 맞춰 전체가 보이게 하고,
+   확대는 그 다음에 사용자가 한다.
+   고선생·마당·72타임처럼 아주 긴 전체 페이지 이미지만 너비를 맞추고
+   위쪽부터 보여주며 세로 드래그로 훑는다. */
+function lbFit(){
+  var sw=lbStage.clientWidth, sh=lbStage.clientHeight,
+      nw=lbImg.naturalWidth, nh=lbImg.naturalHeight;
+  if(!sw||!sh||!nw||!nh) return;
+  var ratio=nh/nw, it=lbItems[lbIdx],
+      isMobile=!!it&&(it.cap.indexOf('모바일')===0||/\/(kakaka|2a-pro)\//.test(it.src)),
+      mobileScreen=ratio>=1.4&&(isMobile||(nw<=720&&ratio<=4.3));
+  lbTall=!mobileScreen&&ratio>(sh/sw)*1.5;
+  var s=lbTall?Math.min(1,sw/nw)
+        :mobileScreen?Math.min(1,(sw-24)/nw,(sh-24)/nh)
+        :Math.min(1,sw/nw,sh/nh);
+  lbDispW=Math.round(nw*s); lbDispH=Math.round(nh*s);
+  lbImg.style.width=lbDispW+'px'; lbImg.style.height=lbDispH+'px';
+}
+function lbHomeY(){ /* 배율 1일 때의 세로 위치 — 긴 이미지는 맨 위가 보이게 */
+  return lbTall?Math.max(0,(lbDispH-lbStage.clientHeight)/2):0;
+}
+function lbClamp(){
+  var mx=Math.max(0,(lbDispW*lbScale-lbStage.clientWidth)/2),
+      my=Math.max(0,(lbDispH*lbScale-lbStage.clientHeight)/2);
+  lbTx=Math.min(mx,Math.max(-mx,lbTx));
+  lbTy=Math.min(my,Math.max(-my,lbTy));
+}
+function lbReset(animate){
+  lbScale=1; lbTx=0; lbTy=lbHomeY(); lbSwipeX=0; lbNavX=0; lbDismissY=0;
+  lbImg.style.opacity='';
+  if(animate) lbAnim();
+  lbRender();
+}
+/* (cx,cy) 지점 아래의 이미지 내용이 그대로 머물도록 확대/축소 */
+function lbZoomAt(cx,cy,target,animate,minScale){
+  target=Math.min(LB_MAX,Math.max(minScale||1,target));
+  var r=lbStage.getBoundingClientRect(),
+      px=cx-(r.left+r.width/2), py=cy-(r.top+r.height/2),
+      ratio=target/lbScale;
+  lbTx=px-(px-lbTx)*ratio;
+  lbTy=py-(py-lbTy)*ratio;
+  lbScale=target;
+  lbClamp();
+  if(animate) lbAnim();
+  lbRender();
+}
+function lbPreload(){
+  [lbIdx-1,lbIdx+1].forEach(function(j){
+    if(lbItems[j]){ var im=new Image(); im.src=lbItems[j].src; }
+  });
+}
+function lbShow(i){
+  lbIdx=i;
+  var it=lbItems[i];
+  lbCap.textContent=it.cap;
+  lbImg.alt=it.cap;
+  lbCount.innerHTML='<b>'+(i+1)+'</b> / '+lbItems.length;
+  lbPrev.disabled=i===0;
+  lbNext.disabled=i===lbItems.length-1;
+  var single=lbItems.length<2;
+  lbPrev.style.display=single?'none':'';
+  lbNext.style.display=single?'none':'';
+  lbCount.style.visibility=single?'hidden':'';
+  function ready(){ lbFit(); lbReset(false); lbPreload(); }
+  if(lbImg.getAttribute('src')===it.src&&lbImg.complete&&lbImg.naturalWidth) ready();
+  else{
+    lbImg.onload=function(){ lbImg.onload=null; ready(); };
+    lbImg.src=it.src;
+  }
+}
+function lbGo(dir){
+  var n=lbIdx+dir;
+  if(lbBusy||n<0||n>=lbItems.length) return;
+  lbBusy=true;
+  lbRender();
+  void lbImg.offsetWidth; /* 스와이프로 밀린 위치에서 이어서 애니메이션되도록 강제 리플로우 */
+  lbAnim();
+  lbNavX=-64*dir;
+  lbImg.style.opacity='0';
+  lbRender();
+  setTimeout(function(){
+    lbShow(n);
+    lbNavX=64*dir;
+    lbImg.style.opacity='0';
+    lbRender();
+    void lbImg.offsetWidth;
+    lbAnim();
+    lbNavX=0;
+    lbImg.style.opacity='';
+    lbRender();
+    lbBusy=false;
+  },180);
+}
+function lbOpen(items,i){
+  lbItems=items;
+  lb.classList.remove('chrome-off');
+  lbImg.removeAttribute('hidden');
+  if(lb.showModal) lb.showModal(); else lb.setAttribute('open','');
+  lbShow(i);
+  if(!lbHintShown&&items.length>1){
+    lbHintShown=true;
+    lbHint.classList.add('on');
+    setTimeout(function(){lbHint.classList.remove('on');},2800);
+  }
+}
+function lbClose(){
+  if(document.fullscreenElement&&document.exitFullscreen){
+    var p=document.exitFullscreen();
+    if(p&&p.catch) p.catch(function(){});
+  }
+  lb.close();
+}
+document.addEventListener('click',function(e){
+  var z=e.target.closest('[data-zoom]'); if(!z) return;
+  var frames=Array.prototype.slice.call(dlgBody.querySelectorAll('[data-zoom]'));
+  var items=frames.map(function(f){return {src:f.dataset.zoom,cap:f.dataset.cap};});
+  lbOpen(items,frames.indexOf(z));
+});
+document.getElementById('lbClose').addEventListener('click',lbClose);
+lbPrev.addEventListener('click',function(){lbGo(-1);});
+lbNext.addEventListener('click',function(){lbGo(1);});
+function lbZoomCenter(factor){
+  var r=lbStage.getBoundingClientRect();
+  lbZoomAt(r.left+r.width/2,r.top+r.height/2,lbScale*factor,true);
+}
+document.getElementById('lbZoomIn').addEventListener('click',function(){lbZoomCenter(1.5);});
+document.getElementById('lbZoomOut').addEventListener('click',function(){lbZoomCenter(1/1.5);});
+lbPct.addEventListener('click',function(){lbReset(true);});
+
+/* 전체화면 전환 — 뷰어 자체가 화면을 가득 채우고, 지원 환경에서는 브라우저 전체화면까지 */
+var lbFs=document.getElementById('lbFs');
+if(!document.fullscreenEnabled||!lb.requestFullscreen) lbFs.style.display='none';
+lbFs.addEventListener('click',function(){
+  try{
+    var p=document.fullscreenElement?document.exitFullscreen():lb.requestFullscreen();
+    if(p&&p.catch) p.catch(function(){});
+  }catch(err){}
+});
+document.addEventListener('fullscreenchange',function(){
+  lb.classList.toggle('is-fs',!!document.fullscreenElement);
+  if(lb.open) setTimeout(lbRelayout,60);
+});
+function lbRelayout(){
+  if(!lb.open) return;
+  lbFit();
+  if(lbScale<=1.01) lbReset(false);
+  else{ lbClamp(); lbRender(); }
+}
+window.addEventListener('resize',lbRelayout);
+
+/* 탭/클릭 — 한 번이면 UI 토글, 두 번이면 확대/축소 토글 */
+var lbLastTapTime=0, lbLastTapX=0, lbLastTapY=0, lbTapTimer=null, lbLastTouchEnd=0;
+function lbTap(x,y){
+  var now=Date.now();
+  if(now-lbLastTapTime<340&&Math.abs(x-lbLastTapX)<44&&Math.abs(y-lbLastTapY)<44){
+    clearTimeout(lbTapTimer);
+    lbLastTapTime=0;
+    if(lbScale>1.01) lbReset(true); else lbZoomAt(x,y,2.5,true);
+  }else{
+    lbLastTapTime=now; lbLastTapX=x; lbLastTapY=y;
+    clearTimeout(lbTapTimer);
+    lbTapTimer=setTimeout(function(){lb.classList.toggle('chrome-off');},350);
+  }
+}
+
+/* 터치 — 한 손가락: 확대 시 이동 / 100%에서 좌우 스와이프 이동, 아래로 끌면 닫기.
+   두 손가락: 핀치 확대·축소 + 이동. 긴 이미지는 100%에서도 세로 드래그로 훑는다. */
+var tMode=null, tStartX=0, tStartY=0, tStartTx=0, tStartTy=0, tStartTime=0, tMoved=0;
+var pinchDist=0, pinchScale=1, pinchTx=0, pinchTy=0, pinchMidX=0, pinchMidY=0;
+function touchDist(a,b){
+  var dx=a.clientX-b.clientX, dy=a.clientY-b.clientY;
+  return Math.sqrt(dx*dx+dy*dy);
+}
+lbStage.addEventListener('touchstart',function(e){
+  lbImg.classList.remove('anim');
+  if(e.touches.length===2){
+    tMode='pinch';
+    clearTimeout(lbTapTimer);
+    pinchDist=touchDist(e.touches[0],e.touches[1]);
+    pinchScale=lbScale; pinchTx=lbTx; pinchTy=lbTy;
+    pinchMidX=(e.touches[0].clientX+e.touches[1].clientX)/2;
+    pinchMidY=(e.touches[0].clientY+e.touches[1].clientY)/2;
+  }else if(e.touches.length===1){
+    tMode='undecided';
+    tStartX=e.touches[0].clientX; tStartY=e.touches[0].clientY;
+    tStartTx=lbTx; tStartTy=lbTy;
+    tStartTime=Date.now(); tMoved=0;
+  }
+},{passive:true});
+lbStage.addEventListener('touchmove',function(e){
+  e.preventDefault();
+  if(tMode==='pinch'&&e.touches.length===2){
+    var d=touchDist(e.touches[0],e.touches[1]),
+        mx=(e.touches[0].clientX+e.touches[1].clientX)/2,
+        my=(e.touches[0].clientY+e.touches[1].clientY)/2;
+    lbScale=pinchScale;
+    lbTx=pinchTx+(mx-pinchMidX);
+    lbTy=pinchTy+(my-pinchMidY);
+    lbZoomAt(mx,my,pinchScale*(d/pinchDist),false,0.8);
+  }else if(tMode&&e.touches.length===1){
+    var dx=e.touches[0].clientX-tStartX, dy=e.touches[0].clientY-tStartY;
+    tMoved=Math.max(tMoved,Math.abs(dx),Math.abs(dy));
+    if(tMode==='undecided'&&Math.max(Math.abs(dx),Math.abs(dy))>9){
+      if(lbScale>1.01) tMode='pan';
+      else if(Math.abs(dx)>=Math.abs(dy)) tMode='swipe';
+      else if(lbTall) tMode='pan';
+      else tMode='dismiss';
+    }
+    if(tMode==='pan'){
+      lbTx=tStartTx+dx; lbTy=tStartTy+dy; lbClamp(); lbRender();
+    }else if(tMode==='swipe'){
+      var edge=(lbIdx===0&&dx>0)||(lbIdx===lbItems.length-1&&dx<0);
+      lbSwipeX=edge?dx*0.32:dx; lbRender();
+    }else if(tMode==='dismiss'){
+      lbDismissY=dy>0?dy:dy*0.32;
+      lbImg.style.opacity=String(Math.max(0.25,1-Math.abs(lbDismissY)/420));
+      lbRender();
+    }
+  }
+},{passive:false});
+lbStage.addEventListener('touchend',function(e){
+  lbLastTouchEnd=Date.now();
+  if(tMode==='pinch'){
+    if(lbScale<1){ lbScale=1; lbClamp(); lbAnim(); lbRender(); }
+    if(e.touches.length===1){ /* 남은 손가락 기준으로 다시 잡아 튀지 않게 */
+      tMode='undecided';
+      tStartX=e.touches[0].clientX; tStartY=e.touches[0].clientY;
+      tStartTx=lbTx; tStartTy=lbTy; tMoved=99;
+    }else tMode=null;
+    return;
+  }
+  if(e.touches.length>0) return;
+  var dx=e.changedTouches[0].clientX-tStartX,
+      dy=e.changedTouches[0].clientY-tStartY;
+  if(tMode==='swipe'){
+    lbNavX=Math.max(-120,Math.min(120,lbSwipeX));
+    lbSwipeX=0;
+    if(dx<=-56&&lbIdx<lbItems.length-1) lbGo(1);
+    else if(dx>=56&&lbIdx>0) lbGo(-1);
+    else{ lbNavX=0; lbAnim(); lbRender(); }
+  }else if(tMode==='dismiss'){
+    lbDismissY=0; lbImg.style.opacity='';
+    if(dy>110) lbClose();
+    else{ lbAnim(); lbRender(); }
+  }else if(tMode==='undecided'&&tMoved<10&&Date.now()-tStartTime<350){
+    lbTap(e.changedTouches[0].clientX,e.changedTouches[0].clientY);
+  }
+  tMode=null;
+});
+lbStage.addEventListener('touchcancel',function(){
+  tMode=null; lbSwipeX=0; lbNavX=0; lbDismissY=0;
+  lbImg.style.opacity='';
+  if(lbScale<1) lbScale=1;
+  lbClamp(); lbAnim(); lbRender();
+});
+
+/* 마우스 — 드래그 이동/스와이프, 휠(트랙패드 핀치 포함) 확대·축소, 더블클릭 토글 */
+var mDown=false, mMode=null, mStartX=0, mStartY=0, mStartTx=0, mStartTy=0, mMoved=0, mStartTime=0;
+lbStage.addEventListener('mousedown',function(e){
+  if(e.button!==0||Date.now()-lbLastTouchEnd<700) return;
+  mDown=true; mMode='undecided'; mMoved=0; mStartTime=Date.now();
+  mStartX=e.clientX; mStartY=e.clientY; mStartTx=lbTx; mStartTy=lbTy;
+  lbImg.classList.remove('anim');
+  lbStage.classList.add('dragging');
+});
+window.addEventListener('mousemove',function(e){
+  if(!mDown) return;
+  var dx=e.clientX-mStartX, dy=e.clientY-mStartY;
+  mMoved=Math.max(mMoved,Math.abs(dx),Math.abs(dy));
+  if(mMode==='undecided'&&Math.max(Math.abs(dx),Math.abs(dy))>6){
+    if(lbScale>1.01||(lbTall&&Math.abs(dy)>Math.abs(dx))) mMode='pan';
+    else if(Math.abs(dx)>=Math.abs(dy)) mMode='swipe';
+    else mMode='none';
+  }
+  if(mMode==='pan'){
+    lbTx=mStartTx+dx; lbTy=mStartTy+dy; lbClamp(); lbRender();
+  }else if(mMode==='swipe'){
+    var edge=(lbIdx===0&&dx>0)||(lbIdx===lbItems.length-1&&dx<0);
+    lbSwipeX=edge?dx*0.32:dx; lbRender();
+  }
+});
+window.addEventListener('mouseup',function(e){
+  if(!mDown) return;
+  mDown=false;
+  lbStage.classList.remove('dragging');
+  var dx=e.clientX-mStartX;
+  if(mMode==='swipe'){
+    lbNavX=Math.max(-120,Math.min(120,lbSwipeX));
+    lbSwipeX=0;
+    if(dx<=-56&&lbIdx<lbItems.length-1) lbGo(1);
+    else if(dx>=56&&lbIdx>0) lbGo(-1);
+    else{ lbNavX=0; lbAnim(); lbRender(); }
+  }else if(mMoved<6&&Date.now()-mStartTime<400){
+    lbTap(e.clientX,e.clientY);
+  }
+  mMode=null;
+});
+lbStage.addEventListener('wheel',function(e){
+  e.preventDefault();
+  var step=e.deltaMode===1?0.05:(e.ctrlKey?0.01:0.0016);
+  lbZoomAt(e.clientX,e.clientY,lbScale*Math.exp(-e.deltaY*step),false);
+},{passive:false});
+
+/* 키보드 — 방향키 이전/다음, +/- 확대·축소, 0 원래 크기, F 전체화면 (Esc 닫기는 dialog 기본) */
+document.addEventListener('keydown',function(e){
+  if(!lb.open) return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); lbGo(1); }
+  else if(e.key==='ArrowLeft'){ e.preventDefault(); lbGo(-1); }
+  else if(e.key==='+'||e.key==='=') lbZoomCenter(1.4);
+  else if(e.key==='-'||e.key==='_') lbZoomCenter(1/1.4);
+  else if(e.key==='0') lbReset(true);
+  else if(e.key==='f'||e.key==='F') lbFs.click();
+});
+
+/* hero shot rotation */
+var figs=document.querySelectorAll('#shotStack figure'), cur=0;
+setInterval(function(){
+  figs[cur].classList.remove('on');
+  cur=(cur+1)%figs.length;
+  figs[cur].classList.add('on');
+  document.getElementById('shotName').textContent=figs[cur].dataset.name;
+  document.getElementById('shotSub').textContent=figs[cur].dataset.sub;
+  document.getElementById('shotIdx').textContent=(cur+1)+' / '+figs.length;
+},3400);
+
+/* reveal + hand-drawn strokes */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:.05,rootMargin:'0px 0px 160px 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+/* 캡처·인쇄처럼 스크롤 없이 전체가 펼쳐지는 환경에서도 내용이 보이도록 */
+setTimeout(function(){
+  document.querySelectorAll('.reveal:not(.in)').forEach(function(el){el.classList.add('in')});
+},3200);
+
+/* notes accordion — 경력 아코디언과 마찬가지로 한 번에 하나만 펼친다 */
+document.querySelectorAll('.note button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var note=btn.parentElement, willOpen=!note.classList.contains('open');
+    document.querySelectorAll('.note.open').forEach(function(other){
+      other.classList.remove('open');
+      other.querySelector('button').setAttribute('aria-expanded','false');
+    });
+    note.classList.toggle('open',willOpen);
+    btn.setAttribute('aria-expanded',willOpen);
+  });
+});
+
+/* copy email */
+var toast=document.getElementById('toast'), toastTimer;
+function showToast(msg){
+  toast.textContent=msg;
+  toast.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){toast.classList.remove('on')},3000);
+}
+/* Clipboard API가 없거나 거부되면 임시 textarea 선택 복사로 폴백하고,
+   그래도 실패하면 성공 토스트 대신 실패 안내를 띄운다 */
+function fallbackCopy(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;
+  ta.setAttribute('readonly','');
+  ta.style.cssText='position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0,ta.value.length);
+  var ok=false;
+  try{ ok=document.execCommand('copy'); }catch(err){ ok=false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+document.getElementById('copyMail').addEventListener('click',function(){
+  var email='mindn8@naver.com';
+  var done=function(){ showToast('이메일이 복사되었습니다'); };
+  var fail=function(){
+    if(fallbackCopy(email)) done();
+    else showToast('복사에 실패했습니다. '+email+' 을 직접 복사해 주세요');
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(email).then(done).catch(fail);
+  } else fail();
+});
+
+</script>
+<script>
+/* 맨 위로 버튼 — 스크롤을 내렸을 때만 오른쪽 하단에 표시, 누르면 부드럽게 맨 위로 이동 */
+(function(){
+  var btn=document.querySelector('.back-top');
+  if(!btn) return;
+  var ticking=false;
+  function update(){
+    btn.classList.toggle('show',window.scrollY>400);
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){
+    if(!ticking){ticking=true;requestAnimationFrame(update);}
+  },{passive:true});
+  update();
+  btn.addEventListener('click',function(){
+    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+  });
+})();
+</script>
+<script src="img-data-1.js"></script><script src="img-data-2.js"></script><script src="img-data-3.js"></script><script src="img-data-4.js"></script><script>
+(function(){var M=window.__IMG||{};
+function fix(el){['src','href'].forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(v&&M[v])el.setAttribute(a,M[v]);});}
+function scan(root){if(root.querySelectorAll)root.querySelectorAll('[src],[href]').forEach(fix);if(root.getAttribute)fix(root);}
+scan(document);
+new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fix(m.target);m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href']});
+})();
+</script></body>
+</html>

@@ -2149,5 +2149,27 @@ function scan(root){if(root.querySelectorAll)root.querySelectorAll('[src],[href]
 scan(document);
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fix(m.target);m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href']});
 })();
-</script></body>
+</script><script>
+/* 방문자 카운터 — 화면 표시 없이 총 방문과 오늘(KST) 방문을 세션당 1회씩 집계 */
+(function(){
+  try{
+    if(sessionStorage.getItem('hilexc-portfolio-counted')) return;
+    sessionStorage.setItem('hilexc-portfolio-counted','1');
+  }catch(err){/* 저장소를 쓸 수 없는 환경에서는 이번 로드만 집계 */}
+  var parts=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  var y='',m='',d='';
+  parts.forEach(function(p){
+    if(p.type==='year') y=p.value;
+    else if(p.type==='month') m=p.value;
+    else if(p.type==='day') d=p.value;
+  });
+  var today=y+'-'+m+'-'+d;
+  ['hilexc-portfolio-total','hilexc-portfolio-'+today].forEach(function(key){
+    try{
+      fetch('https://countapi.mileshilliard.com/api/v1/hit/'+encodeURIComponent(key),{keepalive:true}).catch(function(){});
+    }catch(err){}
+  });
+})();
+</script>
+</body>
 </html>

@@ -72,21 +72,17 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:var(--nav);
 [data-theme="dark"] .theme-toggle .sun{display:block}
 [data-theme="dark"] .theme-toggle .moon{display:none}
 .theme-btn svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.anno{position:relative;display:inline-block;white-space:nowrap;padding:0 .07em;margin:0 -.07em}
-.anno>svg{position:absolute;pointer-events:none;overflow:visible}
-.anno.circle>svg{left:-4%;top:-9%;width:108%;height:118%}
-.anno.under>svg{left:-1%;bottom:-.16em;width:102%;height:.24em}
-.anno path{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;
-  stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease .15s}
-.anno.under path{stroke-width:7}
-.in .anno path,.anno.in path{stroke-dashoffset:0}
-.eyebrow{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--blue);text-transform:uppercase;margin:0 0 22px}
+/* 강조는 브랜드 형광그린 마커 하나로만 — 히어로에서 한 번 */
+.mark{color:#111;padding:0 .12em;border-radius:8px;white-space:nowrap;
+  background-image:linear-gradient(var(--green),var(--green));background-repeat:no-repeat;
+  background-size:100% 72%;background-position:0 62%}
+.eyebrow{font-size:15px;font-weight:700;color:var(--sub);margin:0 0 18px}
 h2.big{font-size:clamp(38px,5.4vw,68px);line-height:1.16;letter-spacing:-.035em;font-weight:800;margin:0}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
-  .anno path,  html{scroll-behavior:auto}
+  html{scroll-behavior:auto}
 }
 .hero{padding:168px 0 0}
 .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
@@ -107,10 +103,6 @@ h2.big{font-size:clamp(38px,5.4vw,68px);line-height:1.16;letter-spacing:-.035em;
 .shot-stack img{width:100%;height:100%;object-fit:cover;object-position:top}
 .shot-cap{margin-top:18px;font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:12px}
 .shot-cap b{color:var(--ink)}
-.hand-note{position:absolute;z-index:2;top:-64px;right:6px;transform:rotate(4deg);
-  font-size:15px;font-weight:700;color:var(--blue);text-align:center}
-.hand-note svg{width:44px;height:52px;display:block;margin:2px auto 0;overflow:visible}
-.hand-note path{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);margin-top:84px}
 .metric{padding:34px 26px;border-left:1px solid var(--line)}
@@ -123,10 +115,8 @@ h2.big{font-size:clamp(38px,5.4vw,68px);line-height:1.16;letter-spacing:-.035em;
    명시도를 높이고, 앵커 이동 시 제목이 고정 헤더 아래에 오도록 scroll-margin을 둔다. */
 section.wrap{margin-top:var(--section-gap);scroll-margin-top:104px}
 .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:76px}
-.principle .p-icon{height:52px}
-.principle .p-icon svg{width:52px;height:44px;overflow:visible}
-.principle .p-icon path,.principle .p-icon circle{fill:none;stroke:var(--blue);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-.principle .p-no{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--sub);margin:20px 0 12px}
+.principle .p-mark{display:block;width:30px;height:7px;border-radius:4px;background:var(--green);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.15);margin-bottom:22px}
 .principle h3{font-size:22px;letter-spacing:-.02em;margin:0 0 12px;word-break:keep-all}
 .principle p{margin:0;font-size:16px;line-height:1.75;color:var(--sub);word-break:keep-all}
 .statement{margin-top:200px;font-size:clamp(32px,4.4vw,56px);line-height:1.3;
@@ -143,10 +133,7 @@ a:hover .arrow,button:hover .arrow{transform:translateX(4px)}
 .feat-item.flip .feat-media{order:1}
 .feat-badge{display:inline-flex;align-items:center;gap:7px;background:#0d1322;color:#fff;
   font-size:12.5px;font-weight:800;padding:7px 13px;border-radius:999px;margin-bottom:20px}
-.feat-badge .spark{background:linear-gradient(90deg,var(--green),#5b83ff,var(--green));
-  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:sparkflow 5s linear infinite}
-@keyframes sparkflow{to{background-position:200% 0}}
+.feat-badge .spark{color:var(--green)}
 .feat-txt h3{font-size:clamp(34px,4vw,54px);letter-spacing:-.035em;line-height:1.12;margin:0;transition:color .2s}
 .feat-item:hover h3{color:var(--blue)}
 .feat-txt .f-sub{font-size:19px;color:var(--sub);margin:16px 0 0;line-height:1.6;word-break:keep-all}
@@ -161,7 +148,6 @@ a:hover .arrow,button:hover .arrow{transform:translateX(4px)}
 .feat-item:hover .feat-media img{transform:scale(1.025)}
 .work-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .work-head h2{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.035em;margin:0;font-weight:800}
-.work-head h2 sup{font-size:.38em;color:var(--blue);font-weight:800;letter-spacing:0}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:44px}
 .filter{padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);
   font-size:14.5px;font-weight:700;color:var(--sub);transition:.2s;min-height:40px}
@@ -185,8 +171,6 @@ a:hover .arrow,button:hover .arrow{transform:translateX(4px)}
 .row.hide{display:none}
 .philosophy{background:var(--inv);color:var(--inv-ink);border-radius:28px;
   padding:clamp(44px,6vw,84px);margin-top:70px}
-.philosophy .eyebrow{color:var(--green)}
-[data-theme="dark"] .philosophy .eyebrow{color:var(--blue)}
 .philosophy h3{font-size:clamp(30px,4.2vw,52px);line-height:1.3;letter-spacing:-.03em;margin:0;word-break:keep-all}
 .philosophy h3 .hl{background:var(--green);color:#111;padding:0 .14em;border-radius:6px}
 .philosophy p{margin:30px 0 0;font-size:17px;line-height:1.85;opacity:.78;max-width:760px;word-break:keep-all}
@@ -339,13 +323,12 @@ dialog#lightbox.is-fs .lb-btn .ic-compress{display:block}
 .skill p{margin:0;font-size:14px;line-height:1.6;color:var(--sub);word-break:keep-all}
 .notes{margin-top:64px;border-top:1px solid var(--line)}
 .note{border-bottom:1px solid var(--line)}
-.note button{width:100%;display:grid;grid-template-columns:64px 1fr 40px;gap:18px;align-items:center;
+.note button{width:100%;display:grid;grid-template-columns:1fr 40px;gap:18px;align-items:center;
   text-align:left;padding:32px 6px}
-.note .n-no{font-size:14px;font-weight:800;color:var(--blue)}
 .note h3{font-size:clamp(20px,2.6vw,28px);letter-spacing:-.025em;margin:0;word-break:keep-all}
 .note .n-plus{font-size:30px;font-weight:300;justify-self:end;transition:transform .3s}
 .note.open .n-plus{transform:rotate(45deg);color:var(--blue)}
-.note .n-body{display:none;padding:0 6px 36px 82px;font-size:16px;line-height:1.85;color:var(--sub);max-width:840px;word-break:keep-all}
+.note .n-body{display:none;padding:0 6px 36px;font-size:16px;line-height:1.85;color:var(--sub);max-width:840px;word-break:keep-all}
 .note.open .n-body{display:block}
 .contact-mail{display:inline-block;margin-top:52px;font-size:clamp(27px,5.6vw,61px);font-weight:500;
   letter-spacing:-.035em;color:var(--blue);word-break:break-all;padding:6px 0}
@@ -407,11 +390,9 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 .d-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .d-meta span{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--sub)}
 .d-meta span.ai{background:#0d1322;border-color:#0d1322;color:#fff}
-.d-meta span.ai i{font-style:normal;background:linear-gradient(90deg,var(--green),#5b83ff,var(--green));
-  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:sparkflow 5s linear infinite}
+.d-meta span.ai i{font-style:normal;color:var(--green)}
 .team{margin-top:48px;border-top:1px solid var(--line);padding-top:34px}
-.team .t-lab{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--sub);margin-bottom:22px}
+.team .t-lab{font-size:14px;font-weight:700;color:var(--sub);margin-bottom:22px}
 .team-row{display:flex;align-items:center;flex-wrap:wrap;row-gap:16px}
 .member{display:flex;align-items:center}
 .avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none;
@@ -427,7 +408,7 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 .cpis{display:grid;grid-template-columns:1fr 1fr;margin-top:52px;border-top:1px solid var(--line)}
 .cpi{padding:30px 28px 30px 0;border-bottom:1px solid var(--line)}
 .cpi:nth-child(even){padding-left:28px;border-left:1px solid var(--line)}
-.cpi .c-lab{font-size:12.5px;font-weight:800;letter-spacing:.13em;color:var(--blue);margin-bottom:12px}
+.cpi .c-lab{font-size:13.5px;font-weight:700;color:var(--blue);margin-bottom:12px}
 .cpi p{margin:0;font-size:16.5px;line-height:1.7;word-break:keep-all}
 .d-desc{margin-top:44px;font-size:17px;line-height:1.85;color:var(--sub);word-break:keep-all}
 .d-points{margin:30px 0 0;padding:0;list-style:none}
@@ -451,7 +432,7 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 .gallery figcaption{margin-top:14px;font-size:14px;color:var(--sub);line-height:1.6;word-break:keep-all}
 .next-btn{margin-top:64px;width:100%;display:flex;justify-content:space-between;align-items:center;
   border-top:1px solid var(--line);padding:34px 4px 6px;text-align:left}
-.next-btn .n-lab{font-size:13px;font-weight:800;letter-spacing:.12em;color:var(--sub)}
+.next-btn .n-lab{font-size:14px;font-weight:700;color:var(--sub)}
 .next-btn .n-name{font-size:clamp(24px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;margin-top:8px}
 .next-btn:hover .n-name{color:var(--blue)}
 .next-btn .n-arrow{font-size:42px;font-weight:300}
@@ -466,8 +447,7 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   .nav-links{gap:18px}
   .nav-links a{font-size:14px}
   .hero{padding-top:124px}
-  .hero-grid{grid-template-columns:1fr;gap:70px}
-  .hand-note{top:-58px}
+  .hero-grid{grid-template-columns:1fr;gap:48px}
   .metrics{grid-template-columns:1fr 1fr;margin-top:64px}
   .metric{padding:26px 18px}
   .metric:nth-child(odd){border-left:0;padding-left:0}
@@ -494,8 +474,6 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   .exp-row .e-main{grid-column:1 / span 2;grid-row:2}
   .exp-row .e-plus{grid-column:3;grid-row:1 / span 2}
   .skills{grid-template-columns:1fr 1fr;gap:36px 28px}
-  .note button{grid-template-columns:44px 1fr 32px;gap:12px}
-  .note .n-body{padding-left:56px}
   .cpis{grid-template-columns:1fr}
   .cpi:nth-child(even){padding-left:0;border-left:0}
   .dlg-head{padding:16px 20px}
@@ -532,7 +510,7 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
     <div class="hero-grid">
       <div class="reveal">
         <h1>안녕하세요,<br>
-          <span class="anno circle">UX/UI<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M22 16 C60 2, 150 2, 182 18 C198 27, 196 52, 172 66 C132 86, 48 84, 20 64 C2 51, 6 26, 34 14"/></svg></span> 디자이너<br>
+          <span class="mark">UX/UI</span> 디자이너<br>
           김철입니다<span style="color:var(--blue)">.</span>
         </h1>
         <p class="hero-sub">10년째 사용자의 <b>‘왜 안 되지?’</b>를 <b>‘오, 편하네!’</b>로 바꾸는 디자이너입니다.
@@ -544,9 +522,6 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
         </div>
       </div>
       <div class="hero-visual reveal">
-        <div class="hand-note">최근 작업
-          <svg viewBox="0 0 44 52" aria-hidden="true"><path d="M34 4 C30 20, 24 34, 14 44 M6 36 L14 45 L24 42"/></svg>
-        </div>
         <div class="shot-stack" id="shotStack">
           <figure class="on" data-name="드르륵에셋" data-sub="AI 에이전트 관리 어드민"><img src="assets/projects/drrr-asset/agent-basic-info.png" alt="드르륵에셋 AI 에이전트 기본 정보 관리 화면"></figure>
           <figure data-name="디자인 시스템" data-sub="컬러 20 · 타이포 21 · 컴포넌트 15"><img src="assets/projects/design-system/style-guide-overview.png" alt="디자인 시스템 스타일 가이드 전체 화면"></figure>
@@ -569,25 +544,22 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   <!-- PRINCIPLES -->
   <section class="wrap" id="principles">
     <div class="reveal">
-      <p class="eyebrow">How I Work</p>
-      <h2 class="big">흩어진 정보를<br><span class="anno under">한 화면<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C60 6, 140 6, 196 11"/></svg></span>에 모읍니다.</h2>
+      <p class="eyebrow">일하는 방식</p>
+      <h2 class="big">흩어진 정보를<br>한 화면에 모읍니다.</h2>
     </div>
     <div class="principles">
       <div class="principle reveal">
-        <div class="p-icon"><svg viewBox="0 0 52 44"><path d="M6 36 L46 8 M10 8 L44 36"/></svg></div>
-        <p class="p-no">01 — STRUCTURE</p>
+        <span class="p-mark" aria-hidden="true"></span>
         <h3>흩어진 정보는 한 화면에</h3>
         <p>주문·결제·로그처럼 여기저기 흩어진 현황을 한 대시보드에 모읍니다. 사용자는 화면을 오가지 않고, 지금 처리해야 할 일을 바로 확인합니다.</p>
       </div>
       <div class="principle reveal">
-        <div class="p-icon"><svg viewBox="0 0 52 44"><path d="M40 10 A17 17 0 1 0 44 26 M44 8 L44 20 L33 17"/></svg></div>
-        <p class="p-no">02 — FLOW</p>
+        <span class="p-mark" aria-hidden="true"></span>
         <h3>작은 화면에서도 흐름은 그대로</h3>
         <p>PC에서 설계한 흐름이 모바일과 워치에서도 끊기지 않게 합니다. 화면이 작아져도 단계와 순서는 같고, 보여주는 양만 줄입니다.</p>
       </div>
       <div class="principle reveal">
-        <div class="p-icon"><svg viewBox="0 0 52 44"><path d="M26 6 V38 M10 22 H42 M42 8 l4-4 M46 14 l5-2"/></svg></div>
-        <p class="p-no">03 — SYSTEM</p>
+        <span class="p-mark" aria-hidden="true"></span>
         <h3>화면은 구조로 남아야 합니다</h3>
         <p>컬러·타이포·컴포넌트를 상태와 사이즈까지 정의해 둡니다. 다음 화면을 만들 때도, 다른 사람이 이어받을 때도 기준이 흔들리지 않습니다.</p>
       </div>
@@ -600,13 +572,12 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   <!-- FEATURED -->
   <section class="wrap" id="featured">
     <div class="reveal">
-      <p class="eyebrow">Selected Work</p>
-      <h2 class="big"><span class="anno circle">직접<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M24 14 C70 2, 150 4, 180 20 C196 30, 192 54, 166 67 C124 86, 46 82, 20 62 C4 49, 8 25, 38 13"/></svg></span> 설계하고,<br><span class="anno under">끝까지 만들었습니다<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C60 6, 140 7, 196 10"/></svg></span>.</h2>
+      <h2 class="big">직접 설계하고,<br>끝까지 만들었습니다.</h2>
     </div>
     <div class="feat">
       <button class="feat-item reveal" data-open="drrr">
         <span class="feat-txt">
-          <span class="feat-badge"><span class="spark">✦ AI 협업</span> Gemini와 함께 설계</span>
+          <span class="feat-badge"><span class="spark">AI 협업</span> Gemini와 함께 설계</span>
           <h3>드르륵에셋</h3>
           <p class="f-sub">AI 에이전트 설정부터 프롬프트, 대화 로그, 이상 징후까지 한 어드민에서 관리합니다.</p>
           <p class="f-meta">2026.4 · 관리자 웹 · UXUI 디자인 · 참여 100%</p>
@@ -660,8 +631,7 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   <section class="wrap" id="work">
     <div class="work-head reveal">
       <div>
-        <p class="eyebrow">All Work</p>
-        <h2>Work<sup>20</sup></h2>
+          <h2>전체 작업</h2>
       </div>
       <p style="color:var(--sub);font-size:16px;margin:0;max-width:380px;line-height:1.7;word-break:keep-all">대표작 네 개는 위에서 깊게, 전체 스무 개는 여기서 한눈에. 눌러서 케이스를 열어보세요.</p>
     </div>
@@ -680,11 +650,9 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   <!-- ABOUT -->
   <section class="wrap" id="about">
     <div class="reveal">
-      <p class="eyebrow">About</p>
-      <h2 class="big">경험을 <span class="anno under">구조<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 13 C60 6, 140 6, 196 11"/></svg></span>로<br>남깁니다.</h2>
+      <h2 class="big">경험을 구조로<br>남깁니다.</h2>
     </div>
     <div class="philosophy reveal">
-      <p class="eyebrow">Philosophy</p>
       <h3>화면은 예쁘게 끝나는 게 아니라,<br><span class="hl">다음 사람이 이어받을 수 있는 구조</span>로 남아야 합니다.</h3>
       <p>삼성 Sales Portal부터 AI 에이전트 어드민, 항만 크레인 모니터링까지 — 복잡한 업무 화면을 오래 다뤄왔습니다.
         기획자·개발자·퍼블리셔 사이에서 기준을 세우고, Figma 디자인 시스템으로 그 기준을 팀 전체가 쓸 수 있게 만드는 일이 강점입니다.
@@ -692,7 +660,7 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
     </div>
 
     <div class="reveal">
-      <p class="eyebrow" style="margin-top:120px">Strengths — 핵심 역량</p>
+      <p class="eyebrow" style="margin-top:120px">핵심 역량</p>
       <div class="strengths">
         <div class="strength"><svg class="strength-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect class="si-soft" x="3" y="7" width="33" height="27" rx="3"/><path class="si-main" d="M3 10a3 3 0 0 1 3-3h27a3 3 0 0 1 3 3v4H3z"/><circle class="si-cut" cx="8" cy="10.5" r="1.3"/><circle class="si-cut" cx="12.5" cy="10.5" r="1.3"/><rect class="si-main" x="8" y="19" width="14" height="3" rx="1.5"/><rect class="si-main" x="8" y="25" width="20" height="3" rx="1.5" fill-opacity=".4"/><rect class="si-main" x="31" y="20" width="14" height="22" rx="3"/><rect class="si-cut" x="33.5" y="23.5" width="9" height="13" rx="1"/><rect class="si-main" x="35" y="26" width="6" height="2.4" rx="1.2"/><rect class="si-soft" x="35" y="30.5" width="6" height="2.4" rx="1.2"/><circle class="si-cut" cx="38" cy="39.5" r="1.2"/></svg><h3>플랫폼 UI/UX</h3><p>쇼핑몰·코인·SaaS·Admin 플랫폼의 앱/웹 UI/UX를 3년 이상 담당했습니다.</p></div>
         <div class="strength"><svg class="strength-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect class="si-main" x="5" y="5" width="17" height="17" rx="3"/><circle class="si-cut" cx="13.5" cy="13.5" r="4.5"/><rect class="si-soft" x="26" y="5" width="17" height="17" rx="3"/><rect class="si-main" x="30.5" y="9.5" width="9" height="9" rx="2"/><rect class="si-soft" x="5" y="26" width="17" height="17" rx="3"/><rect class="si-main" x="8.5" y="32" width="10" height="5" rx="2.5"/><rect class="si-main" x="26" y="26" width="17" height="17" rx="3"/><rect class="si-cut" x="29" y="31.5" width="11" height="6" rx="3"/><circle class="si-main" cx="36.5" cy="34.5" r="2.1"/></svg><h3>디자인 시스템</h3><p>Figma 기반 디자인 시스템을 10~200페이지 규모로 구축해 일관된 경험을 만듭니다.</p></div>
@@ -701,11 +669,11 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
       </div>
     </div>
 
-    <p class="eyebrow reveal" style="margin-top:120px">Experience — 경력 사항</p>
+    <p class="eyebrow reveal" style="margin-top:120px">경력</p>
     <div class="exp reveal" id="expList" style="margin-top:0"></div>
 
     <div class="reveal">
-      <p class="eyebrow" style="margin-top:120px">Skills</p>
+      <p class="eyebrow" style="margin-top:120px">쓰는 도구</p>
       <div class="skills" style="margin-top:0">
         <div class="skill"><img class="skill-logo" src="assets/skill-photoshop.svg" alt="" width="42" height="42"><h3>Adobe Photoshop</h3><p>사진 편집, 이미지 리터칭, 디지털 아트워크 제작, 목업 디자인</p></div>
         <div class="skill"><img class="skill-logo" src="assets/skill-illustrator.svg" alt="" width="42" height="42"><h3>Adobe Illustrator</h3><p>로고 디자인, 벡터 그래픽 제작, 아이콘 디자인, 브랜드 요소 제작</p></div>
@@ -721,20 +689,19 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   <!-- NOTES -->
   <section class="wrap" id="notes">
     <div class="reveal">
-      <p class="eyebrow">Notes</p>
-      <h2 class="big">일하며 정리한<br><span class="anno under">생각<svg viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 12 C60 6, 140 7, 196 10"/></svg></span>들입니다.</h2>
+      <h2 class="big">일하며 남긴<br>메모입니다.</h2>
     </div>
     <div class="notes reveal">
       <div class="note">
-        <button aria-expanded="false"><span class="n-no">01</span><h3>AI 협업은 숨기지 않고 팀으로 보여줍니다</h3><span class="n-plus">+</span></button>
+        <button aria-expanded="false"><h3>AI 협업은 숨기지 않고 팀으로 보여줍니다</h3><span class="n-plus">+</span></button>
         <div class="n-body">드르륵에셋은 Gemini와 질의응답하며 화면 구조와 요구사항을 정리해 디자인한 프로젝트입니다. AI가 정리한 초안을 사람이 검토하고 판단하는 과정을 케이스 안에 팀 구성으로 그대로 드러냈습니다. 도구를 썼다는 사실보다, 어디까지 맡기고 어디서 판단했는지가 중요하다고 봅니다.</div>
       </div>
       <div class="note">
-        <button aria-expanded="false"><span class="n-no">02</span><h3>디자인 시스템은 상태까지 정의해야 시스템입니다</h3><span class="n-plus">+</span></button>
+        <button aria-expanded="false"><h3>디자인 시스템은 상태까지 정의해야 시스템입니다</h3><span class="n-plus">+</span></button>
         <div class="n-body">버튼 하나도 Default·Hover·Focus·Disabled 상태와 사이즈가 정해져 있지 않으면 화면마다 조금씩 달라집니다. 컬러 20개, 타이포 21개, 컴포넌트 15개를 상태와 사이즈까지 나눠 정의한 이유입니다. 기준이 문서로 남아 있어야 다음 화면도, 다른 사람의 작업도 흔들리지 않습니다.</div>
       </div>
       <div class="note">
-        <button aria-expanded="false"><span class="n-no">03</span><h3>관리자 웹의 핵심은 ‘지금 할 일’이 보이는가입니다</h3><span class="n-plus">+</span></button>
+        <button aria-expanded="false"><h3>관리자 웹의 핵심은 ‘지금 할 일’이 보이는가입니다</h3><span class="n-plus">+</span></button>
         <div class="n-body">주문관리, 결제·락커 관리, 크레인 모니터링까지 — 운영자가 매일 여는 화면은 예쁜 것보다 지금 처리해야 할 일이 먼저 보여야 합니다. 현황을 한 화면에 모으고, 단계가 보이게 하고, 예외(지연·만료·이상 징후)를 눈에 띄게 만드는 것이 제가 반복해서 적용해온 방식입니다.</div>
       </div>
     </div>
@@ -744,8 +711,7 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   <!-- CONTACT -->
   <section class="wrap" id="contact" style="padding-bottom:0">
     <div class="reveal">
-      <p class="eyebrow">Contact</p>
-      <h2 class="big">새로운 프로젝트에<br><span class="anno circle">함께<svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M24 14 C70 2, 150 4, 180 20 C196 30, 192 54, 166 67 C124 86, 46 82, 20 62 C4 49, 8 25, 38 13"/></svg></span>하고 싶습니다.</h2>
+      <h2 class="big">새로운 프로젝트에<br>함께하고 싶습니다.</h2>
       <p class="contact-lead">새로운 플랫폼을 만들거나, 디자인 시스템을 세우거나, 복잡한 B2B 경험을 정리해야 한다면 이야기를 나눠보고 싶습니다.</p>
       <span class="contact-mail">mindn8@naver.com</span>
       <div class="copy-row">
@@ -760,7 +726,7 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 <footer>
   <div class="wrap foot">
     <p class="f-copy">© 2026. 김철 KIM CHUL — UX/UI Designer<br><span class="f-ds">Design System · #D2F304 · #0F3FE1 · Pretendard</span></p>
-    <p class="f-update"><span class="update-dot" aria-hidden="true"></span>2026.12 업데이트</p>
+    <p class="f-update"><span class="update-dot" aria-hidden="true"></span>v1.5 · 2026.12 업데이트</p>
     <nav aria-label="푸터 메뉴">
       <a href="#about">about</a>
       <a href="#work">work</a>
@@ -848,220 +814,220 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 var PROJECTS=[
 {id:"drrr",name:"드르륵에셋",cat:"admin",when:"AI 에이전트 어드민",period:"2026.4",ai:true,
  title:"AI 에이전트 관리 어드민 웹",role:"UXUI 디자인 · 참여 100%",meta:"드르륵에셋 · (주)알알알코리아",
- card:"AI 에이전트 설정·프롬프트·대화 로그를 따로 관리해야 함.",
- desc:"(주)알알알코리아의 드르륵에셋 서비스에서 AI 에이전트를 관리하는 1920px PC 관리자 웹입니다. 에이전트 설정부터 프롬프트, 대화 로그, 이상 징후, 인기 키워드 통계까지 한 어드민에서 확인할 수 있게 구성했습니다.",
- context:"(주)알알알코리아 드르륵에셋 서비스의 AI 에이전트 관리용 어드민 웹.",
- problem:"AI 에이전트 설정·프롬프트·대화 로그를 따로 관리해야 함.",
- idea:"에이전트 설정·프롬프트·로그·통계를 한 어드민에서 연결.",
- solution:"에이전트 설정·프롬프트·로그·이상 징후·통계를 한 화면에 모음.",
+ card:"설정·프롬프트·로그가 따로 놀던 에이전트 관리를 한곳으로 모았습니다.",
+ desc:"(주)알알알코리아의 드르륵에셋 서비스에서 AI 에이전트를 관리하는 1920px PC 관리자 웹입니다. 에이전트 설정부터 프롬프트, 대화 로그, 이상 징후, 인기 키워드 통계까지 한 어드민에서 확인할 수 있게 했습니다.",
+ context:"(주)알알알코리아 드르륵에셋에서 쓰는 AI 에이전트 관리 어드민입니다.",
+ problem:"설정을 바꾸려면 프롬프트 화면으로, 로그를 보려면 또 다른 화면으로 옮겨 다녀야 했습니다.",
+ idea:"그래서 설정부터 로그, 통계까지를 하나의 흐름으로 이어 붙이는 쪽으로 잡았습니다.",
+ solution:"에이전트 설정·프롬프트·로그·이상 징후·인기 키워드 통계를 한 어드민 안에서 오갈 수 있게 했습니다.",
  points:["AI 에이전트 설정 — 기본 정보(이름·AI 모델·페르소나·음성), 외부 API 연동, 금칙어 설정", "프롬프트 관리 — 시스템 프롬프트와 상황별 템플릿, 템플릿 변수 설정", "로그 모니터링 — 실시간 대화 로그와 금칙어 위반·가짜정보 시도·개인정보 탈취 시도 같은 이상 징후 감지", "통계/대시보드 — 인기 키워드 분석으로 대화 흐름 확인"],
  gallery:[["assets/projects/drrr-asset/agent-basic-info.png", "AI 에이전트 설정 · 기본 정보 관리 — 에이전트 이름·AI 모델·페르소나·음성 설정"], ["assets/projects/drrr-asset/agent-api-integration.png", "AI 에이전트 설정 · 외부 API 연동 — 에이전트가 사용하는 외부 API 연결 관리"], ["assets/projects/drrr-asset/agent-forbidden-words.png", "AI 에이전트 설정 · 금칙어 설정 — 에이전트가 쓰지 말아야 할 표현 관리"], ["assets/projects/drrr-asset/prompt-system.png", "프롬프트 관리 · 시스템 프롬프트 — 에이전트 동작 기준이 되는 시스템 프롬프트 관리"], ["assets/projects/drrr-asset/prompt-template.png", "프롬프트 관리 · 상황별 템플릿 — 상황마다 쓰는 응답 템플릿 관리"], ["assets/projects/drrr-asset/prompt-template-variables.png", "프롬프트 관리 · 상황별 템플릿 변수 설정 — 템플릿에 들어가는 변수 설정"], ["assets/projects/drrr-asset/log-realtime.png", "로그 모니터링 · 실시간 대화 로그 — 에이전트와 고객의 대화를 실시간으로 확인"], ["assets/projects/drrr-asset/log-anomaly.png", "로그 모니터링 · 이상 징후 감지 — 금칙어 위반·가짜정보 시도·개인정보 탈취 시도 감지"], ["assets/projects/drrr-asset/dashboard-keywords.png", "통계/대시보드 · 인기 키워드 분석 — 대화에서 자주 나온 키워드 확인"]]},
 {id:"design-system",name:"디자인 시스템",cat:"system",when:"컬러·타이포·컴포넌트",period:"2024.4",
  title:"기획부터 제작까지 직접 만든 디자인 시스템",role:"기획 · UXUI 디자인 · 참여 100%",meta:"디자인 시스템 · Design System",
  figma:"https://www.figma.com/design/WDo5DP0KwDFcSZs3MdcVl4/%EC%99%B8%EB%B6%99%EC%9A%A9_%EC%8A%A4%ED%83%80%EC%9D%BC-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1&t=YdZxS2rA4BF5fgfQ-1",
- card:"기획부터 제작까지 직접 구축함.",
+ card:"기획부터 제작까지 직접 세운 디자인 기준입니다.",
  desc:"컬러, 타이포그래피, 컴포넌트를 하나의 기준으로 정리한 디자인 시스템입니다. 기획부터 제작까지 직접 맡아, 브랜드 메인 컬러 #D2F304와 서브 컬러 #0F3FE1을 중심으로 컬러 20개, Pretendard 타이포 21개, 버튼·셀렉트 박스·인풋 박스·토글·라디오·체크박스 등 컴포넌트 15개를 정의했습니다.",
- context:"화면마다 달라지는 스타일을 하나의 기준으로 묶는 스타일 가이드.",
- problem:"화면마다 컬러·폰트·입력 컴포넌트 모양이 달라질 수 있음.",
- idea:"컬러·타이포·컴포넌트를 상태와 사이즈까지 나눠 한 기준으로 정의.",
- solution:"컬러 20개, 타이포 21개, 컴포넌트 15개를 하나의 스타일 가이드로 정리함.",
+ context:"화면마다 달라지던 스타일을 한 기준으로 묶기 위한 스타일 가이드입니다.",
+ problem:"기준이 없으면 같은 버튼도 화면마다 조금씩 다르게 생깁니다.",
+ idea:"컬러와 타이포는 물론, 컴포넌트의 상태와 사이즈까지 정해두기로 했습니다.",
+ solution:"컬러 20개, 타이포 21개, 컴포넌트 15개를 하나의 가이드로 정리했습니다.",
  points:["컬러·타이포·컴포넌트 기획부터 제작까지 직접 담당", "브랜드 메인 #D2F304 · 서브 #0F3FE1 중심 컬러 20개 — 브랜드·시스템·라인·배경·상태 컬러로 구분", "Pretendard 타이포 21개 — Display·Headline·Title 등 단계별 스케일", "컴포넌트 15개 — 버튼·셀렉트 박스·인풋 박스·토글·라디오·체크박스, 상태와 사이즈까지 정의"],
  gallery:[["assets/projects/design-system/style-guide-overview.png", "전체 가이드 한눈에 보기 — 버튼·셀렉트 박스·인풋 박스·컬러 가이드·토글·체크 박스·타이포그래피 프레임 전체"], ["assets/projects/design-system/input-box-components.png", "인풋 박스 컴포넌트 — Default·Hover·Focus·In-Put·Completion·Disabled 상태 정의"], ["assets/projects/design-system/checkbox-components.png", "토글·체크 박스·라디오 버튼 컴포넌트 — 선택 상태별 정의"], ["assets/projects/design-system/button-guide.png", "버튼 가이드 — 기본·라운드 6px·라운드 최대 케이스와 BG·Line 강조/비강조, 아이콘 포함 예시"], ["assets/projects/design-system/button-select-components.png", "버튼 컴포넌트 — 스타일·라운드·사이즈별 버튼 변형 정의"]]},
 {id:"supportmk",name:"서포트MK",cat:"admin",when:"회원·결제·락커 관리",period:"2024.6",
  title:"피트니스 회원·결제·락커 관리 관리자 웹",role:"UXUI 디자인 · 참여 100%",meta:"서포트MK · SupportMK",
  figma:"https://www.figma.com/design/lPCwANOIeIZPyqxtj9sfa1/%EC%99%B8%EB%B6%99%EC%9A%A9_supportMK?node-id=0-1",
- card:"회원·결제·락커·출석을 따로 관리해야 함.",
+ card:"회원 한 명을 중심으로 결제·락커·출석이 이어집니다.",
  desc:"피트니스·체육시설의 회원, 결제, 락커, 출석을 관리하는 관리자 웹입니다. Figma 파일에 참여 100%, 김철 담당으로 표기된 작업으로, 운영자가 매일 반복하는 등록·조회·정산 업무를 PC와 모바일에서 빠르게 처리할 수 있게 설계했습니다.",
- context:"피트니스·체육시설 관리자용 회원·결제·락커 관리 웹.",
- problem:"회원·결제·락커·출석을 따로 관리해야 함.",
- idea:"회원·결제·락커를 따로 찾지 않고 한 흐름에서 이어서 처리.",
- solution:"회원·결제·락커를 한 관리자 화면에서 연결해 관리.",
+ context:"피트니스·체육시설 운영자가 매일 여는 회원·결제·락커 관리 웹입니다.",
+ problem:"회원 한 명의 결제와 락커를 확인하려면 화면을 여러 번 오가야 했습니다.",
+ idea:"따로 찾지 않도록, 회원 한 명을 중심으로 정보를 이어 붙였습니다.",
+ solution:"회원·결제·락커를 한 관리자 화면에서 연결해 볼 수 있게 했습니다.",
  points:["회원등록·회원 현황·회원관리·락커 현황·SMS·수입/지출·설정·통계 메뉴 구조", "결제 건수·금액, 카드·현금·미수를 나누어 보는 정산 화면", "회원 한 명의 방문·결제·락커·수강·상담 이력을 모은 회원관리 화면", "PC와 모바일에서 락커 사용 상태를 그리드로 확인하는 락커 현황"],
  gallery:[["assets/projects/supportmk/pc-payment-list.png", "PC · 전체 결제 내역 — 통계 사이드바를 연 상태에서 결제 건수·금액, 카드·현금·미수 현황과 조건별 필터, 결제 목록 확인"], ["assets/projects/supportmk/pc-locker-grid.png", "PC · 락커 사용 현황 — 전체 락커 그리드에서 사용·만료 상태와 메모, 사용기간 확인"], ["assets/projects/supportmk/pc-locker-popup.png", "PC · 락커 사용 현황 팝업 — 사용중 필터로 사용 중인 락커만 모아 확인"], ["assets/projects/supportmk/pc-member-manage.png", "PC · 회원관리 — 회원 상세와 방문내역, 결제·락커·수강·상담 내역을 한 화면에서 확인"], ["assets/projects/supportmk/pc-payment-add.png", "PC · 결제 추가 — 수강권·대여 결제 기간과 입실 조건, 카드·현금·미수금 입력"], ["assets/projects/supportmk/mobile-payment-list.png", "모바일 · 통계 / 전체 결제 내역 — 결제 현황과 검색 조건, 결제 목록을 세로 화면에 맞춰 구성"], ["assets/projects/supportmk/mobile-locker-status.png", "모바일 · 락커 사용 현황 — 구간별 사용중·사용가능·만료 수와 락커 번호 그리드 확인"], ["assets/projects/supportmk/mobile-payment-add.png", "모바일 · 결제 추가 — 수강권 기간·횟수·입실 요일과 결제 금액 입력"]]},
 {id:"seoho",name:"SEOHO ELECTRIC-CMS",cat:"admin",when:"항만 크레인 모니터링",period:"2025.3",
  title:"항만 크레인 모니터링 시스템 (CMS) 관리자 웹",role:"UXUI 디자인 · 참여 100%",meta:"SEOHO ELECTRIC-CMS · Crane Monitoring System",
  figma:"https://www.figma.com/design/TCMwqo1aReDkPn65AtEGtu/%EC%99%B8%EB%B6%99%EC%9A%A9_SEOHO-ELECTRIC-CMS?node-id=0-1",
- card:"크레인 상태와 고장을 실시간으로 파악하기 어려움.",
- desc:"항만 크레인의 상태를 실시간으로 모니터링하는 Crane Monitoring System 관리자 웹입니다. Figma 파일에 참여 100%, 기간 2025.3으로 표기된 작업으로, 크레인 도면 위에 위치와 상태 정보를 겹쳐 보여주는 대시보드를 중심으로 구성했습니다.",
- context:"항만 크레인 운영·모니터링 담당자용 시스템.",
- problem:"항만 크레인 상태와 고장을 실시간으로 파악하기 어려움.",
- idea:"크레인 상태를 현장에 가지 않고도 한 화면에서 확인.",
- solution:"크레인 위치·상태·E-STOP·고장 통계를 한 화면에 모음.",
+ card:"현장에 가지 않고도 크레인 상태를 읽을 수 있게 했습니다.",
+ desc:"항만 크레인의 상태를 실시간으로 모니터링하는 Crane Monitoring System 관리자 웹입니다. Figma 파일에 참여 100%, 기간 2025.3으로 표기된 작업으로, 크레인 도면 위에 위치와 상태 정보를 겹쳐 보여주는 대시보드를 중심으로 잡았습니다.",
+ context:"항만 크레인 운영·모니터링 담당자가 쓰는 시스템입니다.",
+ problem:"상태와 고장 신호가 흩어져 있어 실시간으로 파악하기 어려웠습니다.",
+ idea:"도면 위에 상태를 그대로 겹쳐 보여주는 방식을 택했습니다.",
+ solution:"크레인 위치·상태·E-STOP·고장 통계를 한 화면에 모았습니다.",
  points:["크레인 도면 위에 위치·상태를 겹쳐 보는 Overview 실시간 모니터링 대시보드", "3D 도면 위에 E-Stop 위치를 표시하는 E-STOP/Gate/MA 화면", "Spreader Degrade/Misc 신호를 설정하는 Forcing 화면", "호이스트 드라이브·모터 사양과 스프레더·로드셀 상태를 확인하는 상세 화면"],
  gallery:[["assets/projects/seoho-electric-cms/overview.jpg", "Overview — 크레인 실시간 대시보드, 풍속·하중·스프레더·위치 상태와 AGV Lane"], ["assets/projects/seoho-electric-cms/estop.jpg", "E-STOP/Gate/MA — 크레인 3D 도면 위에 E-Stop·Motion Stop 위치 표시"], ["assets/projects/seoho-electric-cms/forcing.png", "Forcing — Spreader Degrade/Misc, 강제 신호와 Degrade 상태 설정"], ["assets/projects/seoho-electric-cms/drive.jpg", "Drive (Hoist) — 호이스트 드라이브·모터 사양과 Brake 상태"], ["assets/projects/seoho-electric-cms/spreader.png", "Spreader — 스프레더 상태, 헤드락·로드셀과 Micro Motion 현황"]]},
 {id:"doubleclick",name:"더블클릭",cat:"admin",when:"주문관리 OMS",period:"2024.7",
  title:"쇼핑몰 주문관리 관리자 웹 (OMS)",role:"관리자 웹 · 대시보드 · UXUI 디자인 · 참여 100%",meta:"더블클릭 · DOUBLE CLICK",
  figma:"https://www.figma.com/design/aVwn5wbTmBFHEtueb5BK08/%EC%99%B8%EB%B6%99%EC%9A%A9_%EB%8D%94%EB%B8%94%ED%81%B4%EB%A6%AD?node-id=0-1",
- card:"주문 현황이 흩어져 발송 단계를 한눈에 보기 어려움.",
- desc:"쇼핑몰의 주문·취소·반품·교환을 한 번에 관리하는 주문관리 관리자 웹입니다. 신규 주문부터 발송대기·배송중·배송완료·보류와 지연까지, 운영자가 지금 처리해야 할 일을 대시보드에서 바로 확인할 수 있게 구성했습니다.",
- context:"쇼핑몰 운영자용 주문관리 관리자 웹.",
- problem:"주문·취소·반품·교환 현황이 흩어져 발송 단계를 한눈에 보기 어려움.",
- idea:"발송 단계를 일일이 열어보지 않고 상태를 한눈에 확인.",
- solution:"주문 상태와 발송 단계, 메모·로그를 한 대시보드에 모음.",
+ card:"주문이 어느 단계에 있는지, 열어보지 않아도 보입니다.",
+ desc:"쇼핑몰의 주문·취소·반품·교환을 한 번에 관리하는 주문관리 관리자 웹입니다. 신규 주문부터 발송대기·배송중·배송완료·보류와 지연까지, 운영자가 지금 처리해야 할 일을 대시보드에서 바로 확인할 수 있게 만들었습니다.",
+ context:"쇼핑몰 운영자를 위한 주문관리 관리자 웹입니다.",
+ problem:"주문·취소·반품·교환 현황이 흩어져 발송 단계를 일일이 열어봐야 했습니다.",
+ idea:"열어보지 않아도 상태가 보이게, 단계 자체를 화면에 드러냈습니다.",
+ solution:"주문 상태와 발송 단계, 메모와 로그를 한 대시보드에 모았습니다.",
  points:["주문·취소·반품·교환 현황을 한눈에 보는 운영 대시보드, 그래프 ↔ 표 전환으로 같은 데이터를 두 가지 방식으로 확인", "주문관리 목록 — 전체·신규주문·배송대기중·배송중·배송완료·보류·지연 탭과 기간·필터, 엑셀다운로드", "발송준비 → 송장입력 → 송장전송 → 발송완료 단계가 보이는 주문 상세, 배송·주문 정보와 메모·로그", "클레임관리(취소·반품·교환)·통계·공지사항·환경설정 오픈마켓 설정까지 이어지는 메뉴 구조"],
  gallery:[["assets/projects/doubleclick/dashboard-order.webp", "메인 대시보드 — 주문·취소·반품·교환 현황과 공지사항, 메모, 매출 그래프"], ["assets/projects/doubleclick/dashboard-table.webp", "대시보드 표 보기 — 그래프와 표를 전환해 같은 현황을 확인"], ["assets/projects/doubleclick/order-list.webp", "주문관리 목록 — 전체·신규주문·배송대기중·배송중·배송완료·보류·지연 탭, 기간 검색과 필터, 주문 목록과 엑셀다운로드"], ["assets/projects/doubleclick/order-detail.webp", "주문관리 상세보기 — 발송 단계, 배송 정보, 주문 정보, 메모와 로그"], ["assets/projects/doubleclick/claim-cancel.webp", "클레임관리 취소 — 취소·반품·교환 탭에서 취소승인·취소거절·주문삭제 처리"], ["assets/projects/doubleclick/statistics.webp", "통계 — 일간·주간·월간·연간 결제금액과 주문건수 그래프, 월간 집계내역 표"], ["assets/projects/doubleclick/notice-list.webp", "공지사항 — 전체·긴급공지·일반공지·업데이트 분류와 필독 공지 목록"], ["assets/projects/doubleclick/settings-market.webp", "환경설정 오픈마켓 설정 — 쇼핑몰 계정 목록과 API 기본정보 입력"]]},
 {id:"deltati",name:"델타티",cat:"admin",when:"광고 성과 분석",period:"2024.9",
  title:"네이버 광고 성과 분석 대시보드",role:"대시보드 · 관리자 웹 · UXUI 디자인 · 참여 100%",meta:"델타티 · ΔT",
  figma:"https://www.figma.com/design/NV94Y9bNHhYkOKD6jXgmcM/%EC%99%B8%EB%B6%99%EC%9A%A9_%EB%8D%B8%ED%83%80%ED%8B%B0?node-id=0-1",
- card:"채널별로 흩어진 광고 성과를 비교하기 어려움.",
- desc:"네이버 광고 성과를 채널별·일간·위치기반으로 나눠 보여주는 광고 성과 분석 대시보드입니다. 파워링크, 블로그, 플레이스, 유튜브의 지표를 한 화면에서 비교할 수 있게 정리했습니다.",
- context:"광고주·마케터용 네이버 광고 성과 대시보드.",
- problem:"파워링크·블로그·플레이스·유튜브 성과, 채널별로 흩어져 있음.",
- idea:"채널을 오가며 비교하지 않고 같은 기준으로 성과를 나란히 보기.",
- solution:"채널별·일간·위치기반 성과를 한 대시보드에서 비교.",
+ card:"채널마다 따로 보던 광고 성과를 나란히 비교합니다.",
+ desc:"네이버 광고 성과를 채널별·일간·위치기반으로 나눠 보여주는 광고 성과 분석 대시보드입니다. 파워링크, 블로그, 플레이스, 유튜브의 지표를 한 화면에서 비교할 수 있게 다듬었습니다.",
+ context:"광고주와 마케터가 네이버 광고 성과를 확인하는 대시보드입니다.",
+ problem:"파워링크·블로그·플레이스·유튜브 성과가 채널별로 흩어져 있었습니다.",
+ idea:"채널을 오가지 않고 같은 기준으로 나란히 볼 수 있게 했습니다.",
+ solution:"채널별·일간·위치기반 성과를 한 대시보드에서 비교할 수 있습니다.",
  points:["파워링크·블로그·플레이스·유튜브 채널별 성과 비교", "일간 노출·클릭·소진액과 방문자·조회수 추이 확인", "위치기반 플레이스 방문·리뷰·스마트콜·예약 지표", "키워드 분석·통계·ROI 개선으로 이어지는 메뉴 구조"],
  gallery:[["assets/projects/deltati/channel-summary.png", "채널별 광고 현황 — 파워링크·블로그·유튜브별 키워드 조회수와 평균순위"], ["assets/projects/deltati/daily-summary.png", "일간 나의 광고 현황 — 노출수·클릭수·소진액과 방문자, 조회수 지표"], ["assets/projects/deltati/location-summary.png", "위치기반 내 광고 현황 — 플레이스 방문수·리뷰수·스마트콜·예약과 유입 정보"]]},
 {id:"coinfeed",name:"코인피드",cat:"service",when:"코인 모의투자",period:"2024.11",
  title:"코인 모의투자 서비스 (CoinFeed)",role:"UXUI 디자인 · 참여 100%",meta:"코인피드 · CoinFeed",
  figma:"https://www.figma.com/design/tTbarvgJszjZaTu04vXjBa/%EC%99%B8%EB%B6%99%EC%9A%A9_coin?node-id=0-1&t=fuG0A6ZWOYidIqDN-1",
- card:"거래·투자내역·랭킹·공지 정보가 흩어져 한눈에 보기 어려움.",
+ card:"거래하고, 보유를 확인하고, 순위를 보는 흐름이 하나로 이어집니다.",
  desc:"코인 모의투자 서비스 코인피드의 모바일 앱과 PC 웹 화면입니다. 거래하기에서 코인 목록을 확인하고, 투자내역에서 보유 코인과 거래내역을, 랭킹에서 대회와 전체 순위를, 공지사항에서 긴급공지·업데이트·일반공지를 확인할 수 있게 구성했습니다.",
- context:"코인 모의투자 서비스(코인피드) 사용자용 모바일 앱·PC 웹.",
- problem:"거래·투자내역·랭킹·공지 정보가 흩어져 한눈에 보기 어려움.",
- idea:"거래·보유·랭킹을 한 흐름으로 연결.",
- solution:"거래하기·투자내역·랭킹·공지사항을 한 서비스에 모음.",
+ context:"코인 모의투자 서비스 코인피드의 모바일 앱과 PC 웹입니다.",
+ problem:"사려는 코인과 내 보유 현황, 순위를 번갈아 확인해야 했습니다.",
+ idea:"거래에서 보유, 랭킹으로 자연스럽게 이어지는 흐름을 만들었습니다.",
+ solution:"거래하기·투자내역·랭킹·공지사항을 한 서비스 안에 모았습니다.",
  points:["거래하기 — 업비트·빗썸 KRW 코인 목록, 현재가·전일대비·거래대금 확인", "투자내역 — 거래소별 요약, 보유코인, 거래내역을 한 흐름에서 확인", "랭킹 — 대회목록과 전체 순위, 내정보·거래내역·보유코인을 PC와 모바일에서 확인", "공지사항 — 긴급공지·업데이트·일반공지 분류와 코인·심볼 검색"],
  gallery:[["assets/projects/coinfeed/pc-trade.png", "PC · 거래하기 — 아이콘 ICX 차트·호가·매수, 내 수익률·수익률 TOP 10·체결내역·코인 목록 확인"], ["assets/projects/coinfeed/pc-investment.png", "PC · 투자내역 — 거래소·요약·보유코인·거래내역 확인"], ["assets/projects/coinfeed/pc-ranking.png", "PC · 랭킹 — 내정보와 전체 순위, 코인별 주문 랭킹, 거래내역·보유코인 확인"], ["assets/projects/coinfeed/pc-notice.png", "PC · 공지사항 — 전체·긴급공지·업데이트·일반공지 목록 확인"], ["assets/projects/coinfeed/mobile-trade.png", "모바일 · 거래하기 — 업비트-KRW 코인 목록, 현재가·전일대비·거래대금 확인"], ["assets/projects/coinfeed/mobile-investment.png", "모바일 · 투자내역 — 거래소·요약·보유코인·거래내역 확인"], ["assets/projects/coinfeed/mobile-ranking.png", "모바일 · 랭킹 — 대회목록과 전체 순위 확인"], ["assets/projects/coinfeed/mobile-notice.png", "모바일 · 공지사항 — 긴급공지·업데이트·일반공지 목록 확인"]]},
 {id:"e61",name:"E61 Smart Watch",cat:"device",when:"온도 측정 UI",period:"2024.5",
  title:"온도 측정 스마트워치 디바이스 UI",role:"웨어러블 · 디바이스 UI · UXUI 디자인 · 참여 100%",meta:"E61 Smart Watch",
  figma:"https://www.figma.com/design/z4WlaubfytX5QAkLu0GM4f/%EC%99%B8%EB%B6%99%EC%9A%A9_E61-smart?node-id=0-1",
- card:"작은 화면에서 온도 설정과 기록을 보기 어려움.",
+ card:"작은 워치 화면에서 온도와 기록을 읽는 일.",
  desc:"온도를 측정하는 스마트워치 E61의 디바이스 UI입니다. Figma 파일에 김철 담당으로 표기된 작업으로, 작은 화면에서 홈·온도·샷 타이머·온도 기록·환경설정까지 전체 화면을 한눈에 보고 조절할 수 있게 구성했습니다.",
- context:"온도 측정 스마트워치 사용자용 디바이스 UI.",
- problem:"작은 워치 화면에서 온도 설정과 기록을 보기 어려움.",
- idea:"온도·알람·설정을 한 흐름으로 연결.",
- solution:"온도 설정·기록·알람을 작은 화면에 맞게 단순화.",
+ context:"온도를 측정하는 스마트워치를 쓰는 사람을 위한 디바이스 UI입니다.",
+ problem:"화면이 작은 만큼, 온도 설정과 기록을 한 번에 보기 어려웠습니다.",
+ idea:"온도, 알람, 설정을 한 흐름으로 연결하는 데 집중했습니다.",
+ solution:"온도 설정·기록·알람을 작은 화면에 맞게 단순하게 정리했습니다.",
  points:["홈에서 시계·알람·온도·샷 타이머·데이터 기록·환경설정으로 이어지는 구조", "현재 온도와 변화 추이를 함께 보는 온도 화면과 온도 기록", "샷 횟수·온도 기록을 날짜별로 확인하는 히스토리 화면", "표시 단위 °C·°F, 민감도, 자동 종료 등 디바이스 설정 항목"],
  gallery:[["assets/projects/e61-smart/screens-grid.png", "E61 전체 화면 — 홈, 온도, 샷 타이머, 온도 기록, 환경설정 등 스마트워치 화면 전체"]]},
 {id:"wvidos",name:"w비도스",cat:"admin",when:"구매대행 셀러 관리",period:"2023.6",
  title:"구매대행 셀러용 상품 수집·주문·정산 관리 웹 서비스",role:"UXUI 디자인 · 참여 80%",meta:"w비도스 · W.DOS",
  figma:"https://www.figma.com/design/i3EAZRVguPI1p7AUa4566D/%EC%99%B8%EB%B6%80%EC%9A%A9-w%EB%B9%84%EB%8F%84%EC%8A%A4?node-id=0-1&t=mHmt9DGCtdRzybQ4-1",
- card:"상품 수집·등록·재고·주문·정산·통계가 흩어져 여러 화면을 오가며 확인해야 함.",
+ card:"수집부터 정산까지 셀러 업무를 한 흐름으로 이은 관리자 웹.",
  desc:"(주)비도스의 구매대행 셀러용 웹 서비스 w비도스(W.DOS)입니다. 상품 수집부터 대기상품 관리, 결제·정산, 통계분석, 마켓 설정 템플릿까지 셀러가 매일 반복하는 업무를 한 관리자 웹에서 이어서 처리할 수 있게 구성했습니다.",
- context:"구매대행 셀러용 상품 수집·주문·정산 관리 웹 서비스.",
- problem:"상품 수집·등록·재고·주문·정산·통계가 흩어져 여러 화면을 오가며 확인해야 함.",
- idea:"수집부터 결제·정산·통계까지 한 서비스 흐름으로 연결.",
- solution:"상품수집·대기상품·결제관리·통계분석·마켓 설정 템플릿을 한 관리자 웹에 모음.",
+ context:"구매대행 셀러가 상품 수집·주문·정산을 처리하는 웹 서비스입니다.",
+ problem:"상품 수집·등록·재고·주문·정산·통계를 오가며 확인해야 했습니다.",
+ idea:"수집에서 결제·정산, 통계까지를 하나의 업무 흐름으로 이었습니다.",
+ solution:"상품수집·대기상품·결제관리·통계분석·마켓 설정 템플릿을 한 관리자 웹에 모았습니다.",
  points:["상품수집설정·대기상품관리 — 수집 조건 설정부터 대기상품 등록까지 한 흐름으로 연결", "결제관리 — 결제 내역과 정산 현황을 한 화면에서 확인", "통계분석-매출통계 — 매출 통계를 확인하는 분석 화면", "마켓 설정 템플릿(쿠팡) — 마켓별 등록 템플릿 설정, 정기점검·404 안내 화면까지 포함"],
  gallery:[["assets/projects/wvidos/main.svg", "메인화면 — 상품 수집·주문·정산 현황을 한눈에 확인"], ["assets/projects/wvidos/payment.svg", "결제관리 — 결제 내역과 정산 현황 확인"], ["assets/projects/wvidos/product-collect-settings.svg", "상품수집설정 — 상품 수집 조건과 등록 설정 관리"], ["assets/projects/wvidos/waiting-products.svg", "대기상품관리 — 수집된 대기상품 확인과 등록 관리"], ["assets/projects/wvidos/market-template-coupang.svg", "마켓 설정 템플릿-쿠팡 — 쿠팡 마켓 등록 템플릿 설정"], ["assets/projects/wvidos/statistics-sales.svg", "통계분석-매출통계 — 매출 통계 확인"], ["assets/projects/wvidos/maintenance.svg", "정기점검 — 정기점검 안내 화면"], ["assets/projects/wvidos/not-found.svg", "404 — 페이지를 찾을 수 없을 때 안내 화면"]]},
 {id:"amberroad",name:"AMBERROAD",cat:"admin",when:"Miner Report",period:"2024.4",
  title:"데이터 분석·리포트 생성 Miner Report 관리자 웹",role:"UXUI 디자인 · 참여 100%",meta:"AMBERROAD · Miner Report",
  figma:"https://www.figma.com/design/62Y9gpXvt8ITp4VWsH8G3Y/%EC%99%B8%EB%B6%80%EC%9A%A9_-AMBERROAD--Miner-Report-UI?node-id=0-1&t=hhzeRFq5SmRSurWK-1",
- card:"분석할 데이터가 파일·DB·API 여러 곳에 흩어져 등록부터 분석까지 흐름이 끊김.",
+ card:"파일·DB·API에 흩어진 데이터, 등록부터 막혀 있었습니다.",
  desc:"데이터 분석·리포트 생성용 웹 서비스 Miner Report의 사용자용 관리자 웹입니다. 파일·SQL·REST API 등 여러 방식으로 데이터를 등록하고, Report 목록과 프로젝트 진행률을 한곳에서 확인할 수 있게 구성했습니다.",
- context:"데이터 분석·리포트 생성용 웹 서비스 Miner Report 사용자용 관리자 웹.",
- problem:"분석할 데이터가 파일·DB·API 여러 곳에 흩어져 등록부터 분석까지 흐름이 끊김.",
- idea:"파일·SQL·REST API 등록 방식을 한 화면에 모아 등록→분석→리포트 흐름으로 연결.",
- solution:"데이터 등록·Report 목록·프로젝트 진행률을 한 관리자 웹에 모음.",
+ context:"데이터 분석·리포트 생성 서비스 Miner Report의 관리자 웹입니다.",
+ problem:"분석할 데이터가 여러 곳에 있어 등록부터 분석까지 흐름이 끊겼습니다.",
+ idea:"파일·SQL·REST API, 등록 방식을 한 화면에 모아두는 것부터 시작했습니다.",
+ solution:"데이터 등록과 Report 목록, 프로젝트 진행률을 한곳에서 확인할 수 있게 했습니다.",
  points:["Report 목록 — 생성된 Report와 프로젝트 진행률을 한 화면에서 확인", "데이터 등록 — 파일·SQL·REST API 등록 방식을 한 화면에 모아 등록부터 분석까지 연결", "데이터 등록 팝업 — FTP 파일을 그리드 보기와 리스트 보기로 전환해 선택"],
  gallery:[["assets/projects/amberroad/report-list.png", "Report 목록 — 생성된 Report와 프로젝트 진행률 확인"], ["assets/projects/amberroad/data-register.png", "데이터 등록 — 파일·SQL·REST API 방식으로 분석 데이터 등록"], ["assets/projects/amberroad/popup1.png", "데이터 등록-팝업1 — FTP 파일 그리드 보기에서 등록할 파일 선택"], ["assets/projects/amberroad/popup2.png", "데이터 등록-팝업2 — FTP 파일 리스트 보기에서 등록할 파일 선택"], ["assets/projects/amberroad/data-integration.png", "데이터 통합"]]},
 {id:"ai-coding-mate",name:"AI 코딩메이트",cat:"service",when:"블록코딩 실시간 수업",period:"2026.9",
  title:"학생·강사 실시간 블록코딩 수업 플랫폼",role:"UXUI 디자인 · 참여 50%",meta:"AI 코딩메이트 · 블록코딩 프로그램",
- card:"블록코딩·수업 진행·학생 모니터링이 따로 흩어져 실시간 수업 흐름이 끊김.",
+ card:"학생 화면과 강사 화면이 실시간으로 맞물려야 하는 수업 앱.",
  desc:"네이버 엔트리의 블록코딩 화면을 클론해, 실시간 코딩 수업에 맞게 확장한 윈도우 데스크톱 앱 AI 코딩메이트입니다. 학생은 블록 코딩과 파이썬 코드를 오가며 미션을 수행하고 AI 코치에게 오류를 질문할 수 있고, 강사는 학생별 코딩 화면을 모니터링하며 발표·원격지원으로 바로 개입할 수 있게 구성했습니다.",
- context:"학생·강사용 실시간 블록코딩 수업 데스크톱 앱. 네이버 엔트리 블록코딩 화면 클론 기반.",
- problem:"블록코딩·수업 진행·학생 모니터링이 따로 흩어져 실시간 수업 흐름이 끊김.",
- idea:"코딩 화면 옆에 미션·참여자·화상·공유 화면을 붙여 수업 흐름을 한 화면에 유지.",
- solution:"블록코딩·파이썬·AI 코치·모니터링·발표·원격지원을 학생/강사 화면으로 나눠 한 앱에 모음.",
+ context:"학생과 강사가 함께 쓰는 실시간 블록코딩 수업 데스크톱 앱입니다. 네이버 엔트리 블록코딩 화면을 클론해 확장했습니다.",
+ problem:"블록코딩·수업 진행·학생 모니터링이 흩어져 실시간 수업의 흐름이 끊겼습니다.",
+ idea:"코딩 화면 옆에 미션과 참여자, 화상과 공유 화면을 붙여 흐름을 유지했습니다.",
+ solution:"블록코딩·파이썬·AI 코치·모니터링·발표·원격지원을 학생/강사 화면으로 나눠 한 앱에 담았습니다.",
  points:["학생 수업화면 — 블록 코딩과 파이썬 코드 탭 전환, 오늘의 미션·과제 제출·참여자 목록을 한 화면에서 확인", "AI 코치 — 오류 원인과 해결 방법을 질문·답변으로 안내, 추천 블록을 작업 영역에 바로 넣기", "강사 모니터링 — 학생별 코딩 화면과 오류·질문·미시작 상태를 한눈에 확인하고 원격지원·발표 요청", "발표·원격지원 — 발표 중 상태와 남은 시간을 상단에 표시, 1:1 원격지원 연결 범위를 명확히 안내", "입장 흐름 — 학생코드 로그인부터 장치·권한 점검, 강사 승인 대기까지 단계별 안내"],
  gallery:[["assets/projects/ai-coding-mate/st-block-coding.png", "학생 · 수업화면 블록코딩 — 오늘의 미션, 블록 팔레트와 작업 영역, 실행 화면, 강사·학생 화상과 공유 화면을 한 화면에 구성"], ["assets/projects/ai-coding-mate/st-python.png", "학생 · 수업화면 파이썬 — 블록을 파이썬 코드로 변환해 보여주고 변환된 엔트리 블록과 동기화 상태 확인"], ["assets/projects/ai-coding-mate/st-ai-coach.png", "학생 · AI 코치 — 들여쓰기 오류처럼 막힌 지점의 원인과 해결 방법을 질문·답변으로 안내"], ["assets/projects/ai-coding-mate/st-login.png", "학생 · 로그인 — 강사에게 부여받은 12자리 학생코드로 입장, 웹사이트 계정 로그인도 지원"], ["assets/projects/ai-coding-mate/st-waiting.png", "학생 · 입장대기 — 내 정보 확인, 카메라·마이크·네트워크 장치 점검과 강사 승인 대기 상태 안내"], ["assets/projects/ai-coding-mate/tc-monitoring.png", "강사 · 모니터링화면 — 학생별 코딩 화면과 오류·질문·정상·미시작 상태를 한눈에 확인, 입장대기 승인·거절"], ["assets/projects/ai-coding-mate/tc-class.png", "강사 · 수업화면 — 모니터링·블록 코딩·파이썬 코드 탭과 미션·공지 수정, 과제 확인, AI 질문 요약"], ["assets/projects/ai-coding-mate/st-presentation.png", "학생 · 발표화면 — 발표 중 상태와 남은 시간을 상단에 표시하고 공유 화면으로 발표 내용 전달"], ["assets/projects/ai-coding-mate/st-remote.png", "학생 · 원격지원 — 1:1 원격지원 연결 중 상태와 허용 범위(화면 보기·마우스·키보드)를 상단에 명확히 표시"]]},
 {id:"railobse",name:"RAILOBSE",cat:"device",when:"레일 마모 측정 장비",period:"2026.10",
  title:"레일 마모 측정 장비 디바이스 UI",role:"디바이스 UI · UXUI 디자인 · 참여 100%",meta:"RAILOBSE · 레일 마모 측정",
- card:"디바이스 연결부터 스캔·측정결과·캘리브레이션까지 현장 작업 흐름이 흩어져 있음.",
- desc:"철도 레일의 마모를 측정하는 장비 RAILOBSE의 디바이스 UI입니다. 디바이스 연결과 작업프로필 설정부터 오토·매뉴얼 스캔, 측정결과, 데이터 내보내기, 캘리브레이션까지 현장 작업자가 장비를 들고 이동하며 순서대로 처리하는 흐름을 한 화면 체계로 구성했습니다.",
- context:"레일 마모 측정 장비 현장 작업자용 디바이스 UI.",
- problem:"디바이스 연결부터 스캔·측정결과·캘리브레이션까지 현장 작업 흐름이 흩어져 있음.",
- idea:"연결 → 작업프로필 → 스캔 → 결과 → 데이터 순서를 왼쪽 메뉴 흐름으로 고정.",
- solution:"디바이스·작업프로필·오토스캔·매뉴얼스캔·스캔결과·데이터·캘리브레이션을 한 장비 화면에 모음.",
+ card:"연결부터 캘리브레이션까지, 현장에서 순서대로 눌러야 하는 장비 화면입니다.",
+ desc:"철도 레일의 마모를 측정하는 장비 RAILOBSE의 디바이스 UI입니다. 디바이스 연결과 작업프로필 설정부터 오토·매뉴얼 스캔, 측정결과, 데이터 내보내기, 캘리브레이션까지 현장 작업자가 장비를 들고 이동하며 순서대로 처리하는 흐름을 한 화면 체계로 묶었습니다.",
+ context:"레일 마모 측정 장비를 현장에서 쓰는 작업자를 위한 디바이스 UI입니다.",
+ problem:"디바이스 연결, 스캔, 측정결과, 캘리브레이션을 순서대로 처리하기 어려웠습니다.",
+ idea:"연결 → 작업프로필 → 스캔 → 결과 → 데이터, 이 순서를 왼쪽 메뉴에 고정했습니다.",
+ solution:"디바이스·작업프로필·오토스캔·매뉴얼스캔·스캔결과·데이터·캘리브레이션을 한 장비 화면에 모았습니다.",
  points:["디바이스 연결 — 배터리·센서·이동모터·연결·준비 상태를 점 표시로 한눈에 확인", "작업프로필 — 노선·킬로미터·트랙 번호와 레일 타입, 진행방향, 총 이동거리·측정 주기·이동 속도 설정 후 불러오기·저장하기", "오토/매뉴얼스캔 — 좌·우 장비 상태(배터리·센서·이동모터·연결상태·캘리브레이션)를 확인하고 Scan 시작, 진행 중에는 이동거리 진행률과 좌·우 레일 그래프, W1·W2·W3 값을 실시간 표시", "측정결과·데이터 — 마모량 그래프와 좌·우 레일 단면 프로파일, OK/NG 판정을 확인하고 측정 데이터를 폴더·플랫폼으로 내보내기", "캘리브레이션 — 블록 스캔 → 자동 정렬·보정 → 반복 검증 → CAL 적용 4단계를 단계 표시와 검증 수치(PASS·RMS 등)로 안내"],
  gallery:[["assets/projects/railobse/auto-scan.png", "오토스캔 진행중 — 총 이동거리 진행률, 현재 측정 위치·측정 주기·남은 거리·작업 예상시간과 좌·우 레일 그래프, W1·W2·W3 값, 정지·일시정지 버튼"], ["assets/projects/railobse/measurement-result.png", "측정결과 — 구간별 마모량 그래프와 모두·좌측레일·우측레일 단면 프로파일, OK/NG 판정과 W1·W2·W3 값 확인"], ["assets/projects/railobse/device-connection.png", "디바이스 연결 — 장비 이름·MAC 주소와 배터리·센서·이동모터·연결·준비 상태 확인, 장비 추가"], ["assets/projects/railobse/work-profile.png", "작업프로필 — 노선·킬로미터·트랙 번호, 레일 타입과 진행방향, 총 이동거리·측정 주기·이동 속도 등 측정 계획 설정"], ["assets/projects/railobse/auto-manual-scan.png", "오토/매뉴얼스캔 — 측정 계획과 좌·우 장비 상태(배터리·센서·이동모터·연결상태·캘리브레이션)를 확인하고 Scan 시작"], ["assets/projects/railobse/data.png", "데이터 — 측정 목록과 마지막 측정 그래프를 확인하고 폴더·플랫폼으로 내보내기"], ["assets/projects/railobse/calibration.png", "캘리브레이션 — 블록 스캔부터 자동 정렬·보정, 반복 검증, CAL 적용까지 단계별 진행과 검증 수치 확인"]]},
 {id:"kbs-lifelong",name:"KBS 평생교육센터",cat:"service",when:"평생교육 PC 웹",period:"2026.9",
  title:"KBS미디어 평생교육센터 PC 웹 페이지",role:"UXUI 디자인 · 참여 100%",meta:"KBS 평생교육센터 · PC 웹",
- card:"강좌 탐색부터 자격과정·평생교육이용권 안내까지 한 흐름으로 이어져야 함.",
- desc:"KBS미디어 평생교육센터의 PC 웹 페이지입니다. 추천강좌와 분야별 강좌를 탐색하는 메인부터 타로마스터 자격과정 페이지, 평생교육이용권 전용관까지, 강좌를 찾고 자격과정과 이용권 사용 방법을 확인하는 흐름을 구성했습니다.",
- context:"KBS미디어 평생교육센터 수강생용 PC 웹 페이지.",
- problem:"강좌 탐색부터 자격과정·평생교육이용권 안내까지 한 흐름으로 이어져야 함.",
- idea:"메인에서 추천·분야별 강좌를 보여주고, 자격과정과 이용권은 전용 페이지로 분리해 깊게 안내.",
- solution:"메인·타로 페이지·평생교육이용권 페이지를 같은 헤더와 강좌 카드 체계로 연결.",
+ card:"강좌를 찾은 사람이 자격과정과 이용권까지 닿을 수 있을까?",
+ desc:"KBS미디어 평생교육센터의 PC 웹 페이지입니다. 추천강좌와 분야별 강좌를 탐색하는 메인부터 타로마스터 자격과정 페이지, 평생교육이용권 전용관까지, 강좌를 찾고 자격과정과 이용권 사용 방법을 확인하는 흐름을 설계했습니다.",
+ context:"KBS미디어 평생교육센터 수강생이 쓰는 PC 웹 페이지입니다.",
+ problem:"강좌만 보여줘서는 자격과정과 이용권 사용법까지 닿지 않았습니다.",
+ idea:"메인에서는 추천·분야별 강좌를 보여주고, 자격과정과 이용권은 전용 페이지로 분리해 깊게 안내했습니다.",
+ solution:"메인·타로 페이지·평생교육이용권 페이지를 같은 헤더와 강좌 카드 체계로 연결했습니다.",
  points:["메인 — 전체강좌·추천강좌·분야별 강좌 탐색과 평생교육이용권 사용 안내, 센터 소개까지 한 페이지에 구성", "타로 페이지 — 타로마스터 기본·심화·자격과정 강의와 강사소개, 자격증 발급 안내, 수강 후기까지 자격과정 설득 흐름으로 구성", "평생교육이용권 페이지 — 이용권 사용 안내와 베스트·자격증·반려동물·AI 추천강좌를 전용관으로 모아 이용 가능한 강좌를 바로 확인", "검색·로그인·회원가입·고객센터를 상단에 고정해 긴 페이지에서도 탐색 흐름 유지"],
  gallery:[["assets/projects/kbs-lifelong/main.webp", "PC · 메인 페이지 — 추천강좌·분야별 강좌 탐색부터 평생교육이용권 안내, 센터 소개, 제휴·협력기관까지 전체 페이지"], ["assets/projects/kbs-lifelong/tarot.webp", "PC · 타로 페이지 — 타로마스터 강의와 강사소개, 자격증 발급 안내, 수강 후기까지 전체 페이지"], ["assets/projects/kbs-lifelong/voucher.webp", "PC · 평생교육이용권 페이지 — 이용권 사용 안내와 베스트·자격증·반려동물·AI 추천강좌 전용관 전체 페이지"]]},
 {id:"2a-pro",name:"2A-Pro",cat:"device",when:"ADL-200A 운용 앱",period:"2024.10",
  title:"측정 장비 ADL-200A 운용 모바일 앱",role:"UXUI 디자인 · 참여 100%",meta:"2A-Pro · ADL-200A",
  figma:"https://www.figma.com/design/sIyS92dXI1miMOKO2YauwK/%EC%99%B8%EB%B6%80%EC%9A%A9_2apro?node-id=0-1&t=TJxuYYC1l4H4dcOB-1",
- card:"장비 연결부터 ID·시간·채널 설정까지 현장에서 순서대로 처리해야 함.",
- desc:"측정 장비 ADL-200A를 운용하는 모바일 앱 2A-Pro입니다. 장비 ID를 선택해 연결하고, 시간 동기화와 채널별 측정 설정(Sweep·Thermistor·측정 간격)까지 현장 작업자가 순서대로 처리하는 흐름을 큰 버튼과 단계별 선택 화면으로 구성했습니다.",
- context:"ADL-200A 측정 장비 현장 운용자용 모바일 앱.",
- problem:"장비 연결부터 ID·시간·채널 설정까지 현장에서 순서대로 처리해야 함.",
- idea:"연결 → ID 설정 → 시간 설정 → 채널 설정 순서를 메인 메뉴 흐름으로 고정.",
- solution:"Connect·Time Set·Memory/Format·Channel Set·Measurement를 한 메인 화면에 모음.",
+ card:"장비 연결부터 채널 설정까지 현장에서 순서대로 처리하는 앱입니다.",
+ desc:"측정 장비 ADL-200A를 운용하는 모바일 앱 2A-Pro입니다. 장비 ID를 선택해 연결하고, 시간 동기화와 채널별 측정 설정(Sweep·Thermistor·측정 간격)까지 현장 작업자가 순서대로 처리하는 흐름을 큰 버튼과 단계별 선택 화면으로 풀었습니다.",
+ context:"ADL-200A 측정 장비를 현장에서 운용하는 사람을 위한 모바일 앱입니다.",
+ problem:"연결, ID·시간·채널 설정을 현장에서 순서대로 처리해야 했습니다.",
+ idea:"연결 → ID 설정 → 시간 설정 → 채널 설정, 순서를 메인 메뉴 흐름으로 고정했습니다.",
+ solution:"Connect·Time Set·Memory/Format·Channel Set·Measurement를 한 메인 화면에 모았습니다.",
  points:["메인 — 장비 ID 확인과 Connect/Disconnect, Time Set·Memory/Format·Channel Set·Measurement 메뉴를 한 화면에 구성", "ID Set — 01~08 중 장비 ID를 골라 연결 대상을 명확히 지정", "Time Set — 현재 날짜·시간 확인과 Match device로 장비 시간 동기화", "Channel Set — 15개 채널 중 측정 채널을 복수 선택하고, 채널별 Sweep·Analog(Thermistor)·측정 간격 설정"],
  gallery:[["assets/projects/2a-pro/main.jpg", "메인 — 장비 ID와 Connect 버튼, Time Set·Memory/Format·Channel Set·Measurement 메뉴"], ["assets/projects/2a-pro/id-set.jpg", "ID Set — 01~08 중 연결할 장비 ID 선택"], ["assets/projects/2a-pro/time-set.jpg", "Time Set — 현재 시간 확인과 Match device 시간 동기화"], ["assets/projects/2a-pro/channel-select.jpg", "Channel Set — 측정할 채널 복수 선택(03·05·11·12)"], ["assets/projects/2a-pro/channel-detail.jpg", "Channel Set 상세 — 채널별 Sweep·Thermistor·측정 간격 설정"]]},
 {id:"smart-moa-rack",name:"Smart Moa_Rack",cat:"admin",when:"랙 관제·관리 시스템",period:"2024.10",
  title:"랙 상태 관제·등록·환경설정 관리자 웹",role:"UXUI 디자인 · 참여 70%",meta:"Smart Moa_Rack · 랙스마트모아",
  figma:"https://www.figma.com/design/qhcjm0h1kpogiNi4TnDBWM/%EC%99%B8%EB%B6%80%EC%9A%A9_SMART-MoA_RACK?node-id=0-1",
- card:"랙 상태·환경·장비 구성이 흩어져 장애를 한눈에 파악하기 어려움.",
+ card:"장애가 나면 어디부터 봐야 하는지, 랙 현황에서 바로 드러납니다.",
  desc:"공공기관 통신실의 랙을 관제·관리하는 관리자 웹 Smart Moa_Rack입니다. 전체 랙 현황에서 정상·장애·점검중·문열림 상태를 한눈에 보고, 랙환경설정(잠금장치·온습도·통신·충격감지), 랙 등록 관리, 기본장비 등록, 랙 내 장비 구성, 긴급 제어, 이벤트 로그와 통계까지 한 시스템에서 처리할 수 있게 구성했습니다.",
- context:"공공기관 통신실 랙 관제·관리 담당자용 관리자 웹.",
- problem:"랙 상태·환경·장비 구성이 흩어져 장애를 한눈에 파악하기 어려움.",
- idea:"현황 → 환경설정 → 등록·구성 → 긴급 제어 → 로그·통계 흐름을 메뉴 구조로 고정.",
- solution:"전체 랙 현황·랙환경설정·등록 관리·장비 구성·긴급 제어·이벤트 로그를 한 관리자 웹에 모음.",
+ context:"공공기관 통신실의 랙을 관제·관리하는 담당자를 위한 관리자 웹입니다.",
+ problem:"랙 상태·환경·장비 구성이 따로 있어 장애를 한눈에 파악하기 어려웠습니다.",
+ idea:"현황 → 환경설정 → 등록·구성 → 긴급 제어 → 로그·통계 순으로 메뉴를 잡았습니다.",
+ solution:"전체 랙 현황·랙환경설정·등록 관리·장비 구성·긴급 제어·이벤트 로그를 한 관리자 웹에 모았습니다.",
  points:["전체 랙 현황 — 부서별 등록 랙 트리와 랙 상태 그리드, 이벤트·경고 목록을 한 화면에서 확인", "랙환경설정 — 잠금장치·온/습도·통신·충격감지 정보를 전체/선택 랙 단위로 확인하고 변경", "랙 등록 관리·기본장비 등록·랙 내 장비 구성 — 랙과 장비 등록부터 랙 안 장비 배치까지 연결", "긴급 제어·이벤트 로그·온습도 통계 — 장애 대응과 이력 확인을 같은 상태 체계로 처리", "장비 선택 팝업 — RACK·Shelf·UPS 형태를 그림으로 골라 등록"],
  gallery:[["assets/projects/smart-moa-rack/overview.png", "전체 랙 현황 — 부서별 등록 랙과 랙 상태 그리드, 이벤트·경고 현황 확인"], ["assets/projects/smart-moa-rack/env-setting.png", "랙환경설정 — 잠금장치·온/습도·통신·충격감지 정보 확인과 설정 변경"], ["assets/projects/smart-moa-rack/rack-register.png", "랙 등록 관리 — 그룹·랙 목록과 등록 정보 관리"], ["assets/projects/smart-moa-rack/device-register.png", "랙 기본장비 등록 — 장비 Type별 기본장비 목록 등록·관리"], ["assets/projects/smart-moa-rack/rack-composition.png", "랙 내 장비 구성 — 랙 안에 들어간 장비 구성 확인"], ["assets/projects/smart-moa-rack/emergency.png", "긴급 제어 — 랙 단위 긴급 제어 대상 조회와 실행"], ["assets/projects/smart-moa-rack/event-log.png", "이벤트 로그 — 기간·조건별 이벤트 이력 조회"], ["assets/projects/smart-moa-rack/temp-stats.png", "온습도 통계 — 랙별 온습도 통계 조회"], ["assets/projects/smart-moa-rack/popup-rack.png", "팝업 · RACK 선택 — 랙 형태(9U~42U Wide)를 그림으로 선택"], ["assets/projects/smart-moa-rack/popup-shelf-ups.png", "팝업 · Shelf/UPS 선택 — 선반과 UPS 형태를 그림으로 선택"]]},
 {id:"p5g",name:"P5G 통합관리시스템",cat:"admin",when:"테넌트·라이선스 관리",period:"2024.6",
  title:"P5G 통합관리시스템 테넌트 관리 웹",role:"UXUI 디자인 · 참여 70%",meta:"P5G 통합관리시스템 · 구성관리",
  figma:"https://www.figma.com/design/ufrJ0AK6hbnGlXBWffPkwv/%EC%99%B8%EB%B6%80%EC%9A%A9_P5G-%ED%86%B9%ED%95%A9%EA%B4%80%EB%A6%AC%EC%8B%9C%EC%8A%A4%ED%85%9C?node-id=0-1&t=2iDMjueY2JKxELJY-1",
- card:"테넌트 정보와 라이선스 현황을 한곳에서 확인하고 등록해야 함.",
+ card:"테넌트와 라이선스를 한곳에서 보고 등록하는 관리 화면.",
  desc:"P5G(Private 5G) 통합관리시스템의 구성관리 영역 중 테넌트 관리 화면입니다. 사업자 정보 현황을 목록에서 확인하고, 신규 테넌트 기본 정보와 라이선스 관리 정보를 등록하는 흐름, NE 등록 팝업까지 구성했습니다. 하단에는 연결 상태와 CRITICAL 이벤트를 알리는 Event View 바를 고정했습니다.",
- context:"P5G 통합관리시스템 운영자용 구성관리 웹.",
- problem:"테넌트 정보와 라이선스 현황을 한곳에서 확인하고 등록해야 함.",
- idea:"목록에서 현황을 보고, 등록 화면에서 기본 정보와 라이선스를 한 번에 입력.",
- solution:"테넌트 목록·등록·NE 등록 팝업과 이벤트 알림 바를 한 화면 체계로 연결.",
+ context:"P5G 통합관리시스템 운영자가 쓰는 구성관리 웹입니다.",
+ problem:"테넌트 정보와 라이선스 현황을 확인하고 등록할 곳이 나뉘어 있었습니다.",
+ idea:"목록에서 현황을 보고, 등록 화면에서는 기본 정보와 라이선스를 한 번에 입력하게 했습니다.",
+ solution:"테넌트 목록·등록·NE 등록 팝업과 이벤트 알림 바를 한 화면 체계로 연결했습니다.",
  points:["테넌트 목록 — 사업자명·고객타입·약정타입·Core 타입·수용지역·계약일 검색과 현황 테이블", "테넌트 등록 — 기본 정보(테넌트명·고객 유형·주소·위도/경도)와 라이선스 관리 정보를 한 화면에서 입력", "NE 등록 팝업 — 테넌트·NE 유형·NE ID·위치정보를 팝업에서 등록", "Event View — 연결 상태와 CRITICAL 이벤트를 하단에 고정해 어느 화면에서도 확인"],
  gallery:[["assets/projects/p5g/list-data.png", "테넌트 관리 목록 — 사업자 정보 현황과 검색 조건, 테넌트 테이블 확인"], ["assets/projects/p5g/register.png", "테넌트 등록 — 기본 정보와 라이선스 관리 정보 입력"], ["assets/projects/p5g/register-event-popup.png", "팝업 · NE 등록 — 테넌트·NE 유형·NE ID·위치정보 등록 팝업"], ["assets/projects/p5g/list.png", "테넌트 관리 목록 — 테넌트명·고객 유형·라이선스 유형·만료일 검색 조건"]]},
 {id:"kakaka",name:"카카카",cat:"service",when:"신차 구매 AI·딜러 상담",period:"2025.6",
  title:"신차 구매 AI 챗봇·딜러 상담 서비스 (사이드프로젝트)",role:"기획 · UXUI 디자인 · 참여 90%",meta:"카카카 · 사이드프로젝트",
  figma:"https://www.figma.com/design/S5m5OFzWB5fOAIyHy5Br4z/%EC%B9%B4%EC%B9%B4%EC%B9%B4_6.18?node-id=0-1",
- card:"차량 정보·랭킹·상담이 흩어져 신차 구매 판단이 어려움.",
+ card:"정보는 많은데, 어떤 차를 골라야 할지는 잘 안 보였습니다.",
  desc:"신차 구매를 돕는 사이드프로젝트 카카카입니다. 기획과 디자인에 참여해, 차량검색과 실시간 랭킹, AI 차량 요약(장점·단점·추천), 딜러 상담 목록, AI 챗봇의 인기 질문과 구매 상담 대화, 회원가입까지 구매 판단부터 상담 연결까지의 흐름을 설계했습니다.",
- context:"신차 구매 검토자용 차량 정보·AI 상담 서비스. 사이드프로젝트로 기획·디자인 참여.",
- problem:"차량 정보·랭킹·상담이 흩어져 신차 구매 판단이 어려움.",
- idea:"검색·랭킹으로 후보를 좁히고, AI 요약과 챗봇 상담으로 판단을 돕고, 딜러 상담으로 연결.",
- solution:"차량검색·랭킹·AI 차량 요약·딜러 상담·AI 챗봇을 한 서비스 흐름으로 연결.",
+ context:"신차를 검토하는 사람을 위한 차량 정보·AI 상담 서비스입니다. 사이드프로젝트로 기획과 디자인에 참여했습니다.",
+ problem:"정보는 많은데, 어떤 차를 골라야 할지 판단할 근거가 흩어져 있었습니다.",
+ idea:"검색과 랭킹으로 후보를 좁히고, AI 요약과 챗봇 상담으로 판단을 돕고, 딜러 상담으로 연결했습니다.",
+ solution:"차량검색·랭킹·AI 차량 요약·딜러 상담·AI 챗봇을 하나의 흐름으로 이었습니다.",
  points:["차량검색·랭킹 — 제조사·모델·상세모델 검색과 실시간 인기 차량 랭킹, 맞춤 추천", "차량 상세 — 카카카 AI 차량 요약(Positive·Negative·Recommendation)과 트림별 성능·가격 비교", "딜러 상담 — 딜러별 상담 목록과 안 읽은 메시지 수, 즐겨찾기 표시", "AI 챗봇 — 인기 질문, 유지비 계산기, 구매 시기·예산·목적을 묻는 구매 상담 대화와 대화 기록", "회원가입 — 이메일·휴대폰 인증과 약관 동의 흐름"],
  gallery:[["assets/projects/kakaka/main-search.png", "차량검색 — 제조사·모델 검색과 카카카 랭킹, 맞춤 추천"], ["assets/projects/kakaka/ranking.png", "카카카 랭킹 — 실시간 인기 차량과 카카카 평점 확인"], ["assets/projects/kakaka/detail-ai-summary.png", "차량 상세 — AI 차량 요약과 트림별 가격·성능 비교"], ["assets/projects/kakaka/dealer-consult.png", "상담 — 딜러별 상담 목록과 안 읽은 메시지 확인"], ["assets/projects/kakaka/ai-chatbot-main.png", "AI 챗봇 메인 — AI 대화하기·유지비 계산기·랭킹·딜러 순위와 인기 질문"], ["assets/projects/kakaka/ai-chat.png", "AI 대화 — 구매 시기·예산·목적을 입력받는 구매 상담 대화"], ["assets/projects/kakaka/questions.png", "질문 — 인기 질문과 자주하는 질문 목록"], ["assets/projects/kakaka/signup.png", "회원가입 — 이메일·비밀번호·휴대폰 인증과 약관 동의"]]},
 {id:"madang",name:"마당 Madang",cat:"landing",when:"부동산 경매 멤버십 랜딩",period:"2024.6",
  title:"부동산 경매 플랫폼 마당 멤버십·Mazit 랜딩 페이지",role:"UXUI 디자인 · 참여 100%",meta:"Madang Landing Page · 멤버십",
  figma:"https://www.figma.com/design/IWcBm3CuS3Wj8JPDUCIwcr/%EC%99%B8%EB%B6%80%EC%9A%A9_%E1%84%89%E1%85%A1%E1%86%BC%E1%84%89%E1%85%A6%E1%84%91%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%B5-%E1%84%8B%E1%85%AC%E1%84%8C%E1%85%AE%E1%84%8C%E1%85%A1%E1%86%A8%E1%84%8B%E1%85%A5%E1%86%B8%E1%84%8B%E1%85%AD%E1%86%BC?node-id=0-1&t=OKAYof4M7YCym0So-1",
- card:"멤버십 혜택과 커뮤니티 가치를 한 페이지에서 설득해야 함.",
- desc:"부동산 경매 플랫폼 마당의 멤버십 랜딩 페이지와 커뮤니티 Mazit 소개 페이지입니다. 등기 무제한열람·권리분석 PLUS·입찰결과 PLUS 같은 멤버십 혜택을 한눈에 보여주고, 타사 멤버십과의 가격·서비스 비교, 무료체험 안내까지 가입 설득 흐름으로 구성했습니다.",
- context:"부동산 경매 플랫폼 마당의 멤버십 가입 유도 랜딩 페이지.",
- problem:"멤버십 혜택과 커뮤니티 가치를 한 페이지에서 설득해야 함.",
- idea:"혜택 요약 → 가격 비교 → 서비스 비교 → 무료체험 순으로 설득 단계를 쌓음.",
- solution:"멤버십 혜택·가격 비교·서비스 비교·Mazit 커뮤니티 소개를 한 랜딩 흐름으로 연결.",
+ card:"혜택이 많아도 가입 이유는 한 번에 와닿아야 했습니다.",
+ desc:"부동산 경매 플랫폼 마당의 멤버십 랜딩 페이지와 커뮤니티 Mazit 소개 페이지입니다. 등기 무제한열람·권리분석 PLUS·입찰결과 PLUS 같은 멤버십 혜택을 한눈에 보여주고, 타사 멤버십과의 가격·서비스 비교, 무료체험 안내까지 가입 설득 흐름으로 쌓았습니다.",
+ context:"부동산 경매 플랫폼 마당의 멤버십 가입을 유도하는 랜딩 페이지입니다.",
+ problem:"혜택이 많아도, 왜 가입해야 하는지가 한 번에 와닿지 않았습니다.",
+ idea:"혜택 요약 → 가격 비교 → 서비스 비교 → 무료체험 순으로 설득 단계를 쌓았습니다.",
+ solution:"멤버십 혜택·가격 비교·서비스 비교·Mazit 커뮤니티 소개를 한 랜딩 흐름으로 연결했습니다.",
  points:["멤버십 혜택 — 등기 무제한열람·등기 신규발급·권리분석 PLUS·미납 관리비·입찰결과 PLUS를 아이콘 그리드로 요약", "가격 비교 — 타사 멤버십 91,000원과 마당+멤버십 18,900원을 나란히 비교", "서비스 비교 — 베이직과 마당+멤버십의 항목별 제공 범위를 표로 비교", "Mazit 소개 — 경매 전문가 물건추천·분석과 온/오프라인 스터디 커뮤니티 가치 안내"],
  thumb:"assets/projects/madang/hero-thumb.jpg",
  gallery:[["assets/projects/madang/membership-full.png", "PC · 멤버십 랜딩 페이지 전체 — Madang MEMBERSHIP 히어로, 멤버십 혜택, 가격·서비스 비교, 등기·권리분석·입찰결과 안내까지 한 페이지 흐름"], ["assets/projects/madang/mazit-full.png", "PC · Mazit 소개 페이지 전체 — 경매 전문가 물건추천·분석, 온/오프라인 스터디 커뮤니티와 이용 후기까지 한 페이지 흐름"]]},
 {id:"goseon",name:"고선생 화덕생선구이",cat:"landing",when:"브랜드 랜딩 페이지",period:"2024.5",
  title:"화덕 생선구이 브랜드 랜딩 페이지",role:"UXUI 디자인 · 참여 100%",meta:"고선생화덕생선구이 Landing Page",
  figma:"https://www.figma.com/design/rtJBNz1VPkAiKV9LhxkgYh/%EC%99%B8%EB%B6%80%EC%9A%A9_%E1%84%80%E1%85%A9%E1%84%89%E1%85%A5%E1%86%AB%E1%84%89%E1%85%A2%E1%86%BC%E1%84%92%E1%85%AA%E1%84%83%E1%85%A5%E1%86%A8%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%AB%E1%84%80%E1%85%AE%E1%84%8B%E1%85%B5?node-id=0-1&t=gY3MtqPVUnRSsN29-1",
- card:"브랜드 이야기·메뉴·서비스·매장 안내를 한 페이지에서 보여줘야 함.",
- desc:"강릉 화덕 생선구이 브랜드 고선생의 랜딩 페이지입니다. 500도 화덕에서 직접 굽는 생선구이를 히어로로 내세우고, 브랜드 이야기와 핵심 메뉴(메인·식사·사이드), 솥밥 메뉴 카드, 주문 안내, 특별 서비스와 매장 안내까지 한 페이지 흐름으로 구성했습니다.",
- context:"화덕 생선구이 브랜드 고선생의 브랜드·메뉴 소개 랜딩 페이지.",
- problem:"브랜드 이야기·메뉴·서비스·매장 안내를 한 페이지에서 보여줘야 함.",
- idea:"히어로에서 핵심 메시지를 먼저 보여주고, 메뉴와 서비스로 신뢰를 쌓아 주문·매장 안내로 연결.",
- solution:"히어로·브랜드·메뉴·주문 안내·특별 서비스·매장 안내를 한 랜딩 흐름으로 연결.",
+ card:"브랜드 이야기부터 메뉴와 매장 안내까지, 한 페이지에 담았습니다.",
+ desc:"강릉 화덕 생선구이 브랜드 고선생의 랜딩 페이지입니다. 500도 화덕에서 직접 굽는 생선구이를 히어로로 내세우고, 브랜드 이야기와 핵심 메뉴(메인·식사·사이드), 솥밥 메뉴 카드, 주문 안내, 특별 서비스와 매장 안내까지 한 페이지 흐름으로 이었습니다.",
+ context:"화덕 생선구이 브랜드 고선생의 브랜드·메뉴 소개 랜딩 페이지입니다.",
+ problem:"처음 온 사람이 브랜드와 메뉴, 매장까지 한 번에 파악해야 했습니다.",
+ idea:"히어로에서 핵심 메시지를 먼저 보여주고, 메뉴와 서비스로 신뢰를 쌓아 주문·매장 안내로 연결했습니다.",
+ solution:"히어로·브랜드·메뉴·주문 안내·특별 서비스·매장 안내를 한 페이지 흐름으로 이었습니다.",
  points:["히어로 — High end 호텔 퀄리티, 500도 화덕에서 직접 굽는 화덕 생선구이 메시지와 대표 이미지", "메뉴 — 메인메뉴·식사메뉴·사이드메뉴 탭과 갈비솥밥·오징어솥밥·전복솥밥 카드", "주문 안내 — 화덕에서 구운 고급 요리를 집에서 만나는 오마카세 주문 배너", "특별 서비스 — 강릉 바다 신선한 식재료, 애완동물 동반, 전통 노하우, 셀프바 등 서비스 그리드"],
  thumb:"assets/projects/goseon/hero-thumb.jpg",
  gallery:[["assets/projects/goseon/full-page.jpg", "PC · 메인 페이지 전체 — 히어로부터 브랜드 소개, 메뉴, 주문 안내, 특별 서비스, 매장 안내까지 한 페이지 흐름"]]},
 {id:"72time",name:"72타임",cat:"landing",when:"명품 쇼핑 상세·배송 안내",period:"2025.5",
  title:"명품 쇼핑 상품 상세·배송 안내 페이지",role:"UXUI 디자인 · 참여 100%",meta:"72타임 · 72TIME",
  figma:"https://www.figma.com/design/yJD2IQXWIz4ZY9HsKyzVPv/%EC%99%B8%EB%B6%80%EC%9A%A9_72%ED%83%80%EC%9E%84?node-id=0-1&t=HhdshimGcJIZLpwN-1",
- card:"해외 배송·정품 감정·배송 기간에 대한 불안이 구매를 막음.",
- desc:"명품 쇼핑몰 72타임의 상품 상세 상단과 배송 안내 페이지입니다. 해외 배송과 국내 배송 상품을 구분해 안내하고, 3차 정품 감정 프로세스와 8단계 정품 검수, 취소·반품·교환, 포장 예시, 구매 전 체크포인트, A/S 안내까지 구매 전 불안을 줄이는 정보를 한 흐름으로 정리했습니다.",
- context:"명품 쇼핑몰 72타임 구매자용 상품 상세·배송 안내 페이지.",
- problem:"해외 배송·정품 감정·배송 기간에 대한 불안이 구매를 막음.",
- idea:"배송 구분과 정품 감정 과정을 단계 그림으로 보여줘 구매 전 확인을 쉽게 함.",
- solution:"해외/국내 배송 안내·정품 감정 프로세스·반품·포장·A/S 안내를 한 상세 흐름으로 연결.",
+ card:"해외 배송과 정품 감정, 구매 전에 가장 불안한 두 가지.",
+ desc:"명품 쇼핑몰 72타임의 상품 상세 상단과 배송 안내 페이지입니다. 해외 배송과 국내 배송 상품을 구분해 안내하고, 3차 정품 감정 프로세스와 8단계 정품 검수, 취소·반품·교환, 포장 예시, 구매 전 체크포인트, A/S 안내까지 구매 전 불안을 줄이는 정보를 한 흐름으로 묶었습니다.",
+ context:"명품 쇼핑몰 72타임 구매자를 위한 상품 상세·배송 안내 페이지입니다.",
+ problem:"해외 배송·정품 감정·배송 기간이 불투명하면 장바구니에서 멈춥니다.",
+ idea:"배송 구분과 정품 감정 과정을 단계 그림으로 보여줘 구매 전 확인을 쉽게 했습니다.",
+ solution:"해외/국내 배송 안내·정품 감정 프로세스·반품·포장·A/S 안내를 한 상세 흐름으로 연결했습니다.",
  points:["상품 상단 — 해외 배송/국내 배송 상품 구분과 전세계 최저가 명품 쇼핑 메시지", "배송안내 — 3차 정품 감정 프로세스(이태리 물류센터 → 국내 본사 → 한국명품감정원)와 7일 이내 배송완료 안내", "8단계 정품 검수 — 부티크 선별부터 패킹 촬영까지 해외/국내 배송별 검수 단계 비교", "취소·반품·교환과 포장 예시 — 반품 비용, 올바른/잘못된 포장 예시, 구매 전 체크포인트", "A/S 안내 — 무상 A/S 기간과 절차, 고객센터 안내"],
  thumb:"assets/projects/72time/top-overseas.jpg",
  gallery:[["assets/projects/72time/part-1.jpg", "상품 상단·배송안내 — 전세계 최저가 명품 쇼핑 히어로, 해외 배송 배너, 3차 정품 감정 프로세스와 상품 관련 안내", "slice-first"],
@@ -1685,15 +1651,15 @@ function openCase(id){
   dlgBody.innerHTML =
     '<h2>'+p.title+'</h2>'+
     '<div class="d-meta"><span>'+p.period+'</span><span>'+p.meta+'</span><span>'+p.when+'</span><span>'+p.role+'</span>'+
-      (p.ai?'<span class="ai"><i>✦ AI 협업</i> Gemini와 함께 설계</span>':'')+'</div>'+
-    '<div class="team"><p class="t-lab">TEAM — 팀 구성</p><div class="team-row">'+team+'</div>'+
+      (p.ai?'<span class="ai"><i>AI 협업</i> Gemini와 함께 설계</span>':'')+'</div>'+
+    '<div class="team"><p class="t-lab">팀 구성</p><div class="team-row">'+team+'</div>'+
       (p.ai?'<p class="team-note">Gemini와 질의응답하며 화면 구조와 요구사항을 정리하고, 판단과 디자인은 김철이 맡은 프로젝트입니다. AI를 숨기지 않고 팀원으로 드러내는 방식으로 협업했습니다.</p>':'')+
     '</div>'+
     '<div class="cpis">'+
-      '<div class="cpi"><p class="c-lab">CONTEXT</p><p>'+p.context+'</p></div>'+
-      '<div class="cpi"><p class="c-lab">PROBLEM</p><p>'+p.problem+'</p></div>'+
-      '<div class="cpi"><p class="c-lab">IDEA</p><p>'+p.idea+'</p></div>'+
-      '<div class="cpi"><p class="c-lab">SOLUTION</p><p>'+p.solution+'</p></div>'+
+      '<div class="cpi"><p class="c-lab">배경</p><p>'+p.context+'</p></div>'+
+      '<div class="cpi"><p class="c-lab">막힌 지점</p><p>'+p.problem+'</p></div>'+
+      '<div class="cpi"><p class="c-lab">잡은 방향</p><p>'+p.idea+'</p></div>'+
+      '<div class="cpi"><p class="c-lab">만든 화면</p><p>'+p.solution+'</p></div>'+
     '</div>'+
     '<p class="d-desc">'+p.desc+'</p>'+
     '<ul class="d-points">'+p.points.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'+
@@ -1705,7 +1671,7 @@ function openCase(id){
       var figCap = g[3]!==undefined ? g[3] : (g[2]&&g[2]!=='slice-last' ? '' : g[1]);
       return '<figure'+(cls?' class="'+cls.trim()+'"':'')+'><button class="g-frame'+(mob?' is-mobile':'')+'" type="button" data-zoom="'+g[0]+'" data-cap="'+g[1]+'" aria-label="이미지 크게 보기: '+g[1]+'"><img src="'+g[0]+'" alt="'+g[1]+'" loading="lazy"></button>'+(figCap?'<figcaption>'+figCap+'</figcaption>':'')+'</figure>';
     }).join('')+'</div>'+
-    '<button class="next-btn" data-open="'+next.id+'"><span><span class="n-lab">NEXT PROJECT</span><div class="n-name">'+next.name+'</div></span><span class="n-arrow">→</span></button>';
+    '<button class="next-btn" data-open="'+next.id+'"><span><span class="n-lab">다음 프로젝트</span><div class="n-name">'+next.name+'</div></span><span class="n-arrow">→</span></button>';
   dlgBody.scrollTop=0;
   if(!dlg.open){
     lockScroll();
@@ -2075,7 +2041,7 @@ setInterval(function(){
   document.getElementById('shotIdx').textContent=(cur+1)+' / '+figs.length;
 },3400);
 
-/* reveal + hand-drawn strokes */
+/* reveal */
 var io=new IntersectionObserver(function(es){
   es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
 },{threshold:.05,rootMargin:'0px 0px 160px 0px'});
@@ -2162,7 +2128,8 @@ function scan(root){if(root.querySelectorAll)root.querySelectorAll('[src],[href]
 scan(document);
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes')fix(m.target);m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});});}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href']});
 })();
-</script><script>
+</script>
+<script>
 /* 방문자 카운터 — 화면 표시 없이 총 방문과 오늘(KST) 방문을 세션당 1회씩 집계 */
 (function(){
   try{

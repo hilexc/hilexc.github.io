@@ -414,8 +414,6 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 .dlg-body h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.035em;line-height:1.18;margin:0;word-break:keep-all}
 .d-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .d-meta span{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--sub)}
-.d-meta span.ai{background:#0d1322;border-color:#0d1322;color:#fff}
-.d-meta span.ai i{font-style:normal;color:var(--green)}
 .team{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
 .team .t-lab{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 14px}
 .team-row{display:flex;align-items:center;flex-wrap:wrap;row-gap:16px}
@@ -1780,12 +1778,17 @@ function openCase(id){
     ? '<div class="member"><span class="avatar"><img src="assets/profile-avatar.webp" alt="김철 프로필 캐릭터"></span><span class="avatar ai'+(p.ai?'':' magnific')+'">'+(p.ai?'<img src="assets/skill-gemini.webp" alt="Gemini">':'<img src="assets/logo-magnific.png" alt="Magnific">')+'</span></div>'+
       '<div class="member"><div class="m-text"><div class="m-name">김철 × '+tool+'</div><div class="m-role">'+(p.ai?'김철 — UXUI 디자인 · 참여 100% / Gemini — 질의응답으로 구조·요구사항 정리':'김철 — UXUI 디자인 · 참여 80% / Magnific — 노드 워크플로로 캐릭터·배경·인트로 영상 생성')+'</div></div></div>'
     : '<div class="member"><span class="avatar"><img src="assets/profile-avatar.webp" alt="김철 프로필 캐릭터"></span><div class="m-text"><div class="m-name">김철</div><div class="m-role">'+p.role+'</div></div></div>';
+  /* 상단 뱃지는 기간·소속·분야만 — 역할·참여율은 아래 팀 구성에만 표시해 중복을 없앤다.
+     meta 앞의 프로젝트명은 헤더 제목과 겹쳐 떼어내고, when과 같은 값이면 하나만 남긴다 */
+  var metaChip=p.meta===p.name?'':p.meta.replace(p.name+' · ','');
+  var chips=[p.period,metaChip,p.when].filter(function(v,i,a){
+    return v&&a.indexOf(v)===i&&!a.some(function(o,j){return j!==i&&o.indexOf(v)>-1;});
+  });
   dlgBody.innerHTML =
     '<h2>'+p.title+'</h2>'+
-    '<div class="d-meta"><span>'+p.period+'</span><span>'+p.meta+'</span><span>'+p.when+'</span><span>'+p.role+'</span>'+
-      (p.ai?'<span class="ai"><i>Gemini</i> 질의응답으로 함께 설계</span>':(p.badge?'<span class="ai"><i>'+p.badge+'</i> 노드 워크플로로 생성</span>':''))+'</div>'+
+    '<div class="d-meta">'+chips.map(function(c){return '<span>'+c+'</span>';}).join('')+'</div>'+
     '<div class="team"><p class="t-lab">팀 구성</p><div class="team-row">'+team+'</div>'+
-      (p.ai?'<p class="team-note">Gemini와 질의응답하며 화면 구조와 요구사항을 정리하고, 판단과 디자인은 김철이 맡은 프로젝트입니다. AI를 숨기지 않고 팀원으로 드러내는 방식으로 협업했습니다.</p>':(p.badge?'<p class="team-note">'+p.badge+' 노드 워크플로로 캐릭터·배경·인트로 영상을 생성하고, 화면 구조와 디자인 판단은 김철이 맡은 프로젝트입니다.</p>':''))+
+      (p.ai?'<p class="team-note">AI를 숨기지 않고 팀원으로 드러내는 방식으로 협업했고, 판단과 디자인은 김철이 맡았습니다.</p>':(p.badge?'<p class="team-note">생성 결과물을 그대로 쓰지 않고, 화면 구조와 디자인 판단은 김철이 맡았습니다.</p>':''))+
     '</div>'+
     '<div class="cpis">'+
       '<div class="cpi"><p class="c-lab">배경</p><p>'+p.context+'</p></div>'+

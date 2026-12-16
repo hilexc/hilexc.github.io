@@ -26,7 +26,7 @@ document.documentElement.setAttribute('data-theme','light');
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{color-scheme:light;
-  --bg:#f4f4f1; --ink:#111113; --sub:#5c5c60; --faint:#9a9aa0;
+  --bg:#f4f4f1; --case-bg:#fafaf8; --ink:#111113; --sub:#5c5c60; --faint:#9a9aa0;
   --line:#dededa; --card:#fff; --blue:#0f3fe1; --green:#d2f304;
   --nav:rgba(244,244,241,.86); --inv:#111113; --inv-ink:#f4f4f1;
   --section-gap:240px; /* 모든 섹션 사이 간격 — 하나의 리듬으로 통일 */
@@ -35,7 +35,7 @@ document.documentElement.setAttribute('data-theme','light');
   --hairline-mid:#b0b0b8; --hairline-lo:#d8d8de; --hairline-stroke:1.1;
 }
 :root[data-theme="dark"]{color-scheme:dark;
-  --bg:#101012; --ink:#f2f2ef; --sub:#b9b9be; --faint:#7c7c83;
+  --bg:#101012; --case-bg:#101012; --ink:#f2f2ef; --sub:#b9b9be; --faint:#7c7c83;
   --line:#2a2a2e; --card:#1a1a1d; --blue:#7d97ff; --green:#d2f304;
   --nav:rgba(16,16,18,.86); --inv:#f2f2ef; --inv-ink:#111113;
   --hairline-plate:#1a1a1d; --hairline-hi:#e8eaf0; --hairline-edge:#8a8c95;
@@ -394,10 +394,10 @@ footer{margin-top:var(--section-gap);border-top:1px solid var(--line);padding:44
   .update-dot{animation:none}
   .back-top{transition:none;animation:none}
 }
-dialog#case{border:0;padding:0;background:var(--bg);color:var(--ink);overscroll-behavior:contain;
+dialog#case{border:0;padding:0;background:var(--case-bg);color:var(--ink);overscroll-behavior:contain;
   width:min(1020px,calc(100vw - 28px));max-height:calc(100dvh - 36px);border-radius:24px;overflow:hidden}
 dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
-.dlg-head{position:sticky;top:0;z-index:3;background:var(--bg);
+.dlg-head{position:sticky;top:0;z-index:3;background:var(--case-bg);
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:16px 34px;border-bottom:1px solid var(--line)}
 .dlg-head .d-title{font-size:21px;font-weight:800;letter-spacing:-.02em}

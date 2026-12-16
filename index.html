@@ -423,6 +423,8 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 .avatar.ai{background:#0d1322;margin-left:-14px}
 .avatar.ai img{width:32px;height:32px;object-fit:contain}
 .avatar.ai .ai-initial{color:var(--green);font-size:22px;font-weight:800;line-height:1}
+.avatar.ai.magnific{background:#000}
+.avatar.ai.magnific img{width:44px;height:44px}
 .member .m-text{margin-left:22px}
 .member .m-name{font-size:16.5px;font-weight:800}
 .member .m-role{font-size:13.5px;color:var(--sub);margin-top:2px;word-break:keep-all}
@@ -1741,7 +1743,7 @@ function openCase(id){
   if(p.figma){fl.href=p.figma; fl.style.display='';} else {fl.style.display='none';}
   var tool = p.ai ? 'Gemini' : (p.badge || null);
   var team = tool
-    ? '<div class="member"><span class="avatar"><img src="assets/profile-avatar.webp" alt="김철 프로필 캐릭터"></span><span class="avatar ai">'+(p.ai?'<img src="assets/skill-gemini.webp" alt="Gemini">':'<span class="ai-initial" aria-hidden="true">'+tool.charAt(0)+'</span>')+'</span></div>'+
+    ? '<div class="member"><span class="avatar"><img src="assets/profile-avatar.webp" alt="김철 프로필 캐릭터"></span><span class="avatar ai'+(p.ai?'':' magnific')+'">'+(p.ai?'<img src="assets/skill-gemini.webp" alt="Gemini">':'<img src="assets/logo-magnific.png" alt="Magnific">')+'</span></div>'+
       '<div class="member"><div class="m-text"><div class="m-name">김철 × '+tool+'</div><div class="m-role">'+(p.ai?'김철 — UXUI 디자인 · 참여 100% / Gemini — 질의응답으로 구조·요구사항 정리':'김철 — UXUI 디자인 · 참여 80% / Magnific — 노드 워크플로로 캐릭터·배경·인트로 영상 생성')+'</div></div></div>'
     : '<div class="member"><span class="avatar"><img src="assets/profile-avatar.webp" alt="김철 프로필 캐릭터"></span><div class="m-text"><div class="m-name">김철</div><div class="m-role">'+p.role+'</div></div></div>';
   dlgBody.innerHTML =

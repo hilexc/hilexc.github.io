@@ -408,6 +408,7 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   display:grid;place-items:center;font-size:19px;flex:none}
 .dlg-close:hover{border-color:var(--ink)}
 .dlg-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  overflow-anchor:none;scroll-behavior:auto;
   max-height:calc(100dvh - 118px);padding:24px 34px 44px}
 .dlg-body h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.035em;line-height:1.18;margin:0;word-break:keep-all}
 .d-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
@@ -1779,11 +1780,19 @@ function openCase(id){
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     dlgBody.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});
   }
-  dlgBody.scrollTop=0;
   if(!dlg.open){
     lockScroll();
     if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open','');
   }
+  /* 숨겨진 상태에서 scrollTop을 0으로 두면 브라우저가 이전 스크롤 위치를 복원해
+     중간·하단에서 열리는 경우가 있어, 팝업이 열린 뒤에 맨 위로 맞춘다.
+     포커스 이동으로 인한 스크롤까지 잡으려고 다음 프레임에도 한 번 더 맞춘다 */
+  dlgBody.scrollTop=0;
+  dlg.scrollTop=0;
+  requestAnimationFrame(function(){
+    dlgBody.scrollTop=0;
+    dlg.scrollTop=0;
+  });
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-open]');

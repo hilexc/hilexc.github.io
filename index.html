@@ -90,7 +90,7 @@ h2.big{font-size:clamp(38px,5.4vw,68px);line-height:1.16;letter-spacing:-.035em;
   html{scroll-behavior:auto}
 }
 .hero{padding:168px 0 0}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .hero h1{font-size:clamp(46px,6.6vw,88px);line-height:1.14;letter-spacing:-.04em;font-weight:800;margin:0}
 .hero-sub{margin:44px 0 0;font-size:18px;line-height:1.7;color:var(--sub);max-width:560px;word-break:keep-all}
 .hero-sub b{color:var(--ink)}
@@ -100,26 +100,18 @@ h2.big{font-size:clamp(38px,5.4vw,68px);line-height:1.16;letter-spacing:-.035em;
 .pill.solid{background:var(--ink);color:var(--bg)}
 .pill:hover{background:var(--blue);border-color:var(--blue);color:#fff}
 .hero-visual{position:relative}
-/* Hairline exploded 레이어 피규어(@lucasmarkes/hairline, MIT) — 오른쪽 비주얼
-   위쪽에 두고 프로젝트 스택이 아래쪽을 겹쳐 덮는 구성. 텍스트 열과 떨어져 있어
-   가독성에 영향이 없고, 커서 반응은 intensity를 낮춰 은은하게 */
-/* 피규어는 쉴 때 층이 아래쪽에 모여 있어, 겹침은 아래 가장자리만 살짝 덮는다 */
-.hero-figure{width:84%;margin:0 0 -30px auto;position:relative;z-index:0}
-.shot-stack{position:relative;z-index:1;width:86%;aspect-ratio:4/3.1}
+/* Hairline exploded 레이어 피규어(@lucasmarkes/hairline, MIT) — 오른쪽 열을
+   혼자 채우도록 키운 크기. 텍스트 열과 떨어져 있어 가독성에 영향이 없고,
+   커서 반응은 intensity를 낮춰 은은하게 */
+/* 피규어 그림은 박스 안에 여백을 두고 앉아 있어, 확대·상향 이동으로
+   실제 그림이 오른쪽 열과 문구 높이에 맞게 보이도록 보정한다 */
+.hero-figure{width:100%;max-width:500px;margin:0 0 0 auto;
+  transform:translateY(-36px) scale(1.28)}
 @media (max-width:900px){
-  .hero-figure{display:none}
-  .shot-stack{width:100%}
+  .hero-visual{display:none}
 }
-.shot-stack figure{position:absolute;inset:0;margin:0;border-radius:18px;overflow:hidden;
-  border:1px solid var(--line);background:var(--card);opacity:0;transform:rotate(1.6deg) translateY(10px);
-  transition:opacity .8s ease,transform .8s ease;box-shadow:0 24px 60px rgba(0,0,0,.13)}
-.shot-stack figure.on{opacity:1;transform:rotate(-1.2deg)}
-.shot-stack img{width:100%;height:100%;object-fit:cover;object-position:top}
-.shot-cap{width:86%;margin-top:18px;font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:12px}
-@media (max-width:900px){.shot-cap{width:100%}}
-.shot-cap b{color:var(--ink)}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);margin-top:84px}
+  border-bottom:1px solid var(--line);margin-top:68px}
 .metric{padding:34px 26px;border-left:1px solid var(--line)}
 .metric:first-child{border-left:0;padding-left:0}
 .metric .num{font-size:clamp(38px,4.4vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1}
@@ -553,13 +545,6 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
       </div>
       <div class="hero-visual reveal">
         <div class="hero-figure" id="heroFigure" role="img" aria-label="커서에 반응해 층이 벌어지는 레이어 일러스트"></div>
-        <div class="shot-stack" id="shotStack">
-          <figure class="on" data-name="드르륵에셋" data-sub="AI 에이전트 관리 어드민"><img src="assets/projects/drrr-asset/agent-basic-info.png" alt="드르륵에셋 AI 에이전트 기본 정보 관리 화면"></figure>
-          <figure data-name="디자인 시스템" data-sub="컬러 20 · 타이포 21 · 컴포넌트 15"><img src="assets/projects/design-system/style-guide-overview.png" alt="디자인 시스템 스타일 가이드 전체 화면"></figure>
-          <figure data-name="서포트MK" data-sub="회원·결제·락커 관리 관리자 웹"><img src="assets/projects/supportmk/pc-payment-list.png" alt="서포트MK 전체 결제 내역 화면"></figure>
-          <figure data-name="SEOHO ELECTRIC-CMS" data-sub="항만 크레인 모니터링 시스템"><img src="assets/projects/seoho-electric-cms/overview.jpg" alt="SEOHO ELECTRIC-CMS 크레인 모니터링 화면"></figure>
-        </div>
-        <div class="shot-cap"><span><b id="shotName">드르륵에셋</b> · <span id="shotSub">AI 에이전트 관리 어드민</span></span><span id="shotIdx">1 / 4</span></div>
       </div>
     </div>
 
@@ -2107,17 +2092,6 @@ document.addEventListener('keydown',function(e){
   else if(e.key==='0') lbReset(true);
   else if(e.key==='f'||e.key==='F') lbFs.click();
 });
-
-/* hero shot rotation */
-var figs=document.querySelectorAll('#shotStack figure'), cur=0;
-setInterval(function(){
-  figs[cur].classList.remove('on');
-  cur=(cur+1)%figs.length;
-  figs[cur].classList.add('on');
-  document.getElementById('shotName').textContent=figs[cur].dataset.name;
-  document.getElementById('shotSub').textContent=figs[cur].dataset.sub;
-  document.getElementById('shotIdx').textContent=(cur+1)+' / '+figs.length;
-},3400);
 
 /* reveal */
 var io=new IntersectionObserver(function(es){

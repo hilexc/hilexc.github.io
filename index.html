@@ -397,8 +397,9 @@ footer{margin-top:var(--section-gap);border-top:1px solid var(--line);padding:44
 }
 dialog#case{border:0;padding:0;background:var(--case-bg);color:var(--ink);overscroll-behavior:contain;
   width:min(1020px,calc(100vw - 28px));max-height:calc(100dvh - 36px);border-radius:24px;overflow:hidden}
+dialog#case[open]{display:flex;flex-direction:column}
 dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
-.dlg-head{position:sticky;top:0;z-index:3;background:var(--case-bg);
+.dlg-head{flex:none;z-index:3;background:var(--case-bg);
   display:flex;align-items:center;justify-content:space-between;gap:16px;
   padding:16px 34px;border-bottom:1px solid var(--line)}
 .dlg-head .d-title{font-size:21px;font-weight:800;letter-spacing:-.02em}
@@ -407,9 +408,9 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 .dlg-close{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);
   display:grid;place-items:center;font-size:19px;flex:none}
 .dlg-close:hover{border-color:var(--ink)}
-.dlg-body{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+.dlg-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
   overflow-anchor:none;scroll-behavior:auto;
-  max-height:calc(100dvh - 118px);padding:24px 34px 44px}
+  padding:24px 34px 44px}
 .dlg-body h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.035em;line-height:1.18;margin:0;word-break:keep-all}
 .d-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .d-meta span{border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--sub)}
@@ -465,12 +466,21 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 .gallery .g-video{line-height:0;background:#0b0b0e}
 .gallery video{width:100%;height:auto;display:block}
 .gallery figcaption{margin-top:14px;font-size:14px;color:var(--sub);line-height:1.6;word-break:keep-all}
-.next-btn{margin-top:44px;width:100%;display:flex;justify-content:space-between;align-items:center;
-  border-top:1px solid var(--line);padding:24px 4px 4px;text-align:left}
-.next-btn .n-lab{font-size:14px;font-weight:700;color:var(--sub)}
-.next-btn .n-name{font-size:clamp(24px,3.4vw,36px);font-weight:800;letter-spacing:-.03em;margin-top:8px}
-.next-btn:hover .n-name{color:var(--blue)}
-.next-btn .n-arrow{font-size:42px;font-weight:300}
+/* 하단 고정 바 — 스크롤 위치와 상관없이 이전/다음 프로젝트로 바로 이동 */
+.dlg-foot{flex:none;display:grid;grid-template-columns:1fr 1fr;z-index:3;
+  background:var(--case-bg);border-top:1px solid var(--line);
+  padding:8px 22px calc(8px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.dlg-nav{display:flex;align-items:center;gap:12px;min-width:0;min-height:48px;
+  padding:6px 12px;border-radius:12px;text-align:left;-webkit-tap-highlight-color:transparent}
+.dlg-nav.next{justify-content:flex-end;text-align:right;border-left:1px solid var(--line);border-radius:0 12px 12px 0}
+.dlg-nav.prev{border-radius:12px 0 0 12px}
+.dlg-nav .n-text{min-width:0}
+.dlg-nav .n-lab{display:block;font-size:12px;font-weight:700;color:var(--sub)}
+.dlg-nav .n-name{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.02em;margin-top:2px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (hover:hover){.dlg-nav:hover .n-name{color:var(--blue)}}
+.dlg-nav:active{background:var(--card)}
+.dlg-nav .n-arrow{font-size:18px;font-weight:400;color:var(--sub);flex:none}
 .toast{position:fixed;left:50%;top:86px;transform:translate(-50%,-16px);z-index:90;
   background:var(--ink);color:var(--bg);font-size:14.5px;font-weight:700;line-height:1.5;
   max-width:min(92vw,560px);text-align:center;word-break:keep-all;
@@ -514,6 +524,9 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   .dlg-head{padding:16px 20px}
   .figma-link{display:none}
   .dlg-body{padding:20px 20px 36px}
+  .dlg-foot{padding-left:10px;padding-right:10px}
+  .dlg-nav{gap:8px;padding:6px 10px}
+  .dlg-nav .n-name{font-size:14.5px}
   .cpi{padding:16px 0}
   .team-plus{margin:0 14px}
   .back-top{right:20px;bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -780,6 +793,16 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
     </span>
   </div>
   <div class="dlg-body" id="dlgBody"></div>
+  <div class="dlg-foot">
+    <button class="dlg-nav prev" id="dlgPrev" type="button">
+      <span class="n-arrow" aria-hidden="true">←</span>
+      <span class="n-text"><span class="n-lab">이전 프로젝트</span><span class="n-name" id="dlgPrevName"></span></span>
+    </button>
+    <button class="dlg-nav next" id="dlgNext" type="button">
+      <span class="n-text"><span class="n-lab">다음 프로젝트</span><span class="n-name" id="dlgNextName"></span></span>
+      <span class="n-arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
 </dialog>
 
 <dialog id="lightbox" aria-label="이미지 크게 보기">
@@ -1741,7 +1764,14 @@ function unlockScroll(){
 }
 function openCase(id){
   var idx=PROJECTS.findIndex(function(p){return p.id===id});
-  var p=PROJECTS[idx], next=PROJECTS[(idx+1)%PROJECTS.length];
+  var p=PROJECTS[idx], prev=PROJECTS[(idx-1+PROJECTS.length)%PROJECTS.length],
+      next=PROJECTS[(idx+1)%PROJECTS.length];
+  var prevBtn=document.getElementById('dlgPrev'), nextBtn=document.getElementById('dlgNext');
+  prevBtn.dataset.open=prev.id; nextBtn.dataset.open=next.id;
+  document.getElementById('dlgPrevName').textContent=prev.name;
+  document.getElementById('dlgNextName').textContent=next.name;
+  prevBtn.setAttribute('aria-label','이전 프로젝트: '+prev.name);
+  nextBtn.setAttribute('aria-label','다음 프로젝트: '+next.name);
   document.getElementById('dlgTitle').textContent=p.name;
   var fl=document.getElementById('dlgFigma');
   if(p.figma){fl.href=p.figma; fl.style.display='';} else {fl.style.display='none';}
@@ -1775,8 +1805,7 @@ function openCase(id){
         return '<figure class="is-mobile is-video"><div class="g-frame g-video"><video src="'+g[0]+'" poster="'+g[0].replace(/\.mp4$/,'-poster.jpg')+'" autoplay muted loop playsinline preload="metadata" aria-label="'+g[1]+'"></video></div>'+(figCap?'<figcaption>'+figCap+'</figcaption>':'')+'</figure>';
       }
       return '<figure'+(cls?' class="'+cls.trim()+'"':'')+'><button class="g-frame'+(mob?' is-mobile':'')+'" type="button" data-zoom="'+g[0]+'" data-cap="'+g[1]+'" aria-label="이미지 크게 보기: '+g[1]+'"><img src="'+g[0]+'" alt="'+g[1]+'" loading="lazy"></button>'+(figCap?'<figcaption>'+figCap+'</figcaption>':'')+'</figure>';
-    }).join('')+'</div>'+
-    '<button class="next-btn" data-open="'+next.id+'"><span><span class="n-lab">다음 프로젝트</span><div class="n-name">'+next.name+'</div></span><span class="n-arrow">→</span></button>';
+    }).join('')+'</div>';
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     dlgBody.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});
   }

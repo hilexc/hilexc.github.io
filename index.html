@@ -99,7 +99,9 @@ h2.big{font-size:clamp(34px,4.8vw,60px);line-height:1.16;letter-spacing:-.035em;
    지표 바를 감싼 .metrics-wrap 기준으로 bottom:100%에 붙여 얼굴 아래 절단면이
    지표 바 윗 경계선에 정확히 앉게 한다. 지표 숫자·설명은 절대 가리지 않는다 */
 .metrics-wrap{position:relative;margin-top:68px}
-.hero-char{position:absolute;z-index:1;pointer-events:none;
+/* 원본 얼굴은 오른쪽을 보므로 좌우 반전해 왼쪽 텍스트 쪽을 보게 한다.
+   transform이 아닌 scale 속성이라 reveal 등장 애니메이션과 겹치지 않는다 */
+.hero-char{position:absolute;z-index:1;pointer-events:none;scale:-1 1;
   bottom:100%;width:min(520px,40vw);height:auto;
   right:calc(min(0px,(1240px - 100vw)/2) - 40px)}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);

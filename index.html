@@ -186,7 +186,7 @@ a:hover .arrow,button:hover .arrow{transform:translateX(4px)}
 .exp-head{display:grid;grid-template-columns:210px 104px 1fr 40px;gap:28px;align-items:start;
   width:100%;text-align:left;padding:30px 6px}
 /* 경력 타이포 한 기준 — 회사명 21/800 · 부제 18/800 · 본문 15.5 · 항목 제목 15.5/700
-   · 리스트 14.5 · 메타(기간/역할/상세 메타) 14/700 · 섹션 라벨 13/800 블루.
+   · 리스트 14.5 · 메타(기간/역할) 14/700 · 섹션 라벨 13/800 블루.
    9개 항목 모두 이 스케일만 쓴다 (업무 내용 라벨이 항목마다 달라 보이던 원인 제거) */
 .exp-row .e-when{font-size:14px;font-weight:700;color:var(--sub);padding-top:5px;
   font-variant-numeric:tabular-nums}
@@ -228,9 +228,7 @@ a:hover .arrow,button:hover .arrow{transform:translateX(4px)}
 .strength-icon .si-cut{fill:var(--card)}
 .strength-icon .si-dot{fill:none;stroke:var(--si);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 5}
 .exp-row .e-detail{padding:2px 6px 38px 244px;max-width:980px}
-.exp-row .e-sub{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0 0 8px;word-break:keep-all}
-.exp-row .e-meta{font-size:14px;font-weight:700;color:var(--blue);margin:0 0 16px;word-break:keep-all;
-  font-variant-numeric:tabular-nums}
+.exp-row .e-sub{font-size:18px;font-weight:800;letter-spacing:-.02em;margin:0 0 14px;word-break:keep-all}
 .exp-row .e-desc{font-size:15.5px;line-height:1.75;color:var(--sub);word-break:keep-all;max-width:760px;margin:0 0 12px;padding:0}
 .e-points{margin:18px 0 0;padding:0;list-style:none;max-width:760px}
 .e-points li{position:relative;padding:9px 0 9px 28px;border-bottom:1px solid var(--line);
@@ -1120,7 +1118,6 @@ var EXP=[
   "logoCls": "is-wide",
   "role": "SK Hynix AX/OpEx 관리회계 · 차장",
   "free": "프리랜서",
-  "meta": "SK Hynix · 2026.10 – 재직중 · OpEx 관리회계 · 차장 · 프리랜서",
   "sub": "",
   "desc": [
    "관리회계 모듈 UXUI 피그마 디자인 업무를 담당하는 차장으로 현재 재직 중입니다."
@@ -1136,7 +1133,6 @@ var EXP=[
   "logoCls": "is-wide",
   "role": "디자인팀 팀장 · 8개월",
   "free": "",
-  "meta": "(주)알알알코리아 · 2025.11 – 2026.06 · 8개월 · 디자인팀 팀장",
   "sub": "AI 기반 실물자산 시세 조회 및 비교견적 플랫폼",
   "desc": [
    "(주)알알알코리아 디자인팀 팀장으로 AI 기반 실물자산 시세 조회 및 비교견적 플랫폼의 디자인을 총괄했습니다."
@@ -1157,7 +1153,6 @@ var EXP=[
   "logoCls": "is-wide",
   "role": "Samsung Nerp부서 · 과장 · 3개월",
   "free": "프리랜서",
-  "meta": "(주)에코아이티 · Samsung Nerp부서 · 과장 · 프리랜서 · 3개월",
   "sub": "",
   "desc": [
    "(주)에코아이티 소속 프리랜서로 Samsung Nerp부서에서 과장으로 근무하며 Sales Portal UX/UI를 담당했습니다. 삼성 디자인가이드를 기반으로 시스템 변경을 적용했습니다.",
@@ -1214,7 +1209,6 @@ var EXP=[
   "logoCls": "is-square",
   "role": "Samsung Nerp부서 · 과장 · 2개월",
   "free": "프리랜서",
-  "meta": "(주)정데이타시스템 · Samsung Nerp부서 · 과장 · 프리랜서 · 2개월",
   "sub": "",
   "desc": [
    "(주)정데이타시스템 소속 프리랜서로 Samsung Nerp부서에서 과장으로 근무하며 Sales Portal UX/UI를 담당했습니다. 삼성 디자인가이드를 기반으로 시스템 변경을 적용했습니다.",
@@ -1271,7 +1265,6 @@ var EXP=[
   "logoCls": "is-wide",
   "role": "UI/UX 디자인 담당 팀장 · 9개월",
   "free": "",
-  "meta": "(주)데이터봇 · 2023.11 – 2024.07 · 9개월 · UI/UX 디자인 담당 팀장",
   "sub": "데이터봇 디지털 플랫폼 UI/UX",
   "desc": [
    "UI/UX 디자인 담당 팀장으로 디지털 플랫폼의 경험을 책임졌습니다. 복잡한 데이터를 다루는 제품에서 사용자가 길을 잃지 않도록 구조와 화면을 설계했습니다."
@@ -1314,7 +1307,6 @@ var EXP=[
   "logoCls": "is-wide",
   "role": "대표이사 및 디자인담당 · 5년 3개월",
   "free": "",
-  "meta": "(주)일삼헤르츠 · 2017.03 – 2022.06 · 5년 3개월 · 대표이사 및 디자인담당",
   "sub": "디웨일 · 집코디",
   "desc": [
    "대표이사이자 디자인담당으로 서비스를 만들고 운영했습니다. 그 전 13hz 대표 시절에는 족발야시장 브랜딩 및 CI와 집코디 베타를 진행했습니다."
@@ -1422,7 +1414,6 @@ var EXP=[
   "logoCls": "is-wide",
   "role": "대표이사 · 디자인 · 노무,인사 · 1년 7개월",
   "free": "",
-  "meta": "13hz · 2015.07 – 2017.03 · 대표이사 · 디자인 · 노무,인사 · 1년 7개월",
   "sub": "",
   "desc": [
    "족발야시장 브랜딩 및 CI를 진행하고, 집코디 베타 서비스를 만들었습니다."
@@ -1563,7 +1554,6 @@ var EXP=[
   "logoCls": "is-wide",
   "role": "디자인팀 사원 · 1년 8개월",
   "free": "",
-  "meta": "한국윈텍 · 2012.08 – 2014.04 · 디자인팀 사원 · 1년 8개월",
   "sub": "",
   "desc": [
    "디자인팀 사원으로 실사 프린트와 디자인 업무를 담당했습니다."
@@ -1596,7 +1586,6 @@ var EXP=[
   "logoCls": "is-tall",
   "role": "홍보마케팅팀 인턴 · 4개월",
   "free": "",
-  "meta": "하얏트리젠시 제주호텔 · 2012.05 – 2012.08 · 홍보마케팅팀 인턴 · 4개월",
   "sub": "",
   "desc": [
    "홍보마케팅팀 인턴으로 호텔 홍보마케팅 디자인을 담당하며 커리어를 시작했습니다."
@@ -1656,7 +1645,6 @@ var expList=document.getElementById('expList');
 function expDetailHtml(e){
   var html='<div class="e-detail">';
   if(e.sub) html+='<p class="e-sub">'+e.sub+'</p>';
-  html+='<p class="e-meta">'+e.meta+'</p>';
   html+=e.desc.map(function(t){return '<p class="e-desc">'+t+'</p>'}).join('');
   if(e.points.length) html+='<ul class="e-points">'+e.points.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>';
   if(e.duties.length){

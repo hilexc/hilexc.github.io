@@ -95,15 +95,24 @@ h2.big{font-size:clamp(34px,4.8vw,60px);line-height:1.16;letter-spacing:-.035em;
   font-size:15px;font-weight:700;border:1.5px solid var(--ink);transition:.2s}
 .pill.solid{background:var(--ink);color:var(--bg)}
 .pill:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-/* lex 공룡 캐릭터 — 얼굴만 크게, 오른쪽 화면 끝에서 들어오는 느낌으로 배치한다.
+/* lex 공룡 캐릭터 — 인라인 SVG로 직접 그린 얼굴. 왼쪽 텍스트 쪽을 바라본다.
    지표 바를 감싼 .metrics-wrap 기준으로 bottom:100%에 붙여 얼굴 아래 절단면이
    지표 바 윗 경계선에 정확히 앉게 한다. 지표 숫자·설명은 절대 가리지 않는다 */
 .metrics-wrap{position:relative;margin-top:68px}
-/* 원본 얼굴은 오른쪽을 보므로 좌우 반전해 왼쪽 텍스트 쪽을 보게 한다.
-   transform이 아닌 scale 속성이라 reveal 등장 애니메이션과 겹치지 않는다 */
-.hero-char{position:absolute;z-index:1;pointer-events:none;scale:-1 1;
+.hero-char{position:absolute;z-index:1;pointer-events:none;display:block;
   bottom:100%;width:min(520px,40vw);height:auto;
   right:calc(min(0px,(1240px - 100vw)/2) - 40px)}
+/* 눈 깜빡임: 눈 도형 자체를 세로로 접는다 */
+.lex-eye{transform-box:fill-box;transform-origin:center;
+  animation:lex-blink 4.8s ease-in-out infinite}
+@keyframes lex-blink{
+  0%,91%,100%{transform:scaleY(1)}
+  94%,95.5%{transform:scaleY(.08)}
+  98%{transform:scaleY(1)}
+}
+@media (prefers-reduced-motion:reduce){
+  .lex-eye{animation:none}
+}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);position:relative;z-index:0}
 .metric{padding:34px 26px;border-left:1px solid var(--line)}
@@ -347,29 +356,11 @@ dialog#lightbox.is-fs .lb-btn .ic-compress{display:block}
 .note.open .n-body{display:block}
 #contact{position:relative}
 #contact>div:not(.contact-char){position:relative;z-index:1}
-/* 편지 든 lex 공룡 — CONTACT 제목 오른쪽 빈자리에 작게.
-   원본은 오른쪽을 보므로 좌우 반전해 왼쪽 CONTACT 텍스트 쪽을 보게 한다.
-   캐릭터는 고정하고 눈만 깜빡인다. 잘린 레이어 경계가 보이지 않게
-   부위로 나누지 않은 원본 한 장을 쓰고, 눈꺼풀만 얼굴색으로 덮었다 뗀다. */
-.contact-char{position:absolute;z-index:0;pointer-events:none;scale:-1 1;
+/* 편지 든 lex 공룡 — 인라인 SVG. CONTACT 제목 오른쪽 빈자리에 작게,
+   왼쪽 CONTACT 텍스트 쪽을 바라보며 고정된 채 눈만 깜빡인다. */
+.contact-char{position:absolute;z-index:0;pointer-events:none;
   top:-18px;right:6px;width:206px;aspect-ratio:408/605}
-/* 바닥 그림자: 발 너비(좌 24%~우 75%)에 맞춰 좁혀 발 바로 아래 중앙에 고정 */
-.cc-shadow{position:absolute;z-index:0;left:26%;right:26%;bottom:-1%;height:5.5%;
-  border-radius:50%;filter:blur(3px);opacity:.85;
-  background:radial-gradient(ellipse at center,rgba(13,35,80,.34) 0%,rgba(13,35,80,.16) 55%,rgba(13,35,80,0) 72%)}
-.cc-img{position:absolute;inset:0;z-index:1;width:100%;height:100%}
-/* 눈꺼풀: 평소엔 접혀 있다가 주기적으로 내려와 눈을 덮는다 */
-.cc-lid{position:absolute;z-index:2;top:22.4%;width:3.6%;height:3.8%;border-radius:50%;
-  background:#0073f5;transform:scaleY(0);transform-origin:50% 0;
-  animation:cc-blink 4.8s ease-in-out infinite}
-@keyframes cc-blink{
-  0%,90.5%,100%{transform:scaleY(0)}
-  93.5%,95%{transform:scaleY(1)}
-  98%{transform:scaleY(0)}
-}
-@media (prefers-reduced-motion:reduce){
-  .cc-lid{animation:none}
-}
+.contact-char svg{display:block;width:100%;height:100%}
 .contact-mail{display:inline-block;margin-top:52px;font-size:clamp(27px,5.6vw,61px);font-weight:500;
   letter-spacing:-.035em;color:var(--blue);word-break:break-all;padding:6px 0}
 .copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -601,8 +592,44 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
       </div>
     </div>
     <div class="metrics-wrap">
-      <img class="hero-char reveal" src="assets/lex-dino-face.webp" width="1100" height="1181"
-        alt="파란 공룡 캐릭터 lex의 얼굴">
+      <svg class="hero-char reveal" viewBox="0 0 1100 1181" role="img"
+        aria-label="왼쪽을 바라보며 크게 웃는 파란 공룡 캐릭터 lex의 얼굴">
+        <!-- 더듬이 -->
+        <path d="M336 26 C376 70 408 104 402 146 C396 188 352 200 328 166 C304 132 326 92 372 94
+                 C428 96 474 196 488 340" fill="none" stroke="#061018" stroke-width="19"
+          stroke-linecap="round"/>
+        <!-- 머리·몸통 (아래는 지표 바 경계에서 잘린 단면) -->
+        <path fill="#0073f5" d="M300 384
+          C386 342 522 324 640 340
+          C678 300 718 282 748 300 C778 320 784 372 766 422
+          C820 482 852 562 856 648
+          C912 636 968 650 987 692 C1004 730 972 768 918 784
+          C974 808 1034 848 1053 902 C1071 954 1034 1010 964 1036
+          C952 1084 946 1132 946 1181
+          L152 1181
+          C134 1092 122 986 116 884
+          C68 832 38 762 34 682
+          C30 600 62 528 128 478
+          C182 438 244 408 300 384 Z"/>
+        <!-- 콧구멍 -->
+        <ellipse cx="84" cy="642" rx="21" ry="11" fill="#061018" transform="rotate(-32 84 642)"/>
+        <!-- 큰 눈 + 하이라이트 -->
+        <g class="lex-eye">
+          <ellipse cx="384" cy="522" rx="31" ry="46" fill="#061018"/>
+          <circle cx="394" cy="504" r="10" fill="#fff"/>
+        </g>
+        <g class="lex-eye">
+          <ellipse cx="472" cy="522" rx="31" ry="46" fill="#061018"/>
+          <circle cx="482" cy="504" r="10" fill="#fff"/>
+        </g>
+        <!-- 볼 -->
+        <ellipse cx="566" cy="636" rx="44" ry="26" fill="#4da3ff" opacity=".55"/>
+        <!-- 활짝 웃는 입 -->
+        <path d="M596 592 C580 656 516 700 440 696 C414 694 394 686 380 672"
+          fill="none" stroke="#061018" stroke-width="21" stroke-linecap="round"/>
+        <path d="M596 592 L626 578" fill="none" stroke="#061018" stroke-width="21"
+          stroke-linecap="round"/>
+      </svg>
       <div class="metrics reveal">
         <div class="metric"><div class="num">10<sup>년</sup></div><div class="lab">UX/UI 디자인 경력<br>프리랜서 포함</div></div>
         <div class="metric"><div class="num">22</div><div class="lab">포트폴리오 프로젝트<br>관리자 웹부터 디바이스 UI까지</div></div>
@@ -785,10 +812,66 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   <!-- CONTACT -->
   <section class="wrap" id="contact" style="padding-bottom:0">
     <div class="contact-char" role="img" aria-label="편지를 들고 왼쪽을 바라보는 파란 공룡 캐릭터 lex">
-      <div class="cc-shadow" aria-hidden="true"></div>
-      <img class="cc-img" src="assets/lex-dino-envelope.webp" width="408" height="605" alt="" loading="lazy">
-      <span class="cc-lid" style="left:55.6%" aria-hidden="true"></span>
-      <span class="cc-lid" style="left:60.9%" aria-hidden="true"></span>
+      <svg viewBox="0 0 408 605" aria-hidden="true">
+        <!-- 다리 (몸통 뒤) -->
+        <path fill="#035ce9" d="M108 468 L194 468 L192 558
+          C192 582 178 595 150 595 L118 595 C100 595 92 584 96 567
+          C102 546 106 516 108 468 Z"/>
+        <path fill="#188eff" d="M212 468 L300 468
+          C302 514 306 544 312 565 C317 584 306 595 286 595 L240 595
+          C222 595 213 584 213 561 Z"/>
+        <!-- 더듬이 -->
+        <path d="M126 10 C142 28 154 40 151 54 C148 69 131 72 123 59
+                 C115 46 124 31 141 32 C163 33 180 56 184 92"
+          fill="none" stroke="#061018" stroke-width="6" stroke-linecap="round"/>
+        <!-- 머리·몸통·등돌기·꼬리 한 덩어리 -->
+        <path fill="#0073f5" d="M150 86
+          C186 71 236 67 268 79
+          C278 58 292 48 303 54 C315 61 318 83 314 105
+          C332 131 340 169 338 208
+          C356 214 368 228 366 244 C364 258 352 266 340 268
+          C358 278 370 294 366 310 C362 324 348 330 336 328
+          C362 344 388 368 392 396 C395 424 372 452 338 468
+          C322 476 306 480 292 478
+          C300 497 280 513 238 519 C188 526 130 518 96 492
+          C64 468 48 428 46 384
+          C44 348 42 314 40 282
+          C30 252 30 212 46 180
+          C64 144 104 112 150 86 Z"/>
+        <!-- 콧구멍 -->
+        <ellipse cx="58" cy="182" rx="7.5" ry="4" fill="#061018" transform="rotate(-32 58 182)"/>
+        <!-- 작은 눈 (깜빡임) -->
+        <ellipse class="lex-eye" cx="150" cy="144" rx="6" ry="9.5" fill="#061018"/>
+        <ellipse class="lex-eye" cx="177" cy="144" rx="6" ry="9.5" fill="#061018"/>
+        <!-- 볼 -->
+        <ellipse cx="216" cy="182" rx="15" ry="9" fill="#4da3ff" opacity=".55"/>
+        <!-- 작은 동그란 입: 히어로의 활짝 웃는 표정과 다르게 -->
+        <path d="M188 172 C196 184 210 186 218 176" fill="none" stroke="#061018"
+          stroke-width="5.5" stroke-linecap="round"/>
+        <!-- 편지 봉투 -->
+        <g transform="rotate(-2 152 322)">
+          <rect x="48" y="266" width="208" height="112" rx="9" fill="#edf4ff"
+            stroke="#0b2a5b" stroke-width="6"/>
+          <path d="M54 274 L152 340 L250 274" fill="none" stroke="#0b2a5b"
+            stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- 양손 -->
+        <path fill="#035ce9" d="M38 388 C30 364 42 340 62 336
+          C70 324 86 326 88 340 C104 346 110 364 104 382
+          C96 404 72 412 56 404 C46 399 40 396 38 388 Z"/>
+        <path fill="#035ce9" d="M266 388 C274 364 262 340 242 336
+          C234 324 218 326 216 340 C200 346 194 364 200 382
+          C208 404 232 412 248 404 C258 399 264 396 266 388 Z"/>
+        <!-- 손가락 선 -->
+        <g fill="none" stroke="#061018" stroke-width="4.5" stroke-linecap="round">
+          <path d="M80 356 L96 362"/>
+          <path d="M80 370 L97 376"/>
+          <path d="M79 384 L94 390"/>
+          <path d="M224 356 L208 362"/>
+          <path d="M224 370 L207 376"/>
+          <path d="M225 384 L210 390"/>
+        </g>
+      </svg>
     </div>
     <div class="reveal">
       <h2 class="big">새로운 프로젝트에<br>함께하고 싶습니다.</h2>

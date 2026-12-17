@@ -346,10 +346,105 @@ dialog#lightbox.is-fs .lb-btn .ic-compress{display:block}
 .note .n-body{display:none;padding:0 6px 36px;font-size:16px;line-height:1.85;color:var(--sub);max-width:840px;word-break:keep-all}
 .note.open .n-body{display:block}
 #contact{position:relative}
-#contact>div{position:relative;z-index:1}
-/* 편지 든 lex 공룡 — CONTACT 제목 오른쪽 빈자리에 작게 */
-.contact-char{position:absolute;z-index:0;pointer-events:none;
-  top:-18px;right:6px;width:206px;height:auto}
+#contact>div:not(.contact-char){position:relative;z-index:1}
+/* 편지 든 lex 공룡 — CONTACT 제목 오른쪽 빈자리에 작게.
+   원본은 오른쪽을 보므로 좌우 반전해 왼쪽 CONTACT 텍스트 쪽을 보게 한다.
+   transform이 아닌 scale 속성이라 reveal 등장 애니메이션과 겹치지 않는다.
+   쪼개기: 몸통·머리·더듬이·꼬리·편지를 레이어로 나눠 디즈니 5원칙을 적용한다.
+   ① 겹치고 따라오기 — 머리·꼬리·편지·더듬이가 몸통보다 늦게 따라오고 멈춘 뒤 한 번 더 흔들린다
+   ② 미리 웅크리기 — 뛰기 전에 몸을 눌렀다 ③ 찌그러지고 늘어나기 — 웅크릴 땐 납작, 오를 땐 길쭉, 착지 땐 다시 납작
+   ④ 천천히 시작·끝 — 구간마다 이징을 바꿔 가운데만 빠르게 ⑤ 딸린 움직임 — 숨쉬기와 눈 깜빡임 */
+.contact-char{position:absolute;z-index:0;pointer-events:none;scale:-1 1;
+  top:-18px;right:6px;width:206px;aspect-ratio:408/605}
+.cc-body{position:absolute;inset:0;transform-origin:50% 99%;
+  animation:cc-body 5.6s ease-in-out infinite}
+.cc-part{position:absolute;inset:0;width:100%;height:100%}
+.cc-tail{transform-origin:26.5% 64.5%;animation:cc-tail 5.6s ease-in-out infinite}
+.cc-letter{transform-origin:70.6% 57.9%;animation:cc-letter 5.6s ease-in-out infinite}
+.cc-headwrap{transform-origin:52% 48.3%;animation:cc-head 5.6s ease-in-out infinite}
+.cc-headimg{position:absolute;inset:0;width:100%;height:100%}
+.cc-antenna{transform-origin:57.8% 16.2%;animation:cc-antenna 5.6s ease-in-out infinite}
+.cc-lid{position:absolute;top:22.4%;width:3.6%;height:3.8%;border-radius:50%;
+  background:#0073f5;transform:scaleY(0);transform-origin:50% 0;
+  animation:cc-blink 4.8s ease-in-out infinite}
+/* 몸통: 숨쉬기 → 웅크리기 → 길쭉하게 도약 → 착지 찌그러짐 → 여운 */
+@keyframes cc-body{
+  0%,100%{transform:translateY(0) scale(1,1)}
+  22%{transform:translateY(.2%) scale(1.006,.994)}
+  44%{transform:translateY(0) scale(1,.998);animation-timing-function:cubic-bezier(.55,0,.85,.36)}
+  52%{transform:translateY(1.6%) scale(1.045,.925);animation-timing-function:cubic-bezier(.16,.84,.3,1)}
+  58%{transform:translateY(-2.2%) scale(.965,1.055)}
+  64%{transform:translateY(-4.6%) scale(.99,1.02);animation-timing-function:cubic-bezier(.55,0,.85,.36)}
+  70%{transform:translateY(-1.8%) scale(.97,1.045);animation-timing-function:cubic-bezier(.16,.84,.3,1)}
+  74%{transform:translateY(1.4%) scale(1.05,.92)}
+  79%{transform:translateY(-.7%) scale(.985,1.025)}
+  84%{transform:translateY(.3%) scale(1.012,.99)}
+  89%{transform:translateY(0) scale(1,1)}
+}
+/* 머리: 몸통보다 늦게 숙이고, 늦게 젖혀지고, 착지 뒤 한 번 더 끄덕인다 */
+@keyframes cc-head{
+  0%,100%{transform:rotate(0) translateY(0)}
+  22%{transform:rotate(.5deg) translateY(.15%)}
+  47%{transform:rotate(0) translateY(0)}
+  55%{transform:rotate(2.2deg) translateY(.8%)}
+  61%{transform:rotate(3deg) translateY(.5%)}
+  67%{transform:rotate(-3.4deg) translateY(-.4%)}
+  73%{transform:rotate(-1.2deg) translateY(0)}
+  77%{transform:rotate(3.2deg) translateY(.7%)}
+  82%{transform:rotate(-1.8deg) translateY(-.2%)}
+  87%{transform:rotate(.8deg) translateY(.1%)}
+  92%{transform:rotate(0) translateY(0)}
+}
+/* 꼬리: 평소엔 천천히 흔들리고, 도약 땐 뒤처졌다 착지 뒤 채찍처럼 따라온다 */
+@keyframes cc-tail{
+  0%,100%{transform:rotate(-1.1deg)}
+  25%{transform:rotate(1.3deg)}
+  48%{transform:rotate(-1deg)}
+  56%{transform:rotate(-4.2deg)}
+  63%{transform:rotate(2.5deg)}
+  69%{transform:rotate(5.2deg)}
+  76%{transform:rotate(-5deg)}
+  82%{transform:rotate(3.2deg)}
+  88%{transform:rotate(-1.6deg)}
+  94%{transform:rotate(-1.1deg)}
+}
+/* 편지: 손보다 늦게 눌리고 늦게 떠올랐다가 착지 뒤 한 번 더 출렁인다 */
+@keyframes cc-letter{
+  0%,100%{transform:translateY(0) rotate(0)}
+  22%{transform:translateY(.25%) rotate(.4deg)}
+  48%{transform:translateY(0) rotate(0)}
+  55%{transform:translateY(.7%) rotate(-1.1deg)}
+  61%{transform:translateY(1.5%) rotate(1.7deg)}
+  67%{transform:translateY(-.9%) rotate(-1.4deg)}
+  73%{transform:translateY(.4%) rotate(.6deg)}
+  77%{transform:translateY(1.7%) rotate(-2.1deg)}
+  82%{transform:translateY(-.9%) rotate(1.3deg)}
+  87%{transform:translateY(.35%) rotate(-.5deg)}
+  92%{transform:translateY(0) rotate(0)}
+}
+/* 더듬이: 가장 늦게, 가장 크게 따라온다 */
+@keyframes cc-antenna{
+  0%,100%{transform:rotate(-2deg)}
+  25%{transform:rotate(2.4deg)}
+  48%{transform:rotate(-1.6deg)}
+  56%{transform:rotate(4.5deg)}
+  62%{transform:rotate(9.5deg)}
+  68%{transform:rotate(-8.5deg)}
+  74%{transform:rotate(-3deg)}
+  78%{transform:rotate(10deg)}
+  83%{transform:rotate(-6.5deg)}
+  88%{transform:rotate(3.5deg)}
+  93%{transform:rotate(-2deg)}
+}
+/* 눈 깜빡임 */
+@keyframes cc-blink{
+  0%,90.5%,100%{transform:scaleY(0)}
+  93.5%,95%{transform:scaleY(1)}
+  98%{transform:scaleY(0)}
+}
+@media (prefers-reduced-motion:reduce){
+  .cc-body,.cc-tail,.cc-letter,.cc-headwrap,.cc-antenna,.cc-lid{animation:none}
+}
 .contact-mail{display:inline-block;margin-top:52px;font-size:clamp(27px,5.6vw,61px);font-weight:500;
   letter-spacing:-.035em;color:var(--blue);word-break:break-all;padding:6px 0}
 .copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -761,8 +856,19 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 
   <!-- CONTACT -->
   <section class="wrap" id="contact" style="padding-bottom:0">
-    <img class="contact-char reveal" src="assets/lex-dino-envelope.webp" width="408" height="605"
-      alt="편지를 든 파란 공룡 캐릭터 lex" loading="lazy">
+    <div class="contact-char reveal" role="img" aria-label="편지를 들고 왼쪽을 바라보는 파란 공룡 캐릭터 lex">
+      <div class="cc-body" aria-hidden="true">
+        <img class="cc-part" src="assets/lex-letter-base.webp" alt="" loading="lazy">
+        <img class="cc-part cc-tail" src="assets/lex-letter-tail.webp" alt="" loading="lazy">
+        <img class="cc-part cc-letter" src="assets/lex-letter-letter.webp" alt="" loading="lazy">
+        <div class="cc-part cc-headwrap">
+          <img class="cc-headimg" src="assets/lex-letter-head.webp" alt="" loading="lazy">
+          <span class="cc-lid" style="left:55.6%"></span>
+          <span class="cc-lid" style="left:60.9%"></span>
+          <img class="cc-part cc-antenna" src="assets/lex-letter-antenna.webp" alt="" loading="lazy">
+        </div>
+      </div>
+    </div>
     <div class="reveal">
       <h2 class="big">새로운 프로젝트에<br>함께하고 싶습니다.</h2>
       <p class="contact-lead">새로운 플랫폼을 만들거나, 디자인 시스템을 세우거나, 복잡한 B2B 경험을 정리해야 한다면 이야기를 나눠보고 싶습니다.</p>

@@ -30,16 +30,11 @@ document.documentElement.setAttribute('data-theme','light');
   --line:#dededa; --card:#fff; --blue:#0f3fe1; --green:#d2f304;
   --nav:rgba(244,244,241,.86); --inv:#111113; --inv-ink:#f4f4f1;
   --section-gap:240px; /* 모든 섹션 사이 간격 — 하나의 리듬으로 통일 */
-  /* Hairline 레이어 피규어 팔레트 — 배경 위에서 선이 옅지 않게 edge를 진하게 */
-  --hairline-plate:#fff; --hairline-hi:#232327; --hairline-edge:#8f8f98;
-  --hairline-mid:#b0b0b8; --hairline-lo:#d8d8de; --hairline-stroke:1.1;
 }
 :root[data-theme="dark"]{color-scheme:dark;
   --bg:#101012; --case-bg:#101012; --ink:#f2f2ef; --sub:#b9b9be; --faint:#7c7c83;
   --line:#2a2a2e; --card:#1a1a1d; --blue:#7d97ff; --green:#d2f304;
   --nav:rgba(16,16,18,.86); --inv:#f2f2ef; --inv-ink:#111113;
-  --hairline-plate:#1a1a1d; --hairline-hi:#e8eaf0; --hairline-edge:#8a8c95;
-  --hairline-mid:#55575f; --hairline-lo:#32323a;
 }
 *{box-sizing:border-box}
 /* 모든 포커스 표시 제거 — 'Figma에서 보기' 링크 포함, 브라우저 기본 아웃라인까지 */
@@ -89,8 +84,9 @@ h2.big{font-size:clamp(34px,4.8vw,60px);line-height:1.16;letter-spacing:-.035em;
   .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
-.hero{padding:168px 0 0}
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero{padding:168px 0 0;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;
+  position:relative;z-index:2}
 .hero h1{font-size:clamp(40px,5.8vw,76px);line-height:1.14;letter-spacing:-.04em;font-weight:800;margin:0}
 .hero-sub{margin:44px 0 0;font-size:18px;line-height:1.7;color:var(--sub);max-width:560px;word-break:keep-all}
 .hero-sub b{color:var(--ink)}
@@ -99,19 +95,15 @@ h2.big{font-size:clamp(34px,4.8vw,60px);line-height:1.16;letter-spacing:-.035em;
   font-size:15px;font-weight:700;border:1.5px solid var(--ink);transition:.2s}
 .pill.solid{background:var(--ink);color:var(--bg)}
 .pill:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-.hero-visual{position:relative}
-/* Hairline exploded 레이어 피규어(@lucasmarkes/hairline, MIT) — 오른쪽 열을
-   혼자 채우도록 키운 크기. 텍스트 열과 떨어져 있어 가독성에 영향이 없고,
-   커서 반응은 intensity를 낮춰 은은하게 */
-/* 피규어 그림은 박스 안에 여백을 두고 앉아 있어, 확대·상향 이동으로
-   실제 그림이 오른쪽 열과 문구 높이에 맞게 보이도록 보정한다 */
-.hero-figure{width:100%;max-width:500px;margin:0 0 0 auto;
-  transform:translateY(-36px) scale(1.28)}
-@media (max-width:900px){
-  .hero-visual{display:none}
-}
+/* lex 공룡 캐릭터 — 얼굴만 크게, 오른쪽 화면 끝에서 들어오는 느낌으로 배치한다.
+   지표 바를 감싼 .metrics-wrap 기준으로 bottom:100%에 붙여 얼굴 아래 절단면이
+   지표 바 윗 경계선에 정확히 앉게 한다. 지표 숫자·설명은 절대 가리지 않는다 */
+.metrics-wrap{position:relative;margin-top:68px}
+.hero-char{position:absolute;z-index:1;pointer-events:none;
+  bottom:100%;width:min(520px,40vw);height:auto;
+  right:calc(min(0px,(1240px - 100vw)/2) - 40px)}
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);margin-top:68px}
+  border-bottom:1px solid var(--line);position:relative;z-index:0}
 .metric{padding:34px 26px;border-left:1px solid var(--line)}
 .metric:first-child{border-left:0;padding-left:0}
 .metric .num{font-size:clamp(38px,4.4vw,58px);font-weight:800;letter-spacing:-.04em;line-height:1}
@@ -351,6 +343,11 @@ dialog#lightbox.is-fs .lb-btn .ic-compress{display:block}
 .note.open .n-plus{transform:rotate(45deg);color:var(--blue)}
 .note .n-body{display:none;padding:0 6px 36px;font-size:16px;line-height:1.85;color:var(--sub);max-width:840px;word-break:keep-all}
 .note.open .n-body{display:block}
+#contact{position:relative}
+#contact>div{position:relative;z-index:1}
+/* 편지 든 lex 공룡 — CONTACT 제목 오른쪽 빈자리에 작게 */
+.contact-char{position:absolute;z-index:0;pointer-events:none;
+  top:-18px;right:6px;width:206px;height:auto}
 .contact-mail{display:inline-block;margin-top:52px;font-size:clamp(27px,5.6vw,61px);font-weight:500;
   letter-spacing:-.035em;color:var(--blue);word-break:break-all;padding:6px 0}
 .copy-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
@@ -490,8 +487,17 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
   .nav-links{gap:18px}
   .nav-links a{font-size:14px}
   .hero{padding-top:124px}
+  /* 캐릭터가 오른쪽 화면 끝에서 잘리는 연출이 페이지 가로 스크롤을 만들지 않게 */
+  .hero,#contact{overflow-x:clip}
   .hero-grid{grid-template-columns:1fr;gap:48px}
-  .metrics{grid-template-columns:1fr 1fr;margin-top:64px}
+  /* 모바일에서는 CTA 아래 흐름 안에 두고, 얼굴 아래 절단면이
+     지표 바 윗 경계선에 앉은 채 오른쪽 끝으로 살짝 나가게 한다 */
+  .metrics-wrap{margin-top:18px}
+  .hero-char{position:relative;bottom:auto;right:auto;display:block;
+    width:min(248px,58vw);margin:0 -40px 0 auto}
+  .metrics{grid-template-columns:1fr 1fr}
+  .contact-char{position:relative;top:auto;right:auto;display:block;
+    width:132px;margin:0 -42px -12px auto}
   .metric{padding:26px 18px}
   .metric:nth-child(odd){border-left:0;padding-left:0}
   .metric:nth-child(n+3){border-top:1px solid var(--line)}
@@ -568,16 +574,16 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
           <a class="pill" href="#contact">문의하기</a>
         </div>
       </div>
-      <div class="hero-visual reveal">
-        <div class="hero-figure" id="heroFigure" role="img" aria-label="커서에 반응해 층이 벌어지는 레이어 일러스트"></div>
-      </div>
     </div>
-
-    <div class="metrics reveal">
-      <div class="metric"><div class="num">10<sup>년</sup></div><div class="lab">UX/UI 디자인 경력<br>프리랜서 포함</div></div>
-      <div class="metric"><div class="num">22</div><div class="lab">포트폴리오 프로젝트<br>관리자 웹부터 디바이스 UI까지</div></div>
-      <div class="metric"><div class="num">16</div><div class="lab">참여 100% 프로젝트<br>기획부터 화면까지 단독 책임</div></div>
-      <div class="metric"><div class="num">9</div><div class="lab">함께한 회사<br>대표부터 팀장, 차장까지</div></div>
+    <div class="metrics-wrap">
+      <img class="hero-char reveal" src="assets/lex-dino-face.webp" width="1100" height="1181"
+        alt="파란 공룡 캐릭터 lex의 얼굴">
+      <div class="metrics reveal">
+        <div class="metric"><div class="num">10<sup>년</sup></div><div class="lab">UX/UI 디자인 경력<br>프리랜서 포함</div></div>
+        <div class="metric"><div class="num">22</div><div class="lab">포트폴리오 프로젝트<br>관리자 웹부터 디바이스 UI까지</div></div>
+        <div class="metric"><div class="num">16</div><div class="lab">참여 100% 프로젝트<br>기획부터 화면까지 단독 책임</div></div>
+        <div class="metric"><div class="num">9</div><div class="lab">함께한 회사<br>대표부터 팀장, 차장까지</div></div>
+      </div>
     </div>
   </div>
 
@@ -753,6 +759,8 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 
   <!-- CONTACT -->
   <section class="wrap" id="contact" style="padding-bottom:0">
+    <img class="contact-char reveal" src="assets/lex-dino-envelope.webp" width="408" height="605"
+      alt="편지를 든 파란 공룡 캐릭터 lex" loading="lazy">
     <div class="reveal">
       <h2 class="big">새로운 프로젝트에<br>함께하고 싶습니다.</h2>
       <p class="contact-lead">새로운 플랫폼을 만들거나, 디자인 시스템을 세우거나, 복잡한 B2B 경험을 정리해야 한다면 이야기를 나눠보고 싶습니다.</p>
@@ -897,7 +905,7 @@ var PROJECTS=[
  idea:"사진 업로드부터 결과까지 한 흐름으로 잇고, AI 인식 결과를 사용자가 직접 고칠 수 있게 해 정확도와 신뢰를 함께 잡기로 했습니다.",
  solution:"인트로에서 사진 업로드·AI 인식·정보 수정·모델 선택·금액 입력·로딩·결과 리포트까지 9단계 모바일 흐름을 설계하고, Magnific으로 인트로 캐릭터와 영상을 생성했습니다.",
  points:["인트로 — 베트남 거리 배경에 스쿠터 탄 호랑이 캐릭터, 사진으로 시세를 확인한다는 안내와 CTA", "사진 업로드·확인 — 오토바이 사진 3~5장과 촬영 가이드, 올린 사진 확인·추가·삭제", "AI 인식·정보 수정 — 제조사·모델·연식·배기량 인식 결과를 보여주고 직접 수정·모델 선택으로 정확도 보정", "금액·약관과 결과 리포트 — 희망 대출 금액 입력과 약관 동의 후, 유동화 가능성과 시장 가격·예상 한도를 담은 리포트", "Magnific 인트로 영상 — 노드 워크플로로 캐릭터·배경·영상을 생성한 작업 과정까지 함께 공개"],
- gallery:[["assets/projects/drrrk-report/vn-01-intro.jpg", "모바일 · 인트로 — 베트남 거리 배경에 스쿠터 탄 호랑이 캐릭터, 사진 한 장으로 30초 만에 시세를 확인한다는 안내와 노란 CTA", "is-phone"], ["assets/projects/drrrk-report/vn-02-photo-upload.jpg", "모바일 · 사진 업로드 — 오토바이 사진 최소 3장·최대 5장 업로드, 번호판이 잘 보이게 찍으라는 안내와 촬영 가이드", "is-phone"], ["assets/projects/drrrk-report/vn-03-photo-confirm.jpg", "모바일 · 사진 확인 — 올린 사진 4장을 확인하고 추가·삭제할 수 있는 화면", "is-phone"], ["assets/projects/drrrk-report/vn-04-ai-recognition.jpg", "모바일 · AI 인식 결과 — AI가 인식한 제조사·모델·연식·연료·배기량·상태와 등록증 보유 여부 확인", "is-phone"], ["assets/projects/drrrk-report/vn-05-info-edit.jpg", "모바일 · 정보 수정 — 인식된 차량 정보를 직접 고쳐 더 정확한 시세를 받게 하는 수정 폼", "is-phone"], ["assets/projects/drrrk-report/vn-06-model-select.jpg", "모바일 · 모델 선택 — 정확한 모델을 골라 시세 정확도를 높이는 선택 화면", "is-phone"], ["assets/projects/drrrk-report/vn-07-amount-terms.jpg", "모바일 · 금액·약관 — 희망 대출 금액과 휴대폰 번호 입력, 약관 동의 후 한도 조회", "is-phone"], ["assets/projects/drrrk-report/vn-08-loading.jpg", "모바일 · 로딩 — 약 30초간 차량 모델을 확인하며 시세를 분석 중임을 알리는 대기 화면", "is-phone"], ["assets/projects/drrrk-report/vn-09-result-report.jpg", "모바일 · 결과 리포트 — 유동화 가능성 74%, 시장 가격과 예상 대출 한도, 자산 정보를 담은 결과 리포트", "is-phone"], ["magnific_KjJmvvWkqp.mp4", "모바일 인트로 영상 — 베트남 오토바이 중고거래 플랫폼 타겟, Magnific 노드 워크플로로 캐릭터·배경·영상을 생성"], ["assets/projects/drrrk-report/magnific-node.jpg", "Magnific 노드 워크플로 — 캐릭터와 스쿠터, 베트남 거리 배경을 노드로 연결해 이미지에서 영상으로 생성한 작업 과정"]]},
+ gallery:[["assets/projects/drrrk-report/vn-01-intro.jpg", "모바일 · 인트로 — 베트남 거리 배경에 스쿠터 탄 호랑이 캐릭터, 사진 한 장으로 30초 만에 시세를 확인한다는 안내와 노란 CTA", "is-phone"], ["assets/projects/drrrk-report/vn-02-photo-upload.jpg", "모바일 · 사진 업로드 — 오토바이 사진 최소 3장·최대 5장 업로드, 번호판이 잘 보이게 찍으라는 안내와 촬영 가이드", "is-phone"], ["assets/projects/drrrk-report/vn-03-photo-confirm.jpg", "모바일 · 사진 확인 — 올린 사진 4장을 확인하고 추가·삭제할 수 있는 화면", "is-phone"], ["assets/projects/drrrk-report/vn-04-ai-recognition.jpg", "모바일 · AI 인식 결과 — AI가 인식한 제조사·모델·연식·연료·배기량·상태와 등록증 보유 여부 확인", "is-phone"], ["assets/projects/drrrk-report/vn-05-info-edit.jpg", "모바일 · 정보 수정 — 인식된 차량 정보를 직접 고쳐 더 정확한 시세를 받게 하는 수정 폼", "is-phone"], ["assets/projects/drrrk-report/vn-06-model-select.jpg", "모바일 · 모델 선택 — 정확한 모델을 골라 시세 정확도를 높이는 선택 화면", "is-phone"], ["assets/projects/drrrk-report/vn-07-amount-terms.jpg", "모바일 · 금액·약관 — 희망 대출 금액과 휴대폰 번호 입력, 약관 동의 후 한도 조회", "is-phone"], ["assets/projects/drrrk-report/vn-08-loading.jpg", "모바일 · 로딩 — 약 30초간 차량 모델을 확인하며 시세를 분석 중임을 알리는 대기 화면", "is-phone"], ["assets/projects/drrrk-report/vn-09-result-report.jpg", "모바일 · 결과 리포트 — 유동화 가능성 74%, 시장 가격과 예상 대출 한도, 자산 정보를 담은 결과 리포트", "is-phone"], ["assets/projects/drrrk-report/magnific_KjJmvvWkqp.mp4", "모바일 인트로 영상 — 베트남 오토바이 중고거래 플랫폼 타겟, Magnific 노드 워크플로로 캐릭터·배경·영상을 생성"], ["assets/projects/drrrk-report/magnific-node.jpg", "Magnific 노드 워크플로 — 캐릭터와 스쿠터, 베트남 거리 배경을 노드로 연결해 이미지에서 영상으로 생성한 작업 과정"]]},
 {id:"design-system",name:"디자인 시스템",cat:"system",when:"컬러·타이포·컴포넌트",period:"2024.4",
  title:"기획부터 제작까지 직접 만든 디자인 시스템",role:"기획 · UXUI 디자인 · 참여 100%",meta:"디자인 시스템 · Design System",
  figma:"https://www.figma.com/design/WDo5DP0KwDFcSZs3MdcVl4/%EC%99%B8%EB%B6%99%EC%9A%A9_%EC%8A%A4%ED%83%80%EC%9D%BC-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1&t=YdZxS2rA4BF5fgfQ-1",
@@ -2268,22 +2276,6 @@ document.getElementById('copyMail').addEventListener('click',function(){
     try{
       fetch('https://countapi.mileshilliard.com/api/v1/hit/'+encodeURIComponent(key),{keepalive:true}).catch(function(){});
     }catch(err){}
-  });
-})();
-</script>
-<script src="hairline.js"></script>
-<script>
-/* 히어로 Hairline exploded 레이어 피규어 — 데스크톱에서만 마운트(모바일은 CSS로 숨김),
-   커서 반응은 은은하게(intensity 0.35), 유휴 시 가벼운 자동 움직임(play).
-   prefers-reduced-motion은 라이브러리가 내부에서 처리한다 */
-(function(){
-  var el=document.getElementById('heroFigure');
-  if(!el||!window.Hairline||!window.Hairline.exploded) return;
-  if(!window.matchMedia('(min-width:901px)').matches) return;
-  window.Hairline.exploded(el,{
-    intensity:0.35,
-    play:true,
-    label:'커서에 반응해 층이 벌어지는 레이어 일러스트'
   });
 })();
 </script>

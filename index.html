@@ -357,6 +357,8 @@ dialog#lightbox.is-fs .lb-btn .ic-compress{display:block}
 .chip{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);
   border-radius:999px;padding:11px 20px;font-size:14.5px;font-weight:700;background:var(--card);transition:.2s}
 .chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;
+  stroke-linecap:round;stroke-linejoin:round}
 .send-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--bg);
   border:1.5px solid var(--ink);
   font-size:14.5px;font-weight:700;padding:11px 20px;border-radius:999px;transition:.2s}
@@ -758,6 +760,7 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
       <div class="copy-row">
         <button class="chip" id="copyMail">이메일 복사</button>
         <a class="send-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfOqYYTMC-eTb0386g7jA_QXdsg-tCrrROw45dDkuawpDwAtA/viewform" target="_blank" rel="noopener">문의하기 <span class="arrow">↗</span></a>
+        <a class="chip" href="https://www.instagram.com/hilexc/" target="_blank" rel="noopener" aria-label="인스타그램 (새 탭에서 열기)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>인스타그램 <span class="arrow">↗</span></a>
         <a class="chip" href="#work">작업 다시 보기 ↑</a>
       </div>
     </div>

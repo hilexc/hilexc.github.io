@@ -441,8 +441,8 @@
       </section>
 
       <section class="card card-pad money-card" aria-label="이번 달 정산과 지출">
-        <h2>이번 달 정산</h2>
-        <p class="card-sub">지출은 반반 나눠서 가볍게</p>
+        <h2>이번 달 지출</h2>
+        <p class="card-sub">누가 얼마 썼는지</p>
         <div id="settleBody"></div>
         <div class="paid-bar">
           <div class="track"><div class="fill-h" id="barH"></div><div class="fill-w" id="barW"></div></div>
@@ -533,7 +533,7 @@
             <button type="button" data-payer="husband" class="active"><span class="dot blue"></span>남편</button>
             <button type="button" data-payer="wife"><span class="dot coral"></span>아내</button>
           </div>
-          <p class="split-note" id="splitNote">반반으로 나눠서 정산에 반영돼요.</p>
+          <p class="split-note" id="splitNote">쓴 사람 기준으로 기록돼요.</p>
         </div>
       </div>
 
@@ -922,25 +922,12 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     var note = document.getElementById("settledNote");
 
     if(!total){
-      body.innerHTML = '<div class="explain" style="margin-top:12px">이번 달 지출이 아직 없어요. 지출을 추가하면 자동으로 계산해요.</div>';
-      btn.hidden = true; note.hidden = true;
-    } else if(diff < 1){
-      body.innerHTML = '<div class="settle-line">딱 맞았어요. 주고받을 돈이 없어요.</div>' +
-        '<div class="explain">두 사람 다 ' + won(Math.round(total/2)) + '원씩 냈어요.</div>';
-      btn.hidden = true; note.hidden = true;
+      body.innerHTML = '<div class="explain" style="margin-top:12px">이번 달 지출이 아직 없어요.</div>';
     } else {
-      var from = h > w ? "wife" : "husband";
-      var to = h > w ? "husband" : "wife";
-      body.innerHTML =
-        '<div class="settle-line">' + WHO_LABEL[from] + ' → ' + WHO_LABEL[to] + '에게 ' +
-        '<span class="amt-big">' + won(Math.round(diff)) + '원</span> 보내면 끝</div>' +
-        '<div class="explain">이번 달 총 ' + won(total) + '원을 반반 나누면 1인 ' +
-        won(Math.round(total/2)) + '원씩이에요.</div>';
-      btn.hidden = false;
-      btn.textContent = settled ? "✓ 정산 완료됨 — 되돌리기" : "정산 완료로 표시";
-      btn.classList.toggle("done", settled);
-      note.hidden = !settled;
+      body.innerHTML = '<div class="settle-line">남편 <span class="amt-big">' + won(h) + '원</span> · 아내 <span class="amt-big">' + won(w) + '원</span></div>' +
+        '<div class="explain">이번 달 총 ' + won(total) + '원 썼어요.</div>';
     }
+    btn.hidden = true; note.hidden = true;
     document.getElementById("barH").style.width = total ? (h/total*100)+"%" : "50%";
     document.getElementById("barW").style.width = total ? (w/total*100)+"%" : "50%";
     document.getElementById("barHLabel").textContent = "남편 " + won(h) + "원";
@@ -1051,10 +1038,9 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     var note = document.getElementById("splitNote");
     if(amt>0){
       var other = payer==="husband" ? "아내" : "남편";
-      note.innerHTML = "반반 나누면 1인 <b>" + won(Math.round(amt/2)) + "원</b> · " +
-        other + "가 " + WHO_LABEL[payer] + "에게 <b>" + won(Math.round(amt/2)) + "원</b>을 보내야 해요.";
+      note.textContent = "쓴 사람 기준으로 기록돼요.";
     } else {
-      note.textContent = "반반으로 나눠서 정산에 반영돼요.";
+      note.textContent = "쓴 사람 기준으로 기록돼요.";
     }
   }
   document.getElementById("fAmount").addEventListener("input", updateSplitNote);
@@ -1073,7 +1059,7 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
       if(amount<=0){ toast("금액을 입력해 주세요."); document.getElementById("fAmount").focus(); return; }
       insertEntry({ kind:"expense", title:title, date:date, payer:payer, amount:amount,
         meta:{ category:document.getElementById("fCategory").value } },
-        "지출을 추가했어요. 정산이 다시 계산됐어요.");
+        "지출을 추가했어요.");
     } else {
       insertEntry({ kind:"event", title:title, date:date, who:who,
         meta:{ time:document.getElementById("fTime").value || "종일",

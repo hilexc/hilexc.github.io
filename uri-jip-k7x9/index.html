@@ -21,8 +21,7 @@
     --radius:16px;
     --shadow:0 12px 32px rgba(20,22,26,.10);
   }
-  @media (prefers-color-scheme: dark){
-    :root{
+  :root[data-theme="dark"]{
       --bg:#101114; --surface:#1a1b1f; --surface-2:#232429;
       --ink:#f2f3f5; --sub:#a7adb9; --faint:#6e7482;
       --line:#2a2b31; --line-strong:#3a3b43;
@@ -31,10 +30,9 @@
       --coral:#ff8a6b; --coral-soft:#3d211a;
       --red:#ff7a6e;
       --shadow:0 12px 32px rgba(0,0,0,.45);
-    }
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;overflow-x:hidden} body{overflow-x:hidden;max-width:100vw} img,input,select,button{max-width:100%} input[type="date"],input[type="time"]{min-width:0;width:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -323,6 +321,18 @@
     .layout{grid-template-columns:1fr}
   }
   @media (max-width:640px){
+    .wrap{padding:16px 12px 48px}
+    .month-nav{gap:6px;flex-wrap:nowrap}
+    .month-nav h1{font-size:26px;white-space:nowrap}
+    .nav-btn{width:38px;height:38px;flex:none}
+    .today-btn{height:38px;padding:0 12px;flex:none}
+    .add-btn{height:42px;padding:0 16px;font-size:14.5px}
+    .top{gap:10px}
+    .card{padding:14px}
+    .legend{gap:8px;font-size:11.5px}
+    .sheet{width:100%;max-width:100vw}
+    .field-row{grid-template-columns:1fr 1fr;gap:8px}
+
     .wrap{padding:20px 14px 56px}
     .summary{grid-template-columns:1fr 1fr}
     .summary .cell:nth-child(3){border-left:0}
@@ -356,6 +366,7 @@
     </div>
     <div class="top-actions">
       <span class="sample-chip" id="connChip">연결 확인 중…</span>
+      <button class="today-btn" id="themeBtn" aria-label="라이트 다크 모드">☀</button>
       <button class="add-btn" id="openAdd"><span class="plus">+</span> 추가하기</button>
     </div>
   </header>
@@ -1097,5 +1108,7 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
   }
 })();
 </script>
-</body>
+<script>
+(function(){var t=localStorage.getItem('uri-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');function set(x){document.documentElement.dataset.theme=x;localStorage.setItem('uri-theme',x);var b=document.getElementById('themeBtn');if(b)b.textContent=x==='dark'?'☀':'☾'}set(t);document.getElementById('themeBtn').onclick=function(){set(document.documentElement.dataset.theme==='dark'?'light':'dark')}})();
+</script></body>
 </html>

@@ -352,7 +352,7 @@
     .add-btn{height:46px;padding:0 18px}
   }
   @media (min-width:641px){ .day .dots{display:none} }
-</style>
+.sheet-handle{width:44px;height:5px;border-radius:999px;background:var(--line-strong);margin:0 auto 14px;touch-action:none;cursor:grab}.sheet{transition:transform .25s ease}</style>
 </head>
 <body>
 <main class="wrap">
@@ -440,7 +440,7 @@
         <div id="upList" style="margin-top:6px"></div>
       </section>
 
-      <section class="card card-pad money-card" aria-label="이번 달 정산과 지출">
+      <section class="card card-pad money-card" aria-label="이번 달 지출">
         <h2>이번 달 지출</h2>
         <p class="card-sub">누가 얼마 썼는지</p>
         <div id="settleBody"></div>
@@ -448,8 +448,6 @@
           <div class="track"><div class="fill-h" id="barH"></div><div class="fill-w" id="barW"></div></div>
           <div class="labels"><span id="barHLabel"></span><span id="barWLabel"></span></div>
         </div>
-        <button class="settle-btn" id="settleBtn">정산 완료로 표시</button>
-        <div class="settled-note" id="settledNote" hidden>정산이 끝났어요. 새 지출이 생기면 다시 계산해요.</div>
         <div class="cat-list" id="catList"></div>
       </section>
     </aside>
@@ -460,7 +458,7 @@
 
 <!-- add sheet -->
 <div class="backdrop" id="backdrop" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-  <div class="sheet">
+  <div class="sheet" id="sheet"><div class="sheet-handle" id="sheetHandle"></div>
     <div class="sheet-head">
       <h2 id="sheetTitle">추가하기</h2>
       <button class="close-btn" id="closeAdd" aria-label="닫기">✕</button>
@@ -839,7 +837,7 @@ deleteEntry(btn.getAttribute("data-del-todo"), "할 일을 삭제했어요.");
         html += '<div class="row"><div class="icon">' + (CATEGORY_ICON[e.category]||"기") + '</div><div class="main">' +
           '<div class="title">' + esc(e.title) +
           '<span class="who-tag '+e.payer+'">' + WHO_LABEL[e.payer] + ' 결제</span></div>' +
-          '<div class="meta">' + esc(e.category) + ' · 반반 나누면 1인 ' + won(Math.round(e.amount/2)) + '원</div></div>' +
+          '<div class="meta">' + esc(e.category) + '</div></div>' +
           '<div class="amount">' + won(e.amount) + '원</div>' +
           '<button type="button" class="del-btn" data-del-expense="'+e.id+'" aria-label="지출 삭제">✕</button></div>';
       });
@@ -918,8 +916,6 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     var w = total - h;
     var diff = Math.abs(h - w) / 2;
     var body = document.getElementById("settleBody");
-    var btn = document.getElementById("settleBtn");
-    var note = document.getElementById("settledNote");
 
     if(!total){
       body.innerHTML = '<div class="explain" style="margin-top:12px">이번 달 지출이 아직 없어요.</div>';
@@ -927,7 +923,6 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
       body.innerHTML = '<div class="settle-line">남편 <span class="amt-big">' + won(h) + '원</span> · 아내 <span class="amt-big">' + won(w) + '원</span></div>' +
         '<div class="explain">이번 달 총 ' + won(total) + '원 썼어요.</div>';
     }
-    btn.hidden = true; note.hidden = true;
     document.getElementById("barH").style.width = total ? (h/total*100)+"%" : "50%";
     document.getElementById("barW").style.width = total ? (w/total*100)+"%" : "50%";
     document.getElementById("barHLabel").textContent = "남편 " + won(h) + "원";
@@ -962,12 +957,6 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     viewYear = today.getFullYear(); viewMonth = today.getMonth();
     selected = toKey(today); render();
   });
-  document.getElementById("settleBtn").addEventListener("click", function(){
-    var key = monthPrefix();
-    if(settledMonths[key]) deleteEntry(settledMonths[key], "정산을 다시 열었어요.");
-    else insertEntry({ kind:"settled", title:key, date:key+"-01" }, "정산 완료로 표시했어요.");
-  });
-
   /* add sheet */
   var backdrop = document.getElementById("backdrop");
   var mode = "todo", payer = "husband", who = "together", todoWho = "together", important = false;
@@ -1096,5 +1085,11 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
 </script>
 <script>
 (function(){var t=localStorage.getItem('uri-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');function set(x){document.documentElement.dataset.theme=x;localStorage.setItem('uri-theme',x);var b=document.getElementById('themeBtn');if(b)b.textContent=x==='dark'?'☀':'☾'}set(t);document.getElementById('themeBtn').onclick=function(){set(document.documentElement.dataset.theme==='dark'?'light':'dark')}})();
+</script><script>
+(function(){var sh=document.getElementById('sheet'),h=document.getElementById('sheetHandle'),bd=document.getElementById('backdrop');if(!sh||!h)return;var y0=null,dy=0;
+h.addEventListener('pointerdown',function(e){y0=e.clientY;dy=0;sh.style.transition='none';h.setPointerCapture(e.pointerId)});
+h.addEventListener('pointermove',function(e){if(y0===null)return;dy=Math.max(0,e.clientY-y0);sh.style.transform='translateY('+dy+'px)'});
+function end(){if(y0===null)return;sh.style.transition='transform .25s ease';if(dy>90){sh.style.transform='translateY(110%)';setTimeout(function(){bd.classList.remove('open');bd.hidden=true;sh.style.transform=''},240)}else sh.style.transform='';y0=null}
+h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end)})();
 </script></body>
 </html>

@@ -266,7 +266,6 @@
   }
   .sheet-head{display:flex;align-items:center;justify-content:space-between}
   .sheet-head h2{font-size:20px;font-weight:800;margin:0;letter-spacing:-.02em}
-  .close-btn{width:40px;height:40px;border:0;border-radius:10px;background:var(--surface-2);font-size:16px;display:grid;place-items:center}
   .seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;background:var(--surface-2);border-radius:13px;padding:4px;margin-top:18px}
   .seg button{
     height:46px;border:0;border-radius:10px;background:transparent;
@@ -989,7 +988,6 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
 
   document.getElementById("openAdd").addEventListener("click", function(){ openSheet("todo", selected); });
   document.getElementById("quickAddTodo").addEventListener("click", function(){ openSheet("todo", toKey(today)); });
-  document.getElementById("closeAdd").addEventListener("click", closeSheet);
   backdrop.addEventListener("click", function(e){ if(e.target===backdrop) closeSheet(); });
   document.addEventListener("keydown", function(e){
     if(e.key==="Escape" && backdrop.classList.contains("open")) closeSheet();

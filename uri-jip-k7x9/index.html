@@ -32,7 +32,7 @@
       --shadow:0 12px 32px rgba(0,0,0,.45);
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;overflow-x:hidden} body{overflow-x:hidden;max-width:100vw} img,input,select,button{max-width:100%} input[type="date"],input[type="time"]{min-width:0;width:100%;max-width:100%;-webkit-appearance:none;appearance:none;display:block} .field{min-width:0} .sheet{overflow-x:hidden}
+  html{-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip} body{overflow-x:hidden;overflow-x:clip;max-width:100vw} img,input,select,button{max-width:100%} input[type="date"],input[type="time"]{min-width:0;width:100%;max-width:100%;-webkit-appearance:none;appearance:none;display:block} .field{min-width:0} .sheet{overflow-x:hidden}
   body{
     margin:0; background:var(--bg); color:var(--ink);
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -41,10 +41,10 @@
   }
   button{font:inherit; cursor:pointer; color:inherit}
   button,input,select{min-height:44px}
-  .wrap{max-width:1180px;margin:0 auto;padding:calc(54px + env(safe-area-inset-top,0px)) 20px 64px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
 
   /* ---------- header ---------- */
-  .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .top{position:sticky;top:0;z-index:40;background:var(--bg);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 -20px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 14px;border-bottom:1px solid var(--line)}
   .month-nav{display:flex;align-items:center;gap:10px}
   .month-nav h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.1}
   .month-nav h1 .year{color:var(--faint);font-weight:700}
@@ -320,7 +320,7 @@
     .layout{grid-template-columns:1fr}
   }
   @media (max-width:640px){
-    .wrap{padding:calc(54px + env(safe-area-inset-top,0px)) 12px 48px}
+    .wrap{padding:0 14px 56px}.top{margin:0 -14px;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 12px}
     .month-nav{gap:6px;flex-wrap:nowrap}
     .month-nav h1{font-size:26px;white-space:nowrap}
     .nav-btn{width:38px;height:38px;flex:none}
@@ -332,7 +332,6 @@
     .sheet{width:100%;max-width:100vw}
     .field-row{grid-template-columns:1fr 1fr;gap:8px}
 
-    .wrap{padding:20px 14px 56px}
     .summary{grid-template-columns:1fr 1fr}
     .summary .cell:nth-child(3){border-left:0}
     .summary .cell:nth-child(n+3){border-top:1px solid var(--line)}
@@ -351,7 +350,7 @@
     .add-btn{height:46px;padding:0 18px}
   }
   @media (min-width:641px){ .day .dots{display:none} }
-.place-link{color:var(--blue);text-decoration:underline;text-underline-offset:2px;font-weight:600;word-break:break-all}.event-row,.up-row[data-edit-event]{cursor:pointer}.sheet-handle{width:44px;height:5px;border-radius:999px;background:var(--line-strong);margin:0 auto 14px;touch-action:none;cursor:grab;position:sticky;top:0;z-index:5}.sheet{transition:transform .25s ease}.submit-btn{position:sticky;bottom:0;z-index:5}</style>
+.naver-search{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--blue);font-weight:700;font-size:14px;text-decoration:none;width:100%}.naver-search:active{filter:brightness(.97)}.place-link{color:var(--blue);text-decoration:underline;text-underline-offset:2px;font-weight:600;word-break:break-all}.event-row,.up-row[data-edit-event]{cursor:pointer}.sheet-handle{width:44px;height:5px;border-radius:999px;background:var(--line-strong);margin:0 auto 14px;touch-action:none;cursor:grab;position:sticky;top:0;z-index:5}.sheet{transition:transform .25s ease}.submit-btn{position:sticky;bottom:0;z-index:5}</style>
 </head>
 <body>
 <main class="wrap">
@@ -505,6 +504,7 @@
         <div class="field">
           <label for="fPlace">장소·주소 (선택)</label>
           <input id="fPlace" type="text" placeholder="예: 학암동 마음과마음, 서울 강남구 테헤란로 123" autocomplete="off" />
+          <a id="naverPlaceSearch" class="naver-search" href="https://map.naver.com/p/search/" target="_blank" rel="noopener noreferrer">네이버 지도에서 검색 ↗</a>
         </div>
       </div>
 
@@ -1000,6 +1000,12 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     document.getElementById("fTitle").placeholder = MODE_COPY[m].placeholder;
     refreshSheetCopy();
   }
+  function updateNaverSearch(){
+    var v = document.getElementById("fPlace").value.trim();
+    document.getElementById("naverPlaceSearch").href =
+      "https://map.naver.com/p/search/" + (v ? encodeURIComponent(v) : "");
+  }
+  document.getElementById("fPlace").addEventListener("input", updateNaverSearch);
   function resetSheetFields(){
     document.getElementById("addForm").reset();
     document.getElementById("fTime").value = "19:00";
@@ -1014,6 +1020,7 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     impToggle.setAttribute("aria-pressed", "false");
     impToggle.textContent = "중요 표시";
     updateSplitNote();
+    updateNaverSearch();
   }
   function openSheet(m, dateKey){
     editingEventId = null;
@@ -1035,6 +1042,7 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     document.getElementById("fDate").value = e.date;
     document.getElementById("fTime").value = (e.time && e.time!=="종일") ? e.time : "";
     document.getElementById("fPlace").value = e.place || "";
+    updateNaverSearch();
     who = e.who || "together";
     document.querySelectorAll("#whoChoice button").forEach(function(b){
       b.classList.toggle("active", b.getAttribute("data-who")===who);

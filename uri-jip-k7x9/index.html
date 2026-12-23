@@ -351,7 +351,7 @@
     .add-btn{height:46px;padding:0 18px}
   }
   @media (min-width:641px){ .day .dots{display:none} }
-.sheet-handle{width:44px;height:5px;border-radius:999px;background:var(--line-strong);margin:0 auto 14px;touch-action:none;cursor:grab;position:sticky;top:0;z-index:5}.sheet{transition:transform .25s ease}.submit-btn{position:sticky;bottom:0;z-index:5}</style>
+.place-link{color:var(--blue);text-decoration:underline;text-underline-offset:2px;font-weight:600;word-break:break-all}.event-row,.up-row[data-edit-event]{cursor:pointer}.sheet-handle{width:44px;height:5px;border-radius:999px;background:var(--line-strong);margin:0 auto 14px;touch-action:none;cursor:grab;position:sticky;top:0;z-index:5}.sheet{transition:transform .25s ease}.submit-btn{position:sticky;bottom:0;z-index:5}</style>
 </head>
 <body>
 <main class="wrap">
@@ -498,15 +498,13 @@
             <button type="button" data-who="wife">아내</button>
           </div>
         </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="fTime">시간</label>
-            <input id="fTime" type="time" value="19:00" />
-          </div>
-          <div class="field">
-            <label for="fPlace">장소 (선택)</label>
-            <input id="fPlace" type="text" placeholder="예: 집, 강남" autocomplete="off" />
-          </div>
+        <div class="field">
+          <label for="fTime">시간</label>
+          <input id="fTime" type="time" value="19:00" />
+        </div>
+        <div class="field">
+          <label for="fPlace">장소·주소 (선택)</label>
+          <input id="fPlace" type="text" placeholder="예: 학암동 마음과마음, 서울 강남구 테헤란로 123" autocomplete="off" />
         </div>
       </div>
 
@@ -612,6 +610,12 @@
       toast(okMsg); loadData();
     });
   }
+  function updateEntry(id, row, okMsg){
+    sb.from("entries").update(row).eq("id", id).then(function(res){
+      if(res.error){ toast("저장 실패: "+res.error.message); return; }
+      toast(okMsg); loadData();
+    });
+  }
   function deleteEntry(id, okMsg){
     sb.from("entries").delete().eq("id", id).then(function(res){
       if(res.error){ toast("삭제 실패: "+res.error.message); return; }
@@ -639,6 +643,12 @@
     return String(s).replace(/[&<>"']/g, function(c){
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
+  }
+  function placeLinkHtml(e){
+    if(!e.place) return "";
+    return ' · <a class="place-link" href="https://map.naver.com/p/search/' +
+      encodeURIComponent(e.place) + '" target="_blank" rel="noopener noreferrer" data-place-link>' +
+      esc(e.place) + '</a>';
   }
   function monthPrefix(){ return viewYear+"-"+pad(viewMonth+1); }
   function monthTodos(){ var p=monthPrefix(); return todos.filter(function(t){ return t.date.indexOf(p)===0; }); }
@@ -822,10 +832,10 @@ deleteEntry(btn.getAttribute("data-del-todo"), "할 일을 삭제했어요.");
     if(dayEvents.length){
       html += '<div class="group-label">일정</div>';
       dayEvents.forEach(function(e){
-        html += '<div class="row"><div class="icon cal-icon">일정</div><div class="main">' +
+        html += '<div class="row event-row" data-edit-event="'+e.id+'" role="button" tabindex="0" aria-label="일정 수정"><div class="icon cal-icon">일정</div><div class="main">' +
           '<div class="title">' + esc(e.title) +
           '<span class="who-tag '+e.who+'">' + WHO_LABEL[e.who] + '</span></div>' +
-          '<div class="meta">' + esc(e.time) + (e.place ? " · " + esc(e.place) : "") + '</div></div>' +
+          '<div class="meta">' + esc(e.time) + placeLinkHtml(e) + '</div></div>' +
           '<button type="button" class="del-btn" data-del-event="'+e.id+'" aria-label="일정 삭제">✕</button></div>';
       });
     }
@@ -843,10 +853,12 @@ deleteEntry(btn.getAttribute("data-del-todo"), "할 일을 삭제했어요.");
     rows.innerHTML = html;
     bindTodoRows(rows);
     rows.querySelectorAll("[data-del-event]").forEach(function(btn){
-      btn.addEventListener("click", function(){
+      btn.addEventListener("click", function(ev){
+        ev.stopPropagation();
 deleteEntry(btn.getAttribute("data-del-event"), "일정을 삭제했어요.");
       });
     });
+    bindEventRows(rows);
     rows.querySelectorAll("[data-del-expense]").forEach(function(btn){
       btn.addEventListener("click", function(){
 deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
@@ -897,13 +909,14 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
       var d = parseKey(e.date);
       var diffDays = Math.round((d - today) / 86400000);
       var dday = diffDays===0 ? "오늘" : (diffDays===1 ? "내일" : "D-" + diffDays);
-      return '<div class="up-row"><div class="up-date"><div class="d">' + d.getDate() + '</div>' +
+      return '<div class="up-row" data-edit-event="'+e.id+'" role="button" tabindex="0" aria-label="일정 수정"><div class="up-date"><div class="d">' + d.getDate() + '</div>' +
         '<div class="w">' + (d.getMonth()+1) + "월 " + DOW[d.getDay()] + '</div></div>' +
         '<div class="main"><div class="title">' + esc(e.title) +
         '<span class="who-tag '+e.who+'">' + WHO_LABEL[e.who] + '</span></div>' +
-        '<div class="meta">' + esc(e.time) + (e.place ? " · " + esc(e.place) : "") + '</div></div>' +
+        '<div class="meta">' + esc(e.time) + placeLinkHtml(e) + '</div></div>' +
         '<span class="dday' + (diffDays===0 ? " today-dday" : "") + '">' + dday + '</span></div>';
     }).join("");
+    bindEventRows(el);
   }
 
   function renderSettle(){
@@ -958,6 +971,7 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
   /* add sheet */
   var backdrop = document.getElementById("backdrop");
   var mode = "todo", payer = "husband", who = "together", todoWho = "together", important = false;
+  var editingEventId = null;
 
   var MODE_COPY = {
     todo:    { label:"무엇을 해야 하나요?", placeholder:"예: 분리수거, 장보기, 예약 전화하기", submit:"할 일 추가" },
@@ -965,7 +979,14 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     expense: { label:"무엇에 썼나요?",     placeholder:"예: 장보기, 외식, 관리비",             submit:"지출 추가" }
   };
 
+  function refreshSheetCopy(){
+    document.getElementById("sheetTitle").textContent = editingEventId ? "일정 수정하기" : "추가하기";
+    document.getElementById("submitBtn").textContent =
+      editingEventId ? "일정 수정" : MODE_COPY[mode].submit;
+  }
+  function clearEdit(){ editingEventId = null; refreshSheetCopy(); }
   function setMode(m){
+    if(editingEventId && m!=="event") editingEventId = null;
     mode = m;
     [["tabTodo","todo"],["tabEvent","event"],["tabExpense","expense"]].forEach(function(pair){
       var btn = document.getElementById(pair[0]);
@@ -977,15 +998,63 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     document.getElementById("expenseFields").hidden = m!=="expense";
     document.getElementById("titleLabel").textContent = MODE_COPY[m].label;
     document.getElementById("fTitle").placeholder = MODE_COPY[m].placeholder;
-    document.getElementById("submitBtn").textContent = MODE_COPY[m].submit;
+    refreshSheetCopy();
+  }
+  function resetSheetFields(){
+    document.getElementById("addForm").reset();
+    document.getElementById("fTime").value = "19:00";
+    who = "together"; todoWho = "together"; payer = "husband";
+    [["whoChoice","data-who","together"],["todoWhoChoice","data-who","together"],["payerChoice","data-payer","husband"]].forEach(function(cfg){
+      document.querySelectorAll("#"+cfg[0]+" button").forEach(function(b){
+        b.classList.toggle("active", b.getAttribute(cfg[1])===cfg[2]);
+      });
+    });
+    important = false;
+    impToggle.classList.remove("active");
+    impToggle.setAttribute("aria-pressed", "false");
+    impToggle.textContent = "중요 표시";
+    updateSplitNote();
   }
   function openSheet(m, dateKey){
-    if(m) setMode(m);
+    editingEventId = null;
+    resetSheetFields();
+    if(m) setMode(m); else refreshSheetCopy();
     document.getElementById("fDate").value = dateKey || selected;
+    backdrop.hidden = false;
     backdrop.classList.add("open");
     setTimeout(function(){ document.getElementById("fTitle").focus(); }, 60);
   }
-  function closeSheet(){ backdrop.classList.remove("open"); }
+  function openEditEvent(id){
+    var e = events.filter(function(x){ return String(x.id)===String(id); })[0];
+    if(!e) return;
+    resetSheetFields();
+    setMode("event");
+    editingEventId = e.id;
+    refreshSheetCopy();
+    document.getElementById("fTitle").value = e.title;
+    document.getElementById("fDate").value = e.date;
+    document.getElementById("fTime").value = (e.time && e.time!=="종일") ? e.time : "";
+    document.getElementById("fPlace").value = e.place || "";
+    who = e.who || "together";
+    document.querySelectorAll("#whoChoice button").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-who")===who);
+    });
+    backdrop.hidden = false;
+    backdrop.classList.add("open");
+    setTimeout(function(){ document.getElementById("fTitle").focus(); }, 60);
+  }
+  function bindEventRows(container){
+    container.querySelectorAll("[data-place-link]").forEach(function(a){
+      a.addEventListener("click", function(ev){ ev.stopPropagation(); });
+    });
+    container.querySelectorAll("[data-edit-event]").forEach(function(row){
+      row.addEventListener("click", function(){ openEditEvent(row.getAttribute("data-edit-event")); });
+      row.addEventListener("keydown", function(ev){
+        if(ev.key==="Enter" || ev.key===" "){ ev.preventDefault(); openEditEvent(row.getAttribute("data-edit-event")); }
+      });
+    });
+  }
+  function closeSheet(){ backdrop.classList.remove("open"); clearEdit(); }
 
   document.getElementById("openAdd").addEventListener("click", function(){ openSheet("todo", selected); });
   document.getElementById("quickAddTodo").addEventListener("click", function(){ openSheet("todo", toKey(today)); });
@@ -1047,10 +1116,11 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
         meta:{ category:document.getElementById("fCategory").value } },
         "지출을 추가했어요.");
     } else {
-      insertEntry({ kind:"event", title:title, date:date, who:who,
+      var eventRow = { kind:"event", title:title, date:date, who:who,
         meta:{ time:document.getElementById("fTime").value || "종일",
-               place:document.getElementById("fPlace").value.trim() } },
-        "일정을 추가했어요.");
+               place:document.getElementById("fPlace").value.trim() } };
+      if(editingEventId) updateEntry(editingEventId, eventRow, "일정을 수정했어요.");
+      else insertEntry(eventRow, "일정을 추가했어요.");
     }
     var d = parseKey(date);
     viewYear = d.getFullYear(); viewMonth = d.getMonth(); selected = date;

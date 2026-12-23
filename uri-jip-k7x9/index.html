@@ -366,7 +366,7 @@
     .add-btn{height:46px;padding:0 18px}
   }
   @media (min-width:641px){ .day .dots{display:none} }
-.place-link{color:var(--blue);text-decoration:underline;text-underline-offset:2px;font-weight:600;word-break:break-all}.event-row,.up-row[data-edit-event]{cursor:pointer}.sheet{padding-top:8px}.sheet-handle{width:100%;height:36px;margin:0 0 2px;touch-action:none;cursor:grab;position:sticky;top:0;z-index:6;background:var(--surface);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.sheet-handle::before{content:"";display:block;width:44px;height:5px;border-radius:999px;background:var(--line-strong);margin:11px auto 0}.sheet-head{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;padding:4px 0 2px}.sheet{transition:transform .25s ease}.submit-btn{position:sticky;bottom:0;z-index:5}
+.place-link{color:var(--blue);text-decoration:underline;text-underline-offset:2px;font-weight:600;word-break:break-all;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}.event-row,.up-row[data-edit-event]{cursor:pointer}.sheet{padding-top:8px}.sheet-handle{width:100%;height:36px;margin:0 0 2px;touch-action:none;cursor:grab;position:sticky;top:0;z-index:6;background:var(--surface);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.sheet-handle::before{content:"";display:block;width:44px;height:5px;border-radius:999px;background:var(--line-strong);margin:11px auto 0}.sheet-head{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;padding:4px 0 2px}.sheet{transition:transform .25s ease}.submit-btn{position:sticky;bottom:0;z-index:5}
   html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
   body{touch-action:pan-y;position:relative}
   .wrap{width:100%;max-width:min(1180px,100%)}
@@ -690,9 +690,8 @@
   function placeLinkHtml(e){
     var parts = [];
     if(e.place) parts.push(esc(e.place));
-    if(e.address) parts.push('<a class="place-link" href="https://map.naver.com/p/search/' +
-      encodeURIComponent(e.address) + '" target="_blank" rel="noopener noreferrer" data-place-link>' +
-      esc(e.address) + '</a>');
+    if(e.address) parts.push('<button type="button" class="place-link" data-copy-address="' +
+      esc(e.address) + '" aria-label="주소 복사">' + esc(e.address) + '</button>');
     if(!parts.length) return "";
     return ' · ' + parts.join(' · ');
   }
@@ -714,6 +713,23 @@
     t.textContent = msg; t.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+  function copyAddress(addr){
+    if(!addr) return;
+    function done(){ toast("주소가 복사됐어요"); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = addr;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ toast("복사에 실패했어요"); }
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(addr).then(done, fallback);
+    }else fallback();
   }
 
   /* ---------- render ---------- */
@@ -1157,8 +1173,11 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     setTimeout(function(){ if(window.matchMedia && matchMedia("(pointer:fine)").matches) document.getElementById("fTitle").focus(); }, 60);
   }
   function bindEventRows(container){
-    container.querySelectorAll("[data-place-link]").forEach(function(a){
-      a.addEventListener("click", function(ev){ ev.stopPropagation(); });
+    container.querySelectorAll("[data-copy-address]").forEach(function(btn){
+      btn.addEventListener("click", function(ev){
+        ev.stopPropagation();
+        copyAddress(btn.getAttribute("data-copy-address") || "");
+      });
     });
     container.querySelectorAll("[data-edit-event]").forEach(function(row){
       row.addEventListener("click", function(){ openEditEvent(row.getAttribute("data-edit-event")); });

@@ -502,8 +502,12 @@
           <input id="fTime" type="time" value="19:00" />
         </div>
         <div class="field">
-          <label for="fPlace">장소·주소 (선택)</label>
-          <input id="fPlace" type="text" placeholder="예: 학암동 마음과마음, 서울 강남구 테헤란로 123" autocomplete="off" />
+          <label for="fPlace">장소 (선택)</label>
+          <input id="fPlace" type="text" placeholder="예: 키즈카페 감일, 학암동 마음과마음" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="fAddress">주소 (선택)</label>
+          <input id="fAddress" type="text" placeholder="예: 서울 강남구 테헤란로 123" autocomplete="off" />
           <a id="naverPlaceSearch" class="naver-search" href="https://map.naver.com/p/search/" target="_blank" rel="noopener noreferrer">네이버 지도에서 검색 ↗</a>
         </div>
       </div>
@@ -569,7 +573,7 @@
     if(r.kind==="todo") return { id:r.id, date:r.date, title:r.title,
       who:r.who||"together", done:!!r.done, important:!!m.important };
     if(r.kind==="event") return { id:r.id, date:r.date, title:r.title,
-      who:r.who||"together", time:m.time||"종일", place:m.place||"" };
+      who:r.who||"together", time:m.time||"종일", place:m.place||"", address:m.address||"" };
     return { id:r.id, date:r.date, title:r.title, amount:r.amount||0,
       payer:r.payer||"husband", category:m.category||"기타" };
   }
@@ -645,10 +649,13 @@
     });
   }
   function placeLinkHtml(e){
-    if(!e.place) return "";
-    return ' · <a class="place-link" href="https://map.naver.com/p/search/' +
-      encodeURIComponent(e.place) + '" target="_blank" rel="noopener noreferrer" data-place-link>' +
-      esc(e.place) + '</a>';
+    var q = e.address || e.place;
+    if(!q) return "";
+    var link = '<a class="place-link" href="https://map.naver.com/p/search/' +
+      encodeURIComponent(q) + '" target="_blank" rel="noopener noreferrer" data-place-link>' +
+      esc(q) + '</a>';
+    if(e.place && e.address) return ' · ' + esc(e.place) + ' · ' + link;
+    return ' · ' + link;
   }
   function monthPrefix(){ return viewYear+"-"+pad(viewMonth+1); }
   function monthTodos(){ var p=monthPrefix(); return todos.filter(function(t){ return t.date.indexOf(p)===0; }); }
@@ -1001,11 +1008,13 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     refreshSheetCopy();
   }
   function updateNaverSearch(){
-    var v = document.getElementById("fPlace").value.trim();
+    var v = document.getElementById("fAddress").value.trim() ||
+            document.getElementById("fPlace").value.trim();
     document.getElementById("naverPlaceSearch").href =
       "https://map.naver.com/p/search/" + (v ? encodeURIComponent(v) : "");
   }
   document.getElementById("fPlace").addEventListener("input", updateNaverSearch);
+  document.getElementById("fAddress").addEventListener("input", updateNaverSearch);
   function resetSheetFields(){
     document.getElementById("addForm").reset();
     document.getElementById("fTime").value = "19:00";
@@ -1042,6 +1051,7 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     document.getElementById("fDate").value = e.date;
     document.getElementById("fTime").value = (e.time && e.time!=="종일") ? e.time : "";
     document.getElementById("fPlace").value = e.place || "";
+    document.getElementById("fAddress").value = e.address || "";
     updateNaverSearch();
     who = e.who || "together";
     document.querySelectorAll("#whoChoice button").forEach(function(b){
@@ -1126,7 +1136,8 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     } else {
       var eventRow = { kind:"event", title:title, date:date, who:who,
         meta:{ time:document.getElementById("fTime").value || "종일",
-               place:document.getElementById("fPlace").value.trim() } };
+               place:document.getElementById("fPlace").value.trim(),
+               address:document.getElementById("fAddress").value.trim() } };
       if(editingEventId) updateEntry(editingEventId, eventRow, "일정을 수정했어요.");
       else insertEntry(eventRow, "일정을 추가했어요.");
     }

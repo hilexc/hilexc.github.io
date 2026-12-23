@@ -350,7 +350,21 @@
     .add-btn{height:46px;padding:0 18px}
   }
   @media (min-width:641px){ .day .dots{display:none} }
-.naver-search{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:8px;border:1px solid var(--line-strong);border-radius:12px;background:var(--surface);color:var(--blue);font-weight:700;font-size:14px;text-decoration:none;width:100%}.naver-search:active{filter:brightness(.97)}.place-link{color:var(--blue);text-decoration:underline;text-underline-offset:2px;font-weight:600;word-break:break-all}.event-row,.up-row[data-edit-event]{cursor:pointer}.sheet{padding-top:8px}.sheet-handle{width:100%;height:36px;margin:0 0 2px;touch-action:none;cursor:grab;position:sticky;top:0;z-index:6;background:var(--surface);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.sheet-handle::before{content:"";display:block;width:44px;height:5px;border-radius:999px;background:var(--line-strong);margin:11px auto 0}.sheet-head{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;padding:4px 0 2px}.sheet{transition:transform .25s ease}.submit-btn{position:sticky;bottom:0;z-index:5}</style>
+.place-link{color:var(--blue);text-decoration:underline;text-underline-offset:2px;font-weight:600;word-break:break-all}.event-row,.up-row[data-edit-event]{cursor:pointer}.sheet{padding-top:8px}.sheet-handle{width:100%;height:36px;margin:0 0 2px;touch-action:none;cursor:grab;position:sticky;top:0;z-index:6;background:var(--surface);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}.sheet-handle::before{content:"";display:block;width:44px;height:5px;border-radius:999px;background:var(--line-strong);margin:11px auto 0}.sheet-head{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;padding:4px 0 2px}.sheet{transition:transform .25s ease}.submit-btn{position:sticky;bottom:0;z-index:5}
+  html,body{width:100%;max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+  body{touch-action:pan-y;position:relative}
+  .wrap{width:100%;max-width:min(1180px,100%)}
+  .summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .summary .cell{min-width:0}
+  .grid,.dow{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .field-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .seg,.choice{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .choice.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .top,.month-nav,.top-actions{max-width:100%}
+  .month-nav,.top-actions{min-width:0}
+  .row .meta,.up-row .meta{overflow-wrap:anywhere}
+  @media (max-width:640px){.summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -508,7 +522,6 @@
         <div class="field">
           <label for="fAddress">주소 (선택)</label>
           <input id="fAddress" type="text" placeholder="예: 서울 강남구 테헤란로 123" autocomplete="off" />
-          <a id="naverPlaceSearch" class="naver-search" href="https://map.naver.com/p/search/" target="_blank" rel="noopener noreferrer">네이버 지도에서 검색 ↗</a>
         </div>
       </div>
 
@@ -1007,14 +1020,6 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     document.getElementById("fTitle").placeholder = MODE_COPY[m].placeholder;
     refreshSheetCopy();
   }
-  function updateNaverSearch(){
-    var v = document.getElementById("fAddress").value.trim() ||
-            document.getElementById("fPlace").value.trim();
-    document.getElementById("naverPlaceSearch").href =
-      "https://map.naver.com/p/search/" + (v ? encodeURIComponent(v) : "");
-  }
-  document.getElementById("fPlace").addEventListener("input", updateNaverSearch);
-  document.getElementById("fAddress").addEventListener("input", updateNaverSearch);
   function resetSheetFields(){
     document.getElementById("addForm").reset();
     document.getElementById("fTime").value = "19:00";
@@ -1029,7 +1034,6 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     impToggle.setAttribute("aria-pressed", "false");
     impToggle.textContent = "중요 표시";
     updateSplitNote();
-    updateNaverSearch();
   }
   function openSheet(m, dateKey){
     editingEventId = null;
@@ -1053,7 +1057,6 @@ deleteEntry(btn.getAttribute("data-del-expense"), "지출을 삭제했어요.");
     document.getElementById("fTime").value = (e.time && e.time!=="종일") ? e.time : "";
     document.getElementById("fPlace").value = e.place || "";
     document.getElementById("fAddress").value = e.address || "";
-    updateNaverSearch();
     who = e.who || "together";
     document.querySelectorAll("#whoChoice button").forEach(function(b){
       b.classList.toggle("active", b.getAttribute("data-who")===who);

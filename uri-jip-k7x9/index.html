@@ -44,7 +44,7 @@
   .wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
 
   /* ---------- header ---------- */
-  .top{position:sticky;top:0;z-index:40;background:var(--bg);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 -20px;padding:calc(20px + env(safe-area-inset-top,0px)) 20px 14px;border-bottom:1px solid var(--line)}
+  .top{position:sticky;top:0;z-index:40;background:var(--bg);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0;padding:calc(20px + env(safe-area-inset-top,0px)) 0 14px;border-bottom:1px solid var(--line)}
   .month-nav{display:flex;align-items:center;gap:10px}
   .month-nav h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.1}
   .month-nav h1 .year{color:var(--faint);font-weight:700}
@@ -66,7 +66,7 @@
   .add-btn{
     height:48px;padding:0 22px;border:0;border-radius:14px;
     background:var(--green);color:#14161a;font-weight:800;font-size:15.5px;
-    display:inline-flex;align-items:center;gap:7px;
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:none;
   }
   .add-btn:hover{filter:brightness(.96)}
   .add-btn .plus{font-size:20px;font-weight:700;line-height:1}
@@ -100,7 +100,6 @@
   .legend span{display:inline-flex;align-items:center;gap:6px}
   .legend .pill-sample{width:14px;height:8px;border-radius:3px;background:var(--blue-soft);border:1px solid var(--blue)}
   .legend .pill-sample.todo{background:var(--green-soft);border-color:var(--green-deep)}
-  .legend .amt-sample{color:var(--faint);font-weight:800;font-variant-numeric:tabular-nums}
   .dow{display:grid;grid-template-columns:repeat(7,1fr);padding:10px 14px 0}
   .dow span{text-align:center;font-size:12.5px;font-weight:700;color:var(--faint);padding:6px 0}
   .dow span:first-child{color:var(--red)} .dow span:last-child{color:var(--blue)}
@@ -320,7 +319,7 @@
     .layout{grid-template-columns:1fr}
   }
   @media (max-width:640px){
-    .wrap{padding:0 14px 56px}.top{margin:0 -14px;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 12px}
+    .wrap{padding:0 14px 56px}.top{margin:0;padding:calc(14px + env(safe-area-inset-top,0px)) 0 12px}
     .month-nav{gap:6px;flex-wrap:nowrap}
     .month-nav h1{font-size:26px;white-space:nowrap}
     .nav-btn{width:38px;height:38px;flex:none}
@@ -415,7 +414,6 @@
           <div class="legend">
             <span><span class="pill-sample todo"></span>할 일</span>
             <span><span class="pill-sample"></span>일정</span>
-            <span><span class="amt-sample">8.6만</span>그날 지출</span>
           </div>
         </div>
         <div class="dow" aria-hidden="true">

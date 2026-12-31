@@ -48,6 +48,9 @@ create table if not exists public.hr_collection_jobs (
   message text not null default '', posts_found int not null default 0, cards_added int not null default 0,
   requested_from text not null default 'web', started_at timestamptz not null default now(),
   updated_at timestamptz not null default now(), finished_at timestamptz);
+create table if not exists public.hr_routes (
+  id text primary key, name text not null default '', start text not null default '',
+  pins jsonb not null default '[]', updated_at timestamptz not null default now());
 create table if not exists public.hr_admin_settings (
   id int primary key, password_hash text not null, failed_attempts int not null default 0,
   locked_until timestamptz, updated_at timestamptz not null default now());
@@ -81,11 +84,11 @@ grant execute on function public.hr_admin_login(text), public.hr_admin_change_pa
 do $$ declare t text;
 begin
   foreach t in array array['hr_influencers','hr_candidates','hr_cards','hr_popup_meta','hr_kids_meta',
-    'hr_profile','hr_card_state','hr_region_favorites','hr_collection_jobs','hr_admin_settings'] loop
+    'hr_profile','hr_card_state','hr_region_favorites','hr_collection_jobs','hr_routes','hr_admin_settings'] loop
     execute format('alter table public.%I enable row level security',t);
   end loop;
   foreach t in array array['hr_influencers','hr_candidates','hr_cards','hr_popup_meta','hr_kids_meta',
-    'hr_profile','hr_card_state','hr_region_favorites','hr_collection_jobs'] loop
+    'hr_profile','hr_card_state','hr_region_favorites','hr_collection_jobs','hr_routes'] loop
     execute format('grant select,insert,update,delete on public.%I to anon,authenticated',t);
     execute format('drop policy if exists %I on public.%I',t||'_all',t);
     execute format('create policy %I on public.%I for all to anon,authenticated using(true) with check(true)',t||'_all',t);
@@ -98,7 +101,7 @@ grant usage,select on all sequences in schema public to anon,authenticated,servi
 -- 실시간 동기화 (이미 들어 있으면 무시)
 do $$ declare t text;
 begin
-  foreach t in array array['hr_influencers','hr_cards','hr_profile','hr_card_state','hr_region_favorites','hr_collection_jobs'] loop
+  foreach t in array array['hr_influencers','hr_cards','hr_profile','hr_card_state','hr_region_favorites','hr_collection_jobs','hr_routes'] loop
     begin execute format('alter publication supabase_realtime add table public.%I',t);
     exception when duplicate_object then null; end;
   end loop;

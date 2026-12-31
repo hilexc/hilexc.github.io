@@ -7,6 +7,16 @@
 <script>
 /* 기본 화면 모드는 라이트 — 첫 페인트 전에 적용해 깜빡임 없이 시작 */
 document.documentElement.setAttribute('data-theme','light');
+/* 이미지 로딩이 한 번 실패하면(일시적 네트워크·캐시 문제) 한 번만 다시 시도해
+   썸네일·갤러리 이미지가 빈 칸으로 남지 않게 한다 */
+document.addEventListener('error',function(e){
+  var t=e.target;
+  if(!t||t.tagName!=='IMG'||t.dataset.imgRetry) return;
+  t.dataset.imgRetry='1';
+  var src=t.getAttribute('src');
+  if(!src||src.indexOf('data:')===0) return;
+  setTimeout(function(){ t.removeAttribute('src'); t.setAttribute('src',src); },600);
+},true);
 </script>
 <title>김철 KIM CHUL — UX/UI 디자이너</title>
 <meta name="description" content="10년째 사용자의 '왜 안 되지?'를 '오, 편하네!'로 바꾸는 UX/UI 디자이너 김철의 포트폴리오. 프로젝트 23개, 참여 100% 17개.">
@@ -78,7 +88,9 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:var(--nav);
   background-size:100% 72%;background-position:0 62%}
 .eyebrow{font-size:15px;font-weight:700;color:var(--sub);margin:0 0 18px}
 h2.big{font-size:clamp(34px,4.8vw,60px);line-height:1.16;letter-spacing:-.035em;font-weight:800;margin:0}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+/* 섹션은 처음부터 보이게 둔다 — 스크롤 등장 애니메이션으로 숨겨 두면
+   대표작·전체 작업 썸네일이 빈 화면으로 보이는 경우가 있어 제거했다 */
+.reveal{opacity:1;transform:none}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
@@ -900,8 +912,8 @@ dialog#case::backdrop{background:rgba(10,10,14,.55);backdrop-filter:blur(4px)}
 </script>
 <script>
 var PROJECTS=[
-{id:"uri-jip-calendar",name:"우리집 캘린더",cat:"service aigen",when:"부부 공유 할 일·일정 캘린더",period:"2026.12",badge:"Muse",
- thumb:"assets/projects/uri-jip-calendar/thumb.png",
+{id:"uri-jip-calendar",thumb:"assets/thumbs/uri-jip-calendar.webp",name:"우리집 캘린더",cat:"service aigen",when:"부부 공유 할 일·일정 캘린더",period:"2026.12",badge:"Muse",
+
  title:"아내와 함께 쓰는 할 일 중심 공유 캘린더",role:"기획 · UXUI 디자인 · 개발 · 참여 100%",meta:"우리집 캘린더 · 개인 프로젝트",
  card:"일정보다 할 일이 먼저 보이는, 부부 둘만 쓰는 공유 캘린더입니다.",
  desc:"아내와 함께 쓰려고 직접 기획·디자인·개발한 공유 캘린더입니다. 일정이 중심인 기존 캘린더와 달리 할 일을 앞에 두고 일정·생일이 뒤를 받치는 구조로 잡았고, 한쪽에서 추가·완료·삭제하면 상대 화면에 실시간으로 반영됩니다. 남편/아내 분리 로그인과 Face ID, 상대에게만 가는 푸시 알림까지 실제 생활에서 매일 쓰는 기준으로 다듬었습니다.",
@@ -911,7 +923,7 @@ var PROJECTS=[
  solution:"월간 달력 아래 오늘 할 일을 붙이고, 핀 고정·검색·반복·스와이프 삭제와 상대 전용 푸시·D-day 전날 알림까지 한 흐름으로 묶었습니다.",
  points:["할 일 중심 구조 — 월간 달력과 오늘 할 일을 한 화면에, 일정·생일 탭은 뒤에서 받치는 구성", "남편/아내 분리 로그인 — 각자 비밀번호와 모바일 Face ID로 들어가고, 누가 추가했는지 구분", "상대에게만 가는 푸시 — 내가 추가·완료하면 상대 폰으로만 알림, D-day 전날 저녁 9시 미리 알림 선택 가능", "핀 고정·검색·반복 — 중요한 날짜는 형광그린 핀으로 고정, 제목 검색과 매주/매월/매년 반복 일정", "스와이프 삭제 — 왼쪽으로 밀면 취소·삭제 버튼이 나오고, 삭제 후 5초 실행 취소까지"],
  gallery:[["assets/projects/uri-jip-calendar/01-month.svg", "모바일 · 월간 달력 — 오늘 날짜와 핀 고정한 날짜를 표시하고, 아래에 오늘 할 일과 다음 일정을 붙인 첫 화면 구성"], ["assets/projects/uri-jip-calendar/02-detail.svg", "모바일 · 날짜 상세 — 제목 검색, 핀 고정과 D-1 알림 칩, 왼쪽 스와이프로 나오는 취소·삭제 버튼, 매주·매월·매년 반복 일정"], ["assets/projects/uri-jip-calendar/03-login.svg", "모바일 · 로그인·알림 — 남편/아내 분리 로그인과 Face ID, 상대에게만 가는 푸시와 D-day 전날 알림 설정"]]},
-{id:"drrr",name:"드르륵에셋",cat:"admin aigen",when:"AI 에이전트 어드민",period:"2026.4",ai:true,
+{id:"drrr",thumb:"assets/thumbs/drrr.webp",name:"드르륵에셋",cat:"admin aigen",when:"AI 에이전트 어드민",period:"2026.4",ai:true,
  title:"AI 에이전트 관리 어드민 웹",role:"UXUI 디자인 · 참여 100%",meta:"드르륵에셋 · (주)알알알코리아",
  card:"설정·프롬프트·로그가 따로 놀던 에이전트 관리를 한곳으로 모았습니다.",
  desc:"(주)알알알코리아의 드르륵에셋 서비스에서 AI 에이전트를 관리하는 1920px PC 관리자 웹입니다. 에이전트 설정부터 프롬프트, 대화 로그, 이상 징후, 인기 키워드 통계까지 한 어드민에서 확인할 수 있게 했습니다.",
@@ -921,8 +933,8 @@ var PROJECTS=[
  solution:"에이전트 설정·프롬프트·로그·이상 징후·인기 키워드 통계를 한 어드민 안에서 오갈 수 있게 했습니다.",
  points:["AI 에이전트 설정 — 기본 정보(이름·AI 모델·페르소나·음성), 외부 API 연동, 금칙어 설정", "프롬프트 관리 — 시스템 프롬프트와 상황별 템플릿, 템플릿 변수 설정", "로그 모니터링 — 실시간 대화 로그와 금칙어 위반·가짜정보 시도·개인정보 탈취 시도 같은 이상 징후 감지", "통계/대시보드 — 인기 키워드 분석으로 대화 흐름 확인"],
  gallery:[["assets/projects/drrr-asset/agent-basic-info.png", "AI 에이전트 설정 · 기본 정보 관리 — 에이전트 이름·AI 모델·페르소나·음성 설정"], ["assets/projects/drrr-asset/agent-api-integration.png", "AI 에이전트 설정 · 외부 API 연동 — 에이전트가 사용하는 외부 API 연결 관리"], ["assets/projects/drrr-asset/agent-forbidden-words.png", "AI 에이전트 설정 · 금칙어 설정 — 에이전트가 쓰지 말아야 할 표현 관리"], ["assets/projects/drrr-asset/prompt-system.png", "프롬프트 관리 · 시스템 프롬프트 — 에이전트 동작 기준이 되는 시스템 프롬프트 관리"], ["assets/projects/drrr-asset/prompt-template.png", "프롬프트 관리 · 상황별 템플릿 — 상황마다 쓰는 응답 템플릿 관리"], ["assets/projects/drrr-asset/prompt-template-variables.png", "프롬프트 관리 · 상황별 템플릿 변수 설정 — 템플릿에 들어가는 변수 설정"], ["assets/projects/drrr-asset/log-realtime.png", "로그 모니터링 · 실시간 대화 로그 — 에이전트와 고객의 대화를 실시간으로 확인"], ["assets/projects/drrr-asset/log-anomaly.png", "로그 모니터링 · 이상 징후 감지 — 금칙어 위반·가짜정보 시도·개인정보 탈취 시도 감지"], ["assets/projects/drrr-asset/dashboard-keywords.png", "통계/대시보드 · 인기 키워드 분석 — 대화에서 자주 나온 키워드 확인"]]},
-{id:"drrrk-appraiser",name:"드르륵에셋 AI 감정사",cat:"service",when:"중고 명품 AI 감정·거래",period:"2026.4",
- thumb:"assets/projects/drrrk-appraiser/thumb.jpg",
+{id:"drrrk-appraiser",thumb:"assets/thumbs/drrrk-appraiser.webp",name:"드르륵에셋 AI 감정사",cat:"service",when:"중고 명품 AI 감정·거래",period:"2026.4",
+
  title:"중고 명품 AI 감정·거래 서비스 웹앱",role:"UXUI 디자인 · 참여 100%",meta:"드르륵에셋 AI 감정사 · (주)알알알코리아",
  card:"AI 감정으로 시세를 확인하고, 즉시팔기·맡겨팔기까지 한 흐름에서 거래합니다.",
  desc:"(주)알알알코리아의 드르륵에셋 본 서비스 웹앱입니다. 중고 명품의 현재 가치를 AI 감정으로 분석해 최근 거래가 범위와 상태별 평균 시세를 보여주고, 즉시팔기(바이어 입찰)와 맡겨팔기(위탁 판매) 중 골라 거래할 수 있게 했습니다. 판매자 화면뿐 아니라 입찰·계약·정산을 다루는 바이어 화면까지 함께 설계했습니다.",
@@ -932,8 +944,8 @@ var PROJECTS=[
  solution:"AI 감정 결과·제품 상세·컬렉션부터 즉시팔기 입찰, 맡겨팔기 계약, 정산 계좌 등록까지 판매자 흐름을 잇고, 바이어 가입·OCR 인증·반송 접수까지 거래의 반대편도 같은 기준으로 설계했습니다.",
  points:["AI 감정 결과 — 자산 상세 정보와 최근 거래가 범위, 상태별 평균 시세를 그래프와 표로 제시", "즉시팔기 — 바이어 입찰 대기·실시간 견적비교, 판매가 조정과 거래 취소·반송까지 이어지는 흐름", "맡겨팔기 — 위탁 판매 계약서와 수수료·정산금액 확인, 정산 계좌 등록·수정", "바이어 — 회원가입(사업자·전당업 확인), 입찰·계약 관리 메뉴, 신분증 OCR 고객확인, 반송 접수"],
  gallery:[["assets/projects/drrrk-appraiser/01-before-login.jpg", "모바일 · 로그인 전 — 즉시팔기·맡겨팔기·시세조회·담보대출 서비스 메뉴와 자산수집·판매내역·리뷰로 이어지는 진입 화면", "is-phone"], ["assets/projects/drrrk-appraiser/02-user-login.jpg", "모바일 · 사용자 로그인 — 일반회원·바이어 탭을 나누고 휴대폰 번호 인증만으로 로그인하는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/03-ai-analysis.jpg", "모바일 · AI 감정 결과 — 자산 상세 정보와 최근 거래가 범위, 상태별 평균 시세를 그래프와 표로 분석해 보여주는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/04-product-detail.jpg", "모바일 · 제품 상세 — 제품 사진과 구매가·구매연도·상품상태 등 자산 상세 정보를 확인하는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/05-collection-card-front.jpg", "모바일 · 내 자산 Collection 카드 앞면 — 자산목록·즐겨찾기·Collection 탭과 카테고리 필터 아래, 제품 사진과 브랜드·제품명을 카드로 넘겨 보는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/06-collection-card-back.jpg", "모바일 · 내 자산 Collection 카드 뒷면 — 카드를 뒤집으면 구매가·판매가·구매연도·상태·구성품·판매일자가 정리되어 보이는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/07-collection-empty.jpg", "모바일 · 내 자산 Collection 빈 상태 — 등록된 자산이 없을 때 나만의 컬렉션을 채우도록 자산 등록을 안내하는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/08-instant-bid-wait.jpg", "모바일 · 즉시팔기 입찰 대기 — 입찰자가 없을 때 남은 시간과 실시간 견적비교 진행 상태를 보여주는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/09-price-adjust.jpg", "모바일 · 판매가 조정 — 조정이 필요한 이유를 선택해 판매자에게 전달하는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/10-instant-detail.jpg", "모바일 · 내 즉시팔기 상세 — 거래 취소 사유와 반송 요청 정보를 확인하는 상세 화면", "is-phone"], ["assets/projects/drrrk-appraiser/11-consign-contract.jpg", "모바일 · 맡겨팔기 계약서 — 위탁 판매 조건과 수수료, 정산금액을 담은 매입계약서 확인 화면", "is-phone"], ["assets/projects/drrrk-appraiser/12-instant-contract.jpg", "모바일 · 낙찰·배송 검토 — 즉시 매입 계약서 작성 완료 후 거래 조건을 검토하는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/13-order-complete.jpg", "모바일 · 주문 완료 — 신청 정보와 배송 정보를 확인하는 결과 화면", "is-phone"], ["assets/projects/drrrk-appraiser/14-settlement-account.jpg", "모바일 · 정산 계좌 등록 — 등록된 계좌를 골라 다음 거래부터 바로 입금받게 하는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/15-account-edit.jpg", "모바일 · 계좌 등록·수정 — 은행을 선택해 정산 계좌를 등록·수정하는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/16-buyer-menu.jpg", "모바일 · 바이어 메뉴 — AI 감정·자산 수집·정산 관리와 입찰 및 계약 관리, 영업 프로필로 이어지는 바이어 메뉴", "is-phone"], ["assets/projects/drrrk-appraiser/17-buyer-home.jpg", "모바일 · 바이어 홈 — 승인된 바이어에게만 공개되는 신규 요청과 입찰 마감 임박 요청을 알려주는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/18-buyer-signup.jpg", "모바일 · 바이어 회원가입 — 대표자명·휴대폰 인증·사업자등록증 사본·전당업 여부까지 받는 가입 폼", "is-phone"], ["assets/projects/drrrk-appraiser/19-buyer-ocr.jpg", "모바일 · 거래 수락 OCR — 운전면허증·신분증·외국인등록증을 촬영해 고객확인을 진행하는 신분증 인증 화면", "is-phone"], ["assets/projects/drrrk-appraiser/20-buyer-return.jpg", "모바일 · 바이어 반송 접수 — 반송 상품과 배송방식, 발송 일정을 확인해 반송을 준비하는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/21-return-method.jpg", "모바일 · 판매가 조정 거절 — 거절 후 퀵 접수와 택배 접수 중 반송 방식을 고르는 화면", "is-phone"], ["assets/projects/drrrk-appraiser/22-return-quick.jpg", "모바일 · 반송 퀵 접수 — 희망 수거일과 시간대를 골라 반송 수거를 요청하는 화면", "is-phone"]]},
-{id:"drrrk-report",name:"드르륵 리포트",cat:"aigen",when:"베트남 오토바이 시세 리포트",period:"2026.4",badge:"Magnific",
- thumb:"assets/projects/drrrk-report/thumb.jpg",
+{id:"drrrk-report",thumb:"assets/thumbs/drrrk-report.webp",name:"드르륵 리포트",cat:"aigen",when:"베트남 오토바이 시세 리포트",period:"2026.4",badge:"Magnific",
+
  title:"사진 한 장으로 오토바이 시세를 확인하는 베트남 모바일 리포트",role:"UXUI 디자인 · 참여 80%",meta:"드르륵 리포트 · (주)알알알코리아",
  card:"오토바이 사진 몇 장이면 AI가 모델을 인식해 시세와 예상 대출 한도를 리포트로 보여주는 베트남 타겟 모바일 서비스입니다.",
  desc:"(주)알알알코리아에서 베트남 오토바이 중고거래 시장을 타겟으로 만든 모바일 시세 리포트입니다. 오토바이 사진을 올리면 AI가 제조사·모델·연식을 인식하고, 사용자가 정보를 확인·수정한 뒤 시장 가격과 예상 대출 한도를 담은 결과 리포트를 받습니다. 인트로의 호랑이 캐릭터와 베트남 거리 배경, 영상은 Magnific 노드 워크플로로 생성했습니다.",
@@ -943,7 +955,7 @@ var PROJECTS=[
  solution:"인트로에서 사진 업로드·AI 인식·정보 수정·모델 선택·금액 입력·로딩·결과 리포트까지 9단계 모바일 흐름을 설계하고, Magnific으로 인트로 캐릭터와 영상을 생성했습니다.",
  points:["인트로 — 베트남 거리 배경에 스쿠터 탄 호랑이 캐릭터, 사진으로 시세를 확인한다는 안내와 CTA", "사진 업로드·확인 — 오토바이 사진 3~5장과 촬영 가이드, 올린 사진 확인·추가·삭제", "AI 인식·정보 수정 — 제조사·모델·연식·배기량 인식 결과를 보여주고 직접 수정·모델 선택으로 정확도 보정", "금액·약관과 결과 리포트 — 희망 대출 금액 입력과 약관 동의 후, 유동화 가능성과 시장 가격·예상 한도를 담은 리포트", "Magnific 인트로 영상 — 노드 워크플로로 캐릭터·배경·영상을 생성한 작업 과정까지 함께 공개"],
  gallery:[["assets/projects/drrrk-report/vn-01-intro.jpg", "모바일 · 인트로 — 베트남 거리 배경에 스쿠터 탄 호랑이 캐릭터, 사진 한 장으로 30초 만에 시세를 확인한다는 안내와 노란 CTA", "is-phone"], ["assets/projects/drrrk-report/vn-02-photo-upload.jpg", "모바일 · 사진 업로드 — 오토바이 사진 최소 3장·최대 5장 업로드, 번호판이 잘 보이게 찍으라는 안내와 촬영 가이드", "is-phone"], ["assets/projects/drrrk-report/vn-03-photo-confirm.jpg", "모바일 · 사진 확인 — 올린 사진 4장을 확인하고 추가·삭제할 수 있는 화면", "is-phone"], ["assets/projects/drrrk-report/vn-04-ai-recognition.jpg", "모바일 · AI 인식 결과 — AI가 인식한 제조사·모델·연식·연료·배기량·상태와 등록증 보유 여부 확인", "is-phone"], ["assets/projects/drrrk-report/vn-05-info-edit.jpg", "모바일 · 정보 수정 — 인식된 차량 정보를 직접 고쳐 더 정확한 시세를 받게 하는 수정 폼", "is-phone"], ["assets/projects/drrrk-report/vn-06-model-select.jpg", "모바일 · 모델 선택 — 정확한 모델을 골라 시세 정확도를 높이는 선택 화면", "is-phone"], ["assets/projects/drrrk-report/vn-07-amount-terms.jpg", "모바일 · 금액·약관 — 희망 대출 금액과 휴대폰 번호 입력, 약관 동의 후 한도 조회", "is-phone"], ["assets/projects/drrrk-report/vn-08-loading.jpg", "모바일 · 로딩 — 약 30초간 차량 모델을 확인하며 시세를 분석 중임을 알리는 대기 화면", "is-phone"], ["assets/projects/drrrk-report/vn-09-result-report.jpg", "모바일 · 결과 리포트 — 유동화 가능성 74%, 시장 가격과 예상 대출 한도, 자산 정보를 담은 결과 리포트", "is-phone"], ["magnific_KjJmvvWkqp.mp4", "모바일 인트로 영상 — 베트남 오토바이 중고거래 플랫폼 타겟, Magnific 노드 워크플로로 캐릭터·배경·영상을 생성"], ["assets/projects/drrrk-report/magnific-node.jpg", "Magnific 노드 워크플로 — 캐릭터와 스쿠터, 베트남 거리 배경을 노드로 연결해 이미지에서 영상으로 생성한 작업 과정"]]},
-{id:"design-system",name:"디자인 시스템",cat:"system",when:"컬러·타이포·컴포넌트",period:"2024.4",
+{id:"design-system",thumb:"assets/thumbs/design-system.webp",name:"디자인 시스템",cat:"system",when:"컬러·타이포·컴포넌트",period:"2024.4",
  title:"기획부터 제작까지 직접 만든 디자인 시스템",role:"기획 · UXUI 디자인 · 참여 100%",meta:"디자인 시스템 · Design System",
  figma:"https://www.figma.com/design/WDo5DP0KwDFcSZs3MdcVl4/%EC%99%B8%EB%B6%99%EC%9A%A9_%EC%8A%A4%ED%83%80%EC%9D%BC-%EA%B0%80%EC%9D%B4%EB%93%9C?node-id=0-1&t=YdZxS2rA4BF5fgfQ-1",
  card:"기획부터 제작까지 직접 세운 디자인 기준입니다.",
@@ -954,7 +966,7 @@ var PROJECTS=[
  solution:"컬러 20개, 타이포 21개, 컴포넌트 15개를 하나의 가이드로 정리했습니다.",
  points:["컬러·타이포·컴포넌트 기획부터 제작까지 직접 담당", "브랜드 메인 #D2F304 · 서브 #0F3FE1 중심 컬러 20개 — 브랜드·시스템·라인·배경·상태 컬러로 구분", "Pretendard 타이포 21개 — Display·Headline·Title 등 단계별 스케일", "컴포넌트 15개 — 버튼·셀렉트 박스·인풋 박스·토글·라디오·체크박스, 상태와 사이즈까지 정의"],
  gallery:[["assets/projects/design-system/style-guide-overview.png", "전체 가이드 한눈에 보기 — 버튼·셀렉트 박스·인풋 박스·컬러 가이드·토글·체크 박스·타이포그래피 프레임 전체"], ["assets/projects/design-system/input-box-components.png", "인풋 박스 컴포넌트 — Default·Hover·Focus·In-Put·Completion·Disabled 상태 정의"], ["assets/projects/design-system/checkbox-components.png", "토글·체크 박스·라디오 버튼 컴포넌트 — 선택 상태별 정의"], ["assets/projects/design-system/button-guide.png", "버튼 가이드 — 기본·라운드 6px·라운드 최대 케이스와 BG·Line 강조/비강조, 아이콘 포함 예시"], ["assets/projects/design-system/button-select-components.png", "버튼 컴포넌트 — 스타일·라운드·사이즈별 버튼 변형 정의"]]},
-{id:"supportmk",name:"서포트MK",cat:"admin",when:"회원·결제·락커 관리",period:"2024.6",
+{id:"supportmk",thumb:"assets/thumbs/supportmk.webp",name:"서포트MK",cat:"admin",when:"회원·결제·락커 관리",period:"2024.6",
  title:"피트니스 회원·결제·락커 관리 관리자 웹",role:"UXUI 디자인 · 참여 100%",meta:"서포트MK · SupportMK",
  figma:"https://www.figma.com/design/lPCwANOIeIZPyqxtj9sfa1/%EC%99%B8%EB%B6%99%EC%9A%A9_supportMK?node-id=0-1",
  card:"회원 한 명을 중심으로 결제·락커·출석이 이어집니다.",
@@ -965,7 +977,7 @@ var PROJECTS=[
  solution:"회원·결제·락커를 한 관리자 화면에서 연결해 볼 수 있게 했습니다.",
  points:["회원등록·회원 현황·회원관리·락커 현황·SMS·수입/지출·설정·통계 메뉴 구조", "결제 건수·금액, 카드·현금·미수를 나누어 보는 정산 화면", "회원 한 명의 방문·결제·락커·수강·상담 이력을 모은 회원관리 화면", "PC와 모바일에서 락커 사용 상태를 그리드로 확인하는 락커 현황"],
  gallery:[["assets/projects/supportmk/pc-payment-list.png", "PC · 전체 결제 내역 — 통계 사이드바를 연 상태에서 결제 건수·금액, 카드·현금·미수 현황과 조건별 필터, 결제 목록 확인"], ["assets/projects/supportmk/pc-locker-grid.png", "PC · 락커 사용 현황 — 전체 락커 그리드에서 사용·만료 상태와 메모, 사용기간 확인"], ["assets/projects/supportmk/pc-locker-popup.png", "PC · 락커 사용 현황 팝업 — 사용중 필터로 사용 중인 락커만 모아 확인"], ["assets/projects/supportmk/pc-member-manage.png", "PC · 회원관리 — 회원 상세와 방문내역, 결제·락커·수강·상담 내역을 한 화면에서 확인"], ["assets/projects/supportmk/pc-payment-add.png", "PC · 결제 추가 — 수강권·대여 결제 기간과 입실 조건, 카드·현금·미수금 입력"], ["assets/projects/supportmk/mobile-payment-list.png", "모바일 · 통계 / 전체 결제 내역 — 결제 현황과 검색 조건, 결제 목록을 세로 화면에 맞춰 구성"], ["assets/projects/supportmk/mobile-locker-status.png", "모바일 · 락커 사용 현황 — 구간별 사용중·사용가능·만료 수와 락커 번호 그리드 확인"], ["assets/projects/supportmk/mobile-payment-add.png", "모바일 · 결제 추가 — 수강권 기간·횟수·입실 요일과 결제 금액 입력"]]},
-{id:"seoho",name:"SEOHO ELECTRIC-CMS",cat:"admin",when:"항만 크레인 모니터링",period:"2025.3",
+{id:"seoho",thumb:"assets/thumbs/seoho.webp",name:"SEOHO ELECTRIC-CMS",cat:"admin",when:"항만 크레인 모니터링",period:"2025.3",
  title:"항만 크레인 모니터링 시스템 (CMS) 관리자 웹",role:"UXUI 디자인 · 참여 100%",meta:"SEOHO ELECTRIC-CMS · Crane Monitoring System",
  figma:"https://www.figma.com/design/TCMwqo1aReDkPn65AtEGtu/%EC%99%B8%EB%B6%99%EC%9A%A9_SEOHO-ELECTRIC-CMS?node-id=0-1",
  card:"현장에 가지 않고도 크레인 상태를 읽을 수 있게 했습니다.",
@@ -976,7 +988,7 @@ var PROJECTS=[
  solution:"크레인 위치·상태·E-STOP·고장 통계를 한 화면에 모았습니다.",
  points:["크레인 도면 위에 위치·상태를 겹쳐 보는 Overview 실시간 모니터링 대시보드", "3D 도면 위에 E-Stop 위치를 표시하는 E-STOP/Gate/MA 화면", "Spreader Degrade/Misc 신호를 설정하는 Forcing 화면", "호이스트 드라이브·모터 사양과 스프레더·로드셀 상태를 확인하는 상세 화면"],
  gallery:[["assets/projects/seoho-electric-cms/overview.jpg", "Overview — 크레인 실시간 대시보드, 풍속·하중·스프레더·위치 상태와 AGV Lane"], ["assets/projects/seoho-electric-cms/estop.jpg", "E-STOP/Gate/MA — 크레인 3D 도면 위에 E-Stop·Motion Stop 위치 표시"], ["assets/projects/seoho-electric-cms/forcing.png", "Forcing — Spreader Degrade/Misc, 강제 신호와 Degrade 상태 설정"], ["assets/projects/seoho-electric-cms/drive.jpg", "Drive (Hoist) — 호이스트 드라이브·모터 사양과 Brake 상태"], ["assets/projects/seoho-electric-cms/spreader.png", "Spreader — 스프레더 상태, 헤드락·로드셀과 Micro Motion 현황"]]},
-{id:"doubleclick",name:"더블클릭",cat:"admin",when:"주문관리 OMS",period:"2024.7",
+{id:"doubleclick",thumb:"assets/thumbs/doubleclick.webp",name:"더블클릭",cat:"admin",when:"주문관리 OMS",period:"2024.7",
  title:"쇼핑몰 주문관리 관리자 웹 (OMS)",role:"관리자 웹 · 대시보드 · UXUI 디자인 · 참여 100%",meta:"더블클릭 · DOUBLE CLICK",
  figma:"https://www.figma.com/design/aVwn5wbTmBFHEtueb5BK08/%EC%99%B8%EB%B6%99%EC%9A%A9_%EB%8D%94%EB%B8%94%ED%81%B4%EB%A6%AD?node-id=0-1",
  card:"주문이 어느 단계에 있는지, 열어보지 않아도 보입니다.",
@@ -987,7 +999,7 @@ var PROJECTS=[
  solution:"주문 상태와 발송 단계, 메모와 로그를 한 대시보드에 모았습니다.",
  points:["주문·취소·반품·교환 현황을 한눈에 보는 운영 대시보드, 그래프 ↔ 표 전환으로 같은 데이터를 두 가지 방식으로 확인", "주문관리 목록 — 전체·신규주문·배송대기중·배송중·배송완료·보류·지연 탭과 기간·필터, 엑셀다운로드", "발송준비 → 송장입력 → 송장전송 → 발송완료 단계가 보이는 주문 상세, 배송·주문 정보와 메모·로그", "클레임관리(취소·반품·교환)·통계·공지사항·환경설정 오픈마켓 설정까지 이어지는 메뉴 구조"],
  gallery:[["assets/projects/doubleclick/dashboard-order.webp", "메인 대시보드 — 주문·취소·반품·교환 현황과 공지사항, 메모, 매출 그래프"], ["assets/projects/doubleclick/dashboard-table.webp", "대시보드 표 보기 — 그래프와 표를 전환해 같은 현황을 확인"], ["assets/projects/doubleclick/order-list.webp", "주문관리 목록 — 전체·신규주문·배송대기중·배송중·배송완료·보류·지연 탭, 기간 검색과 필터, 주문 목록과 엑셀다운로드"], ["assets/projects/doubleclick/order-detail.webp", "주문관리 상세보기 — 발송 단계, 배송 정보, 주문 정보, 메모와 로그"], ["assets/projects/doubleclick/claim-cancel.webp", "클레임관리 취소 — 취소·반품·교환 탭에서 취소승인·취소거절·주문삭제 처리"], ["assets/projects/doubleclick/statistics.webp", "통계 — 일간·주간·월간·연간 결제금액과 주문건수 그래프, 월간 집계내역 표"], ["assets/projects/doubleclick/notice-list.webp", "공지사항 — 전체·긴급공지·일반공지·업데이트 분류와 필독 공지 목록"], ["assets/projects/doubleclick/settings-market.webp", "환경설정 오픈마켓 설정 — 쇼핑몰 계정 목록과 API 기본정보 입력"]]},
-{id:"deltati",name:"델타티",cat:"admin",when:"광고 성과 분석",period:"2024.9",
+{id:"deltati",thumb:"assets/thumbs/deltati.webp",name:"델타티",cat:"admin",when:"광고 성과 분석",period:"2024.9",
  title:"네이버 광고 성과 분석 대시보드",role:"대시보드 · 관리자 웹 · UXUI 디자인 · 참여 100%",meta:"델타티 · ΔT",
  figma:"https://www.figma.com/design/NV94Y9bNHhYkOKD6jXgmcM/%EC%99%B8%EB%B6%99%EC%9A%A9_%EB%8D%B8%ED%83%80%ED%8B%B0?node-id=0-1",
  card:"채널마다 따로 보던 광고 성과를 나란히 비교합니다.",
@@ -998,7 +1010,7 @@ var PROJECTS=[
  solution:"채널별·일간·위치기반 성과를 한 대시보드에서 비교할 수 있습니다.",
  points:["파워링크·블로그·플레이스·유튜브 채널별 성과 비교", "일간 노출·클릭·소진액과 방문자·조회수 추이 확인", "위치기반 플레이스 방문·리뷰·스마트콜·예약 지표", "키워드 분석·통계·ROI 개선으로 이어지는 메뉴 구조"],
  gallery:[["assets/projects/deltati/channel-summary.png", "채널별 광고 현황 — 파워링크·블로그·유튜브별 키워드 조회수와 평균순위"], ["assets/projects/deltati/daily-summary.png", "일간 나의 광고 현황 — 노출수·클릭수·소진액과 방문자, 조회수 지표"], ["assets/projects/deltati/location-summary.png", "위치기반 내 광고 현황 — 플레이스 방문수·리뷰수·스마트콜·예약과 유입 정보"]]},
-{id:"coinfeed",name:"코인피드",cat:"service",when:"코인 모의투자",period:"2024.11",
+{id:"coinfeed",thumb:"assets/thumbs/coinfeed.webp",name:"코인피드",cat:"service",when:"코인 모의투자",period:"2024.11",
  title:"코인 모의투자 서비스 (CoinFeed)",role:"UXUI 디자인 · 참여 100%",meta:"코인피드 · CoinFeed",
  figma:"https://www.figma.com/design/tTbarvgJszjZaTu04vXjBa/%EC%99%B8%EB%B6%99%EC%9A%A9_coin?node-id=0-1&t=fuG0A6ZWOYidIqDN-1",
  card:"거래하고, 보유를 확인하고, 순위를 보는 흐름이 하나로 이어집니다.",
@@ -1009,7 +1021,7 @@ var PROJECTS=[
  solution:"거래하기·투자내역·랭킹·공지사항을 한 서비스 안에 모았습니다.",
  points:["거래하기 — 업비트·빗썸 KRW 코인 목록, 현재가·전일대비·거래대금 확인", "투자내역 — 거래소별 요약, 보유코인, 거래내역을 한 흐름에서 확인", "랭킹 — 대회목록과 전체 순위, 내정보·거래내역·보유코인을 PC와 모바일에서 확인", "공지사항 — 긴급공지·업데이트·일반공지 분류와 코인·심볼 검색"],
  gallery:[["assets/projects/coinfeed/pc-trade.png", "PC · 거래하기 — 아이콘 ICX 차트·호가·매수, 내 수익률·수익률 TOP 10·체결내역·코인 목록 확인"], ["assets/projects/coinfeed/pc-investment.png", "PC · 투자내역 — 거래소·요약·보유코인·거래내역 확인"], ["assets/projects/coinfeed/pc-ranking.png", "PC · 랭킹 — 내정보와 전체 순위, 코인별 주문 랭킹, 거래내역·보유코인 확인"], ["assets/projects/coinfeed/pc-notice.png", "PC · 공지사항 — 전체·긴급공지·업데이트·일반공지 목록 확인"], ["assets/projects/coinfeed/mobile-trade.png", "모바일 · 거래하기 — 업비트-KRW 코인 목록, 현재가·전일대비·거래대금 확인"], ["assets/projects/coinfeed/mobile-investment.png", "모바일 · 투자내역 — 거래소·요약·보유코인·거래내역 확인"], ["assets/projects/coinfeed/mobile-ranking.png", "모바일 · 랭킹 — 대회목록과 전체 순위 확인"], ["assets/projects/coinfeed/mobile-notice.png", "모바일 · 공지사항 — 긴급공지·업데이트·일반공지 목록 확인"]]},
-{id:"e61",name:"E61 Smart Watch",cat:"device",when:"온도 측정 UI",period:"2024.5",
+{id:"e61",thumb:"assets/thumbs/e61.webp",name:"E61 Smart Watch",cat:"device",when:"온도 측정 UI",period:"2024.5",
  title:"온도 측정 스마트워치 디바이스 UI",role:"웨어러블 · 디바이스 UI · UXUI 디자인 · 참여 100%",meta:"E61 Smart Watch",
  figma:"https://www.figma.com/design/z4WlaubfytX5QAkLu0GM4f/%EC%99%B8%EB%B6%99%EC%9A%A9_E61-smart?node-id=0-1",
  card:"작은 워치 화면에서 온도와 기록을 읽는 일.",
@@ -1031,7 +1043,7 @@ var PROJECTS=[
  solution:"상품수집·대기상품·결제관리·통계분석·마켓 설정 템플릿을 한 관리자 웹에 모았습니다.",
  points:["상품수집설정·대기상품관리 — 수집 조건 설정부터 대기상품 등록까지 한 흐름으로 연결", "결제관리 — 결제 내역과 정산 현황을 한 화면에서 확인", "통계분석-매출통계 — 매출 통계를 확인하는 분석 화면", "마켓 설정 템플릿(쿠팡) — 마켓별 등록 템플릿 설정, 정기점검·404 안내 화면까지 포함"],
  gallery:[["assets/projects/wvidos/main.svg", "메인화면 — 상품 수집·주문·정산 현황을 한눈에 확인"], ["assets/projects/wvidos/payment.svg", "결제관리 — 결제 내역과 정산 현황 확인"], ["assets/projects/wvidos/product-collect-settings.svg", "상품수집설정 — 상품 수집 조건과 등록 설정 관리"], ["assets/projects/wvidos/waiting-products.svg", "대기상품관리 — 수집된 대기상품 확인과 등록 관리"], ["assets/projects/wvidos/market-template-coupang.svg", "마켓 설정 템플릿-쿠팡 — 쿠팡 마켓 등록 템플릿 설정"], ["assets/projects/wvidos/statistics-sales.svg", "통계분석-매출통계 — 매출 통계 확인"], ["assets/projects/wvidos/maintenance.svg", "정기점검 — 정기점검 안내 화면"], ["assets/projects/wvidos/not-found.svg", "404 — 페이지를 찾을 수 없을 때 안내 화면"]]},
-{id:"amberroad",name:"AMBERROAD",cat:"admin",when:"Miner Report",period:"2024.4",
+{id:"amberroad",thumb:"assets/thumbs/amberroad.webp",name:"AMBERROAD",cat:"admin",when:"Miner Report",period:"2024.4",
  title:"데이터 분석·리포트 생성 Miner Report 관리자 웹",role:"UXUI 디자인 · 참여 100%",meta:"AMBERROAD · Miner Report",
  figma:"https://www.figma.com/design/62Y9gpXvt8ITp4VWsH8G3Y/%EC%99%B8%EB%B6%80%EC%9A%A9_-AMBERROAD--Miner-Report-UI?node-id=0-1&t=hhzeRFq5SmRSurWK-1",
  card:"파일·DB·API에 흩어진 데이터, 등록부터 막혀 있었습니다.",
@@ -1042,7 +1054,7 @@ var PROJECTS=[
  solution:"데이터 등록과 Report 목록, 프로젝트 진행률을 한곳에서 확인할 수 있게 했습니다.",
  points:["Report 목록 — 생성된 Report와 프로젝트 진행률을 한 화면에서 확인", "데이터 등록 — 파일·SQL·REST API 등록 방식을 한 화면에 모아 등록부터 분석까지 연결", "데이터 등록 팝업 — FTP 파일을 그리드 보기와 리스트 보기로 전환해 선택"],
  gallery:[["assets/projects/amberroad/report-list.png", "Report 목록 — 생성된 Report와 프로젝트 진행률 확인"], ["assets/projects/amberroad/data-register.png", "데이터 등록 — 파일·SQL·REST API 방식으로 분석 데이터 등록"], ["assets/projects/amberroad/popup1.png", "데이터 등록-팝업1 — FTP 파일 그리드 보기에서 등록할 파일 선택"], ["assets/projects/amberroad/popup2.png", "데이터 등록-팝업2 — FTP 파일 리스트 보기에서 등록할 파일 선택"], ["assets/projects/amberroad/data-integration.png", "데이터 통합"]]},
-{id:"ai-coding-mate",name:"AI 코딩메이트",cat:"service",when:"블록코딩 실시간 수업",period:"2026.9",
+{id:"ai-coding-mate",thumb:"assets/thumbs/ai-coding-mate.webp",name:"AI 코딩메이트",cat:"service",when:"블록코딩 실시간 수업",period:"2026.9",
  title:"학생·강사 실시간 블록코딩 수업 플랫폼",role:"UXUI 디자인 · 참여 50%",meta:"AI 코딩메이트 · 블록코딩 프로그램",
  card:"학생 화면과 강사 화면이 실시간으로 맞물려야 하는 수업 앱.",
  desc:"네이버 엔트리의 블록코딩 화면을 클론해, 실시간 코딩 수업에 맞게 확장한 윈도우 데스크톱 앱 AI 코딩메이트입니다. 학생은 블록 코딩과 파이썬 코드를 오가며 미션을 수행하고 AI 코치에게 오류를 질문할 수 있고, 강사는 학생별 코딩 화면을 모니터링하며 발표·원격지원으로 바로 개입할 수 있게 구성했습니다.",
@@ -1052,7 +1064,7 @@ var PROJECTS=[
  solution:"블록코딩·파이썬·AI 코치·모니터링·발표·원격지원을 학생/강사 화면으로 나눠 한 앱에 담았습니다.",
  points:["학생 수업화면 — 블록 코딩과 파이썬 코드 탭 전환, 오늘의 미션·과제 제출·참여자 목록을 한 화면에서 확인", "AI 코치 — 오류 원인과 해결 방법을 질문·답변으로 안내, 추천 블록을 작업 영역에 바로 넣기", "강사 모니터링 — 학생별 코딩 화면과 오류·질문·미시작 상태를 한눈에 확인하고 원격지원·발표 요청", "발표·원격지원 — 발표 중 상태와 남은 시간을 상단에 표시, 1:1 원격지원 연결 범위를 명확히 안내", "입장 흐름 — 학생코드 로그인부터 장치·권한 점검, 강사 승인 대기까지 단계별 안내"],
  gallery:[["assets/projects/ai-coding-mate/st-block-coding.png", "학생 · 수업화면 블록코딩 — 오늘의 미션, 블록 팔레트와 작업 영역, 실행 화면, 강사·학생 화상과 공유 화면을 한 화면에 구성"], ["assets/projects/ai-coding-mate/st-python.png", "학생 · 수업화면 파이썬 — 블록을 파이썬 코드로 변환해 보여주고 변환된 엔트리 블록과 동기화 상태 확인"], ["assets/projects/ai-coding-mate/st-ai-coach.png", "학생 · AI 코치 — 들여쓰기 오류처럼 막힌 지점의 원인과 해결 방법을 질문·답변으로 안내"], ["assets/projects/ai-coding-mate/st-login.png", "학생 · 로그인 — 강사에게 부여받은 12자리 학생코드로 입장, 웹사이트 계정 로그인도 지원"], ["assets/projects/ai-coding-mate/st-waiting.png", "학생 · 입장대기 — 내 정보 확인, 카메라·마이크·네트워크 장치 점검과 강사 승인 대기 상태 안내"], ["assets/projects/ai-coding-mate/tc-monitoring.png", "강사 · 모니터링화면 — 학생별 코딩 화면과 오류·질문·정상·미시작 상태를 한눈에 확인, 입장대기 승인·거절"], ["assets/projects/ai-coding-mate/tc-class.png", "강사 · 수업화면 — 모니터링·블록 코딩·파이썬 코드 탭과 미션·공지 수정, 과제 확인, AI 질문 요약"], ["assets/projects/ai-coding-mate/st-presentation.png", "학생 · 발표화면 — 발표 중 상태와 남은 시간을 상단에 표시하고 공유 화면으로 발표 내용 전달"], ["assets/projects/ai-coding-mate/st-remote.png", "학생 · 원격지원 — 1:1 원격지원 연결 중 상태와 허용 범위(화면 보기·마우스·키보드)를 상단에 명확히 표시"]]},
-{id:"railobse",name:"RAILOBSE",cat:"device",when:"레일 마모 측정 장비",period:"2026.10",
+{id:"railobse",thumb:"assets/thumbs/railobse.webp",name:"RAILOBSE",cat:"device",when:"레일 마모 측정 장비",period:"2026.10",
  title:"레일 마모 측정 장비 디바이스 UI",role:"디바이스 UI · UXUI 디자인 · 참여 100%",meta:"RAILOBSE · 레일 마모 측정",
  card:"연결부터 캘리브레이션까지, 현장에서 순서대로 눌러야 하는 장비 화면입니다.",
  desc:"철도 레일의 마모를 측정하는 장비 RAILOBSE의 디바이스 UI입니다. 디바이스 연결과 작업프로필 설정부터 오토·매뉴얼 스캔, 측정결과, 데이터 내보내기, 캘리브레이션까지 현장 작업자가 장비를 들고 이동하며 순서대로 처리하는 흐름을 한 화면 체계로 묶었습니다.",
@@ -1062,7 +1074,7 @@ var PROJECTS=[
  solution:"디바이스·작업프로필·오토스캔·매뉴얼스캔·스캔결과·데이터·캘리브레이션을 한 장비 화면에 모았습니다.",
  points:["디바이스 연결 — 배터리·센서·이동모터·연결·준비 상태를 점 표시로 한눈에 확인", "작업프로필 — 노선·킬로미터·트랙 번호와 레일 타입, 진행방향, 총 이동거리·측정 주기·이동 속도 설정 후 불러오기·저장하기", "오토/매뉴얼스캔 — 좌·우 장비 상태(배터리·센서·이동모터·연결상태·캘리브레이션)를 확인하고 Scan 시작, 진행 중에는 이동거리 진행률과 좌·우 레일 그래프, W1·W2·W3 값을 실시간 표시", "측정결과·데이터 — 마모량 그래프와 좌·우 레일 단면 프로파일, OK/NG 판정을 확인하고 측정 데이터를 폴더·플랫폼으로 내보내기", "캘리브레이션 — 블록 스캔 → 자동 정렬·보정 → 반복 검증 → CAL 적용 4단계를 단계 표시와 검증 수치(PASS·RMS 등)로 안내"],
  gallery:[["assets/projects/railobse/auto-scan.png", "오토스캔 진행중 — 총 이동거리 진행률, 현재 측정 위치·측정 주기·남은 거리·작업 예상시간과 좌·우 레일 그래프, W1·W2·W3 값, 정지·일시정지 버튼"], ["assets/projects/railobse/measurement-result.png", "측정결과 — 구간별 마모량 그래프와 모두·좌측레일·우측레일 단면 프로파일, OK/NG 판정과 W1·W2·W3 값 확인"], ["assets/projects/railobse/device-connection.png", "디바이스 연결 — 장비 이름·MAC 주소와 배터리·센서·이동모터·연결·준비 상태 확인, 장비 추가"], ["assets/projects/railobse/work-profile.png", "작업프로필 — 노선·킬로미터·트랙 번호, 레일 타입과 진행방향, 총 이동거리·측정 주기·이동 속도 등 측정 계획 설정"], ["assets/projects/railobse/auto-manual-scan.png", "오토/매뉴얼스캔 — 측정 계획과 좌·우 장비 상태(배터리·센서·이동모터·연결상태·캘리브레이션)를 확인하고 Scan 시작"], ["assets/projects/railobse/data.png", "데이터 — 측정 목록과 마지막 측정 그래프를 확인하고 폴더·플랫폼으로 내보내기"], ["assets/projects/railobse/calibration.png", "캘리브레이션 — 블록 스캔부터 자동 정렬·보정, 반복 검증, CAL 적용까지 단계별 진행과 검증 수치 확인"]]},
-{id:"kbs-lifelong",name:"KBS 평생교육센터",cat:"service",when:"평생교육 PC 웹",period:"2026.9",
+{id:"kbs-lifelong",thumb:"assets/thumbs/kbs-lifelong.webp",name:"KBS 평생교육센터",cat:"service",when:"평생교육 PC 웹",period:"2026.9",
  title:"KBS미디어 평생교육센터 PC 웹 페이지",role:"UXUI 디자인 · 참여 100%",meta:"KBS 평생교육센터 · PC 웹",
  card:"강좌를 찾은 사람이 자격과정과 이용권까지 닿을 수 있을까?",
  desc:"KBS미디어 평생교육센터의 PC 웹 페이지입니다. 추천강좌와 분야별 강좌를 탐색하는 메인부터 타로마스터 자격과정 페이지, 평생교육이용권 전용관까지, 강좌를 찾고 자격과정과 이용권 사용 방법을 확인하는 흐름을 설계했습니다.",
@@ -1072,7 +1084,7 @@ var PROJECTS=[
  solution:"메인·타로 페이지·평생교육이용권 페이지를 같은 헤더와 강좌 카드 체계로 연결했습니다.",
  points:["메인 — 전체강좌·추천강좌·분야별 강좌 탐색과 평생교육이용권 사용 안내, 센터 소개까지 한 페이지에 구성", "타로 페이지 — 타로마스터 기본·심화·자격과정 강의와 강사소개, 자격증 발급 안내, 수강 후기까지 자격과정 설득 흐름으로 구성", "평생교육이용권 페이지 — 이용권 사용 안내와 베스트·자격증·반려동물·AI 추천강좌를 전용관으로 모아 이용 가능한 강좌를 바로 확인", "검색·로그인·회원가입·고객센터를 상단에 고정해 긴 페이지에서도 탐색 흐름 유지"],
  gallery:[["assets/projects/kbs-lifelong/main.webp", "PC · 메인 페이지 — 추천강좌·분야별 강좌 탐색부터 평생교육이용권 안내, 센터 소개, 제휴·협력기관까지 전체 페이지"], ["assets/projects/kbs-lifelong/tarot.webp", "PC · 타로 페이지 — 타로마스터 강의와 강사소개, 자격증 발급 안내, 수강 후기까지 전체 페이지"], ["assets/projects/kbs-lifelong/voucher.webp", "PC · 평생교육이용권 페이지 — 이용권 사용 안내와 베스트·자격증·반려동물·AI 추천강좌 전용관 전체 페이지"]]},
-{id:"2a-pro",name:"2A-Pro",cat:"device",when:"ADL-200A 운용 앱",period:"2024.10",
+{id:"2a-pro",thumb:"assets/thumbs/2a-pro.webp",name:"2A-Pro",cat:"device",when:"ADL-200A 운용 앱",period:"2024.10",
  title:"측정 장비 ADL-200A 운용 모바일 앱",role:"UXUI 디자인 · 참여 100%",meta:"2A-Pro · ADL-200A",
  figma:"https://www.figma.com/design/sIyS92dXI1miMOKO2YauwK/%EC%99%B8%EB%B6%80%EC%9A%A9_2apro?node-id=0-1&t=TJxuYYC1l4H4dcOB-1",
  card:"장비 연결부터 채널 설정까지 현장에서 순서대로 처리하는 앱입니다.",
@@ -1083,7 +1095,7 @@ var PROJECTS=[
  solution:"Connect·Time Set·Memory/Format·Channel Set·Measurement를 한 메인 화면에 모았습니다.",
  points:["메인 — 장비 ID 확인과 Connect/Disconnect, Time Set·Memory/Format·Channel Set·Measurement 메뉴를 한 화면에 구성", "ID Set — 01~08 중 장비 ID를 골라 연결 대상을 명확히 지정", "Time Set — 현재 날짜·시간 확인과 Match device로 장비 시간 동기화", "Channel Set — 15개 채널 중 측정 채널을 복수 선택하고, 채널별 Sweep·Analog(Thermistor)·측정 간격 설정"],
  gallery:[["assets/projects/2a-pro/main.jpg", "메인 — 장비 ID와 Connect 버튼, Time Set·Memory/Format·Channel Set·Measurement 메뉴"], ["assets/projects/2a-pro/id-set.jpg", "ID Set — 01~08 중 연결할 장비 ID 선택"], ["assets/projects/2a-pro/time-set.jpg", "Time Set — 현재 시간 확인과 Match device 시간 동기화"], ["assets/projects/2a-pro/channel-select.jpg", "Channel Set — 측정할 채널 복수 선택(03·05·11·12)"], ["assets/projects/2a-pro/channel-detail.jpg", "Channel Set 상세 — 채널별 Sweep·Thermistor·측정 간격 설정"]]},
-{id:"smart-moa-rack",name:"Smart Moa_Rack",cat:"admin",when:"랙 관제·관리 시스템",period:"2024.10",
+{id:"smart-moa-rack",thumb:"assets/thumbs/smart-moa-rack.webp",name:"Smart Moa_Rack",cat:"admin",when:"랙 관제·관리 시스템",period:"2024.10",
  title:"랙 상태 관제·등록·환경설정 관리자 웹",role:"UXUI 디자인 · 참여 70%",meta:"Smart Moa_Rack · 랙스마트모아",
  figma:"https://www.figma.com/design/qhcjm0h1kpogiNi4TnDBWM/%EC%99%B8%EB%B6%80%EC%9A%A9_SMART-MoA_RACK?node-id=0-1",
  card:"장애가 나면 어디부터 봐야 하는지, 랙 현황에서 바로 드러납니다.",
@@ -1094,7 +1106,7 @@ var PROJECTS=[
  solution:"전체 랙 현황·랙환경설정·등록 관리·장비 구성·긴급 제어·이벤트 로그를 한 관리자 웹에 모았습니다.",
  points:["전체 랙 현황 — 부서별 등록 랙 트리와 랙 상태 그리드, 이벤트·경고 목록을 한 화면에서 확인", "랙환경설정 — 잠금장치·온/습도·통신·충격감지 정보를 전체/선택 랙 단위로 확인하고 변경", "랙 등록 관리·기본장비 등록·랙 내 장비 구성 — 랙과 장비 등록부터 랙 안 장비 배치까지 연결", "긴급 제어·이벤트 로그·온습도 통계 — 장애 대응과 이력 확인을 같은 상태 체계로 처리", "장비 선택 팝업 — RACK·Shelf·UPS 형태를 그림으로 골라 등록"],
  gallery:[["assets/projects/smart-moa-rack/overview.png", "전체 랙 현황 — 부서별 등록 랙과 랙 상태 그리드, 이벤트·경고 현황 확인"], ["assets/projects/smart-moa-rack/env-setting.png", "랙환경설정 — 잠금장치·온/습도·통신·충격감지 정보 확인과 설정 변경"], ["assets/projects/smart-moa-rack/rack-register.png", "랙 등록 관리 — 그룹·랙 목록과 등록 정보 관리"], ["assets/projects/smart-moa-rack/device-register.png", "랙 기본장비 등록 — 장비 Type별 기본장비 목록 등록·관리"], ["assets/projects/smart-moa-rack/rack-composition.png", "랙 내 장비 구성 — 랙 안에 들어간 장비 구성 확인"], ["assets/projects/smart-moa-rack/emergency.png", "긴급 제어 — 랙 단위 긴급 제어 대상 조회와 실행"], ["assets/projects/smart-moa-rack/event-log.png", "이벤트 로그 — 기간·조건별 이벤트 이력 조회"], ["assets/projects/smart-moa-rack/temp-stats.png", "온습도 통계 — 랙별 온습도 통계 조회"], ["assets/projects/smart-moa-rack/popup-rack.png", "팝업 · RACK 선택 — 랙 형태(9U~42U Wide)를 그림으로 선택"], ["assets/projects/smart-moa-rack/popup-shelf-ups.png", "팝업 · Shelf/UPS 선택 — 선반과 UPS 형태를 그림으로 선택"]]},
-{id:"p5g",name:"P5G 통합관리시스템",cat:"admin",when:"테넌트·라이선스 관리",period:"2024.6",
+{id:"p5g",thumb:"assets/thumbs/p5g.webp",name:"P5G 통합관리시스템",cat:"admin",when:"테넌트·라이선스 관리",period:"2024.6",
  title:"P5G 통합관리시스템 테넌트 관리 웹",role:"UXUI 디자인 · 참여 70%",meta:"P5G 통합관리시스템 · 구성관리",
  figma:"https://www.figma.com/design/ufrJ0AK6hbnGlXBWffPkwv/%EC%99%B8%EB%B6%80%EC%9A%A9_P5G-%ED%86%B9%ED%95%A9%EA%B4%80%EB%A6%AC%EC%8B%9C%EC%8A%A4%ED%85%9C?node-id=0-1&t=2iDMjueY2JKxELJY-1",
  card:"테넌트와 라이선스를 한곳에서 보고 등록하는 관리 화면.",
@@ -1105,7 +1117,7 @@ var PROJECTS=[
  solution:"테넌트 목록·등록·NE 등록 팝업과 이벤트 알림 바를 한 화면 체계로 연결했습니다.",
  points:["테넌트 목록 — 사업자명·고객타입·약정타입·Core 타입·수용지역·계약일 검색과 현황 테이블", "테넌트 등록 — 기본 정보(테넌트명·고객 유형·주소·위도/경도)와 라이선스 관리 정보를 한 화면에서 입력", "NE 등록 팝업 — 테넌트·NE 유형·NE ID·위치정보를 팝업에서 등록", "Event View — 연결 상태와 CRITICAL 이벤트를 하단에 고정해 어느 화면에서도 확인"],
  gallery:[["assets/projects/p5g/list-data.png", "테넌트 관리 목록 — 사업자 정보 현황과 검색 조건, 테넌트 테이블 확인"], ["assets/projects/p5g/register.png", "테넌트 등록 — 기본 정보와 라이선스 관리 정보 입력"], ["assets/projects/p5g/register-event-popup.png", "팝업 · NE 등록 — 테넌트·NE 유형·NE ID·위치정보 등록 팝업"], ["assets/projects/p5g/list.png", "테넌트 관리 목록 — 테넌트명·고객 유형·라이선스 유형·만료일 검색 조건"]]},
-{id:"kakaka",name:"카카카",cat:"service",when:"신차 구매 AI·딜러 상담",period:"2025.6",
+{id:"kakaka",thumb:"assets/thumbs/kakaka.webp",name:"카카카",cat:"service",when:"신차 구매 AI·딜러 상담",period:"2025.6",
  title:"신차 구매 AI 챗봇·딜러 상담 서비스 (사이드프로젝트)",role:"기획 · UXUI 디자인 · 참여 90%",meta:"카카카 · 사이드프로젝트",
  figma:"https://www.figma.com/design/S5m5OFzWB5fOAIyHy5Br4z/%EC%B9%B4%EC%B9%B4%EC%B9%B4_6.18?node-id=0-1",
  card:"정보는 많은데, 어떤 차를 골라야 할지는 잘 안 보였습니다.",
@@ -1116,7 +1128,7 @@ var PROJECTS=[
  solution:"차량검색·랭킹·AI 차량 요약·딜러 상담·AI 챗봇을 하나의 흐름으로 이었습니다.",
  points:["차량검색·랭킹 — 제조사·모델·상세모델 검색과 실시간 인기 차량 랭킹, 맞춤 추천", "차량 상세 — 카카카 AI 차량 요약(Positive·Negative·Recommendation)과 트림별 성능·가격 비교", "딜러 상담 — 딜러별 상담 목록과 안 읽은 메시지 수, 즐겨찾기 표시", "AI 챗봇 — 인기 질문, 유지비 계산기, 구매 시기·예산·목적을 묻는 구매 상담 대화와 대화 기록", "회원가입 — 이메일·휴대폰 인증과 약관 동의 흐름"],
  gallery:[["assets/projects/kakaka/main-search.png", "차량검색 — 제조사·모델 검색과 카카카 랭킹, 맞춤 추천"], ["assets/projects/kakaka/ranking.png", "카카카 랭킹 — 실시간 인기 차량과 카카카 평점 확인"], ["assets/projects/kakaka/detail-ai-summary.png", "차량 상세 — AI 차량 요약과 트림별 가격·성능 비교"], ["assets/projects/kakaka/dealer-consult.png", "상담 — 딜러별 상담 목록과 안 읽은 메시지 확인"], ["assets/projects/kakaka/ai-chatbot-main.png", "AI 챗봇 메인 — AI 대화하기·유지비 계산기·랭킹·딜러 순위와 인기 질문"], ["assets/projects/kakaka/ai-chat.png", "AI 대화 — 구매 시기·예산·목적을 입력받는 구매 상담 대화"], ["assets/projects/kakaka/questions.png", "질문 — 인기 질문과 자주하는 질문 목록"], ["assets/projects/kakaka/signup.png", "회원가입 — 이메일·비밀번호·휴대폰 인증과 약관 동의"]]},
-{id:"madang",name:"마당 Madang",cat:"landing",when:"부동산 경매 멤버십 랜딩",period:"2024.6",
+{id:"madang",thumb:"assets/thumbs/madang.webp",name:"마당 Madang",cat:"landing",when:"부동산 경매 멤버십 랜딩",period:"2024.6",
  title:"부동산 경매 플랫폼 마당 멤버십·Mazit 랜딩 페이지",role:"UXUI 디자인 · 참여 100%",meta:"Madang Landing Page · 멤버십",
  figma:"https://www.figma.com/design/IWcBm3CuS3Wj8JPDUCIwcr/%EC%99%B8%EB%B6%80%EC%9A%A9_%E1%84%89%E1%85%A1%E1%86%BC%E1%84%89%E1%85%A6%E1%84%91%E1%85%A6%E1%84%8B%E1%85%B5%E1%84%8C%E1%85%B5-%E1%84%8B%E1%85%AC%E1%84%8C%E1%85%AE%E1%84%8C%E1%85%A1%E1%86%A8%E1%84%8B%E1%85%A5%E1%86%B8%E1%84%8B%E1%85%AD%E1%86%BC?node-id=0-1&t=OKAYof4M7YCym0So-1",
  card:"혜택이 많아도 가입 이유는 한 번에 와닿아야 했습니다.",
@@ -1126,9 +1138,9 @@ var PROJECTS=[
  idea:"혜택 요약 → 가격 비교 → 서비스 비교 → 무료체험 순으로 설득 단계를 쌓았습니다.",
  solution:"멤버십 혜택·가격 비교·서비스 비교·Mazit 커뮤니티 소개를 한 랜딩 흐름으로 연결했습니다.",
  points:["멤버십 혜택 — 등기 무제한열람·등기 신규발급·권리분석 PLUS·미납 관리비·입찰결과 PLUS를 아이콘 그리드로 요약", "가격 비교 — 타사 멤버십 91,000원과 마당+멤버십 18,900원을 나란히 비교", "서비스 비교 — 베이직과 마당+멤버십의 항목별 제공 범위를 표로 비교", "Mazit 소개 — 경매 전문가 물건추천·분석과 온/오프라인 스터디 커뮤니티 가치 안내"],
- thumb:"assets/projects/madang/hero-thumb.jpg",
+
  gallery:[["assets/projects/madang/membership-full.png", "PC · 멤버십 랜딩 페이지 전체 — Madang MEMBERSHIP 히어로, 멤버십 혜택, 가격·서비스 비교, 등기·권리분석·입찰결과 안내까지 한 페이지 흐름"], ["assets/projects/madang/mazit-full.png", "PC · Mazit 소개 페이지 전체 — 경매 전문가 물건추천·분석, 온/오프라인 스터디 커뮤니티와 이용 후기까지 한 페이지 흐름"]]},
-{id:"goseon",name:"고선생 화덕생선구이",cat:"landing",when:"브랜드 랜딩 페이지",period:"2024.5",
+{id:"goseon",thumb:"assets/thumbs/goseon.webp",name:"고선생 화덕생선구이",cat:"landing",when:"브랜드 랜딩 페이지",period:"2024.5",
  title:"화덕 생선구이 브랜드 랜딩 페이지",role:"UXUI 디자인 · 참여 100%",meta:"고선생화덕생선구이 Landing Page",
  figma:"https://www.figma.com/design/rtJBNz1VPkAiKV9LhxkgYh/%EC%99%B8%EB%B6%80%EC%9A%A9_%E1%84%80%E1%85%A9%E1%84%89%E1%85%A5%E1%86%AB%E1%84%89%E1%85%A2%E1%86%BC%E1%84%92%E1%85%AA%E1%84%83%E1%85%A5%E1%86%A8%E1%84%89%E1%85%A2%E1%86%BC%E1%84%89%E1%85%A5%E1%86%AB%E1%84%80%E1%85%AE%E1%84%8B%E1%85%B5?node-id=0-1&t=gY3MtqPVUnRSsN29-1",
  card:"브랜드 이야기부터 메뉴와 매장 안내까지, 한 페이지에 담았습니다.",
@@ -1138,9 +1150,9 @@ var PROJECTS=[
  idea:"히어로에서 핵심 메시지를 먼저 보여주고, 메뉴와 서비스로 신뢰를 쌓아 주문·매장 안내로 연결했습니다.",
  solution:"히어로·브랜드·메뉴·주문 안내·특별 서비스·매장 안내를 한 페이지 흐름으로 이었습니다.",
  points:["히어로 — High end 호텔 퀄리티, 500도 화덕에서 직접 굽는 화덕 생선구이 메시지와 대표 이미지", "메뉴 — 메인메뉴·식사메뉴·사이드메뉴 탭과 갈비솥밥·오징어솥밥·전복솥밥 카드", "주문 안내 — 화덕에서 구운 고급 요리를 집에서 만나는 오마카세 주문 배너", "특별 서비스 — 강릉 바다 신선한 식재료, 애완동물 동반, 전통 노하우, 셀프바 등 서비스 그리드"],
- thumb:"assets/projects/goseon/hero-thumb.jpg",
+
  gallery:[["assets/projects/goseon/full-page.jpg", "PC · 메인 페이지 전체 — 히어로부터 브랜드 소개, 메뉴, 주문 안내, 특별 서비스, 매장 안내까지 한 페이지 흐름"]]},
-{id:"72time",name:"72타임",cat:"landing",when:"명품 쇼핑 상세·배송 안내",period:"2025.5",
+{id:"72time",thumb:"assets/thumbs/72time.webp",name:"72타임",cat:"landing",when:"명품 쇼핑 상세·배송 안내",period:"2025.5",
  title:"명품 쇼핑 상품 상세·배송 안내 페이지",role:"UXUI 디자인 · 참여 100%",meta:"72타임 · 72TIME",
  figma:"https://www.figma.com/design/yJD2IQXWIz4ZY9HsKyzVPv/%EC%99%B8%EB%B6%80%EC%9A%A9_72%ED%83%80%EC%9E%84?node-id=0-1&t=HhdshimGcJIZLpwN-1",
  card:"해외 배송과 정품 감정, 구매 전에 가장 불안한 두 가지.",
@@ -1150,7 +1162,7 @@ var PROJECTS=[
  idea:"배송 구분과 정품 감정 과정을 단계 그림으로 보여줘 구매 전 확인을 쉽게 했습니다.",
  solution:"해외/국내 배송 안내·정품 감정 프로세스·반품·포장·A/S 안내를 한 상세 흐름으로 연결했습니다.",
  points:["상품 상단 — 해외 배송/국내 배송 상품 구분과 전세계 최저가 명품 쇼핑 메시지", "배송안내 — 3차 정품 감정 프로세스(이태리 물류센터 → 국내 본사 → 한국명품감정원)와 7일 이내 배송완료 안내", "8단계 정품 검수 — 부티크 선별부터 패킹 촬영까지 해외/국내 배송별 검수 단계 비교", "취소·반품·교환과 포장 예시 — 반품 비용, 올바른/잘못된 포장 예시, 구매 전 체크포인트", "A/S 안내 — 무상 A/S 기간과 절차, 고객센터 안내"],
- thumb:"assets/projects/72time/top-overseas.jpg",
+
  gallery:[["assets/projects/72time/part-1.jpg", "상품 상단·배송안내 — 전세계 최저가 명품 쇼핑 히어로, 해외 배송 배너, 3차 정품 감정 프로세스와 상품 관련 안내", "slice-first"],
  ["assets/projects/72time/part-2.jpg", "배송/통관·취소/반품/교환 — 8단계 정품 검수, 반품 비용과 올바른/잘못된 포장 예시", "slice-mid"],
  ["assets/projects/72time/part-3.jpg", "구매 전·반품/교환 체크포인트 — 불량으로 보기 어려운 사례와 소재 및 마감 안내", "slice-mid"],
@@ -1758,7 +1770,7 @@ PROJECTS.sort(function(a,b){
 var rowsEl=document.getElementById('rows');
 rowsEl.innerHTML = PROJECTS.map(function(p){
   return '<button class="row" data-cat="'+p.cat+'" data-open="'+p.id+'">'+
-    '<span class="r-ico"><img src="'+(p.thumb||p.gallery[0][0])+'" alt="" loading="lazy"></span>'+
+    '<span class="r-ico"><img src="'+(p.thumb||p.gallery[0][0])+'" alt="" loading="eager" decoding="async"></span>'+
     '<span class="r-name">'+p.name+(p.ai?'<span class="ai-tag">Gemini</span>':(p.badge?'<span class="ai-tag">'+p.badge+'</span>':''))+'</span>'+
     '<span class="r-desc">'+p.period+' · '+p.when+' — '+p.card+'</span>'+
     '<span class="r-arrow">→</span></button>';
@@ -1848,7 +1860,7 @@ function openCase(id){
       if(/\.mp4$/.test(g[0])){
         return '<figure class="is-mobile is-video"><div class="g-frame g-video"><video src="'+g[0]+'" poster="'+g[0].replace(/\.mp4$/,'-poster.jpg')+'" autoplay muted loop playsinline preload="metadata" aria-label="'+g[1]+'"></video></div>'+(figCap?'<figcaption>'+figCap+'</figcaption>':'')+'</figure>';
       }
-      return '<figure'+(cls?' class="'+cls.trim()+'"':'')+'><button class="g-frame'+(mob?' is-mobile':'')+'" type="button" data-zoom="'+g[0]+'" data-cap="'+g[1]+'" aria-label="이미지 크게 보기: '+g[1]+'"><img src="'+g[0]+'" alt="'+g[1]+'" loading="lazy"></button>'+(figCap?'<figcaption>'+figCap+'</figcaption>':'')+'</figure>';
+      return '<figure'+(cls?' class="'+cls.trim()+'"':'')+'><button class="g-frame'+(mob?' is-mobile':'')+'" type="button" data-zoom="'+g[0]+'" data-cap="'+g[1]+'" aria-label="이미지 크게 보기: '+g[1]+'"><img src="'+g[0]+'" alt="'+g[1]+'" loading="eager" decoding="async"></button>'+(figCap?'<figcaption>'+figCap+'</figcaption>':'')+'</figure>';
     }).join('')+'</div>';
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){
     dlgBody.querySelectorAll('video').forEach(function(v){v.removeAttribute('autoplay');v.pause();v.controls=true;});

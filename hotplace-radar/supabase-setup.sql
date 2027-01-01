@@ -507,3 +507,132 @@ begin
     exception when undefined_object then null; end;
   end loop;
 end $$;
+
+-- ── 카카오 로그인 (Supabase Auth 카카오 프로바이더) ──
+-- 동의항목 = 회원가입 항목과 일치: 프로필 닉네임·이름·카카오계정(이메일)·성별·연령대 필수.
+-- 프로필 사진은 수집하지 않으므로 동의항목에서 요청하지 않는다.
+-- 결혼 유무·자녀·사는 지역(필수), 관심 지역·관심사(선택)는 가입 완료 단계에서 직접 입력.
+-- 카카오 회원은 hr_members에 provider='kakao'로 저장되고 어드민 회원 목록에 함께 보인다.
+alter table public.hr_members add column if not exists provider text not null default 'password';
+alter table public.hr_members add column if not exists kakao_id text;
+alter table public.hr_members add column if not exists supabase_user_id uuid;
+alter table public.hr_members add column if not exists nickname text not null default '';
+create unique index if not exists hr_members_kakao_id on public.hr_members(kakao_id) where kakao_id is not null;
+create unique index if not exists hr_members_supabase_user on public.hr_members(supabase_user_id) where supabase_user_id is not null;
+
+-- hr_member_json에 provider 포함 (기존 함수 교체)
+create or replace function public.hr_member_json(m public.hr_members) returns jsonb
+language sql stable security definer set search_path=public as $$
+  select jsonb_build_object(
+    'id',m.id,'username',m.username,'name',m.name,'email',m.email,'gender',m.gender,
+    'marital',m.marital,'child_count',m.child_count,'child_ages',m.child_ages,
+    'age_group',m.age_group,'home_region',m.home_region,
+    'interest_regions',m.interest_regions,'interests',m.interests,
+    'onboarded',m.onboarded,'created_at',m.created_at,'provider',m.provider)
+$$;
+revoke execute on function public.hr_member_json(public.hr_members) from public,anon,authenticated;
+
+-- 현재 Supabase Auth 사용자의 카카오 identity (내부용)
+create or replace function public.hr_kakao_identity() returns jsonb
+language plpgsql security definer set search_path=public as $$
+declare uid uuid; ident jsonb; em text;
+begin
+  uid := auth.uid();
+  if uid is null then return null; end if;
+  select i.identity_data into ident from auth.identities i
+    where i.user_id=uid and i.provider='kakao' limit 1;
+  if ident is null then return null; end if;
+  select u.email into em from auth.users u where u.id=uid;
+  return jsonb_build_object('uid',uid,'kakao_id',ident->>'sub',
+    'email',coalesce(em, ident->>'email',''),
+    'nickname',coalesce(ident->>'nickname', ident->>'name',''));
+end $$;
+revoke execute on function public.hr_kakao_identity() from public,anon,authenticated;
+
+-- 카카오 로그인: 이미 가입한 카카오 회원이면 세션 토큰 발급, 아니면 needs_signup
+create or replace function public.hr_kakao_login() returns jsonb
+language plpgsql security definer set search_path=public as $$
+declare ident jsonb; m hr_members%rowtype; t uuid;
+begin
+  ident := hr_kakao_identity();
+  if ident is null then return jsonb_build_object('ok',false,'error','not_kakao'); end if;
+  select * into m from hr_members
+    where supabase_user_id=(ident->>'uid')::uuid or kakao_id=ident->>'kakao_id'
+    limit 1;
+  if not found then
+    if coalesce(ident->>'email','')<>'' and exists(
+      select 1 from hr_members where lower(email)=lower(ident->>'email')) then
+      return jsonb_build_object('ok',false,'error','email_taken');
+    end if;
+    return jsonb_build_object('ok',false,'needs_signup',true);
+  end if;
+  update hr_members set supabase_user_id=(ident->>'uid')::uuid,
+    nickname=coalesce(nullif(ident->>'nickname',''),nickname), updated_at=now()
+    where id=m.id returning * into m;
+  insert into hr_member_sessions(member_id) values(m.id) returning token into t;
+  return jsonb_build_object('ok',true,'token',t::text,'member',hr_member_json(m));
+end $$;
+
+-- 카카오 가입 완료: 필수 맞춤 항목 + 약관·개인정보 동의 후 회원 생성
+create or replace function public.hr_kakao_signup(
+  name text, email text, gender text, marital text, child_count int, child_ages text,
+  age_group text, home_region text, interest_regions jsonb, interests jsonb,
+  terms_agreed boolean, privacy_agreed boolean)
+returns jsonb language plpgsql security definer set search_path=public as $$
+declare ident jsonb; m hr_members%rowtype; t uuid; uname text;
+begin
+  ident := hr_kakao_identity();
+  if ident is null then return jsonb_build_object('ok',false,'error','not_kakao'); end if;
+  if not coalesce(terms_agreed,false) or not coalesce(privacy_agreed,false) then
+    return jsonb_build_object('ok',false,'error','terms_required'); end if;
+  if coalesce(trim(name),'')='' then
+    return jsonb_build_object('ok',false,'error','invalid_name'); end if;
+  if email is null or email !~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$' then
+    return jsonb_build_object('ok',false,'error','invalid_email'); end if;
+  select * into m from hr_members
+    where supabase_user_id=(ident->>'uid')::uuid or kakao_id=ident->>'kakao_id' limit 1;
+  if found then
+    insert into hr_member_sessions(member_id) values(m.id) returning token into t;
+    return jsonb_build_object('ok',true,'token',t::text,'member',hr_member_json(m));
+  end if;
+  if exists(select 1 from hr_members where lower(hr_members.email)=lower(hr_kakao_signup.email)) then
+    return jsonb_build_object('ok',false,'error','email_taken'); end if;
+  uname := 'kakao_' || substr(md5(ident->>'kakao_id'),1,12);
+  insert into hr_members(username,password_hash,name,email,gender,marital,child_count,child_ages,
+      age_group,home_region,interest_regions,interests,terms_agreed_at,privacy_agreed_at,
+      provider,kakao_id,supabase_user_id,nickname)
+    values(uname,crypt(encode(gen_random_bytes(24),'hex'),gen_salt('bf')),
+      trim(name),trim(email),coalesce(gender,''),coalesce(marital,''),
+      greatest(0,least(9,coalesce(child_count,0))),coalesce(child_ages,''),
+      coalesce(age_group,''),coalesce(home_region,''),
+      case when jsonb_typeof(interest_regions)='array'
+        then (select coalesce(jsonb_agg(v),'[]'::jsonb) from (select v from jsonb_array_elements(interest_regions) v limit 3) s)
+        else '[]'::jsonb end,
+      case when jsonb_typeof(interests)='array' then interests else '[]'::jsonb end,
+      now(),now(),'kakao',ident->>'kakao_id',(ident->>'uid')::uuid,
+      coalesce(ident->>'nickname',''))
+    returning * into m;
+  insert into hr_member_sessions(member_id) values(m.id) returning token into t;
+  return jsonb_build_object('ok',true,'token',t::text,'member',hr_member_json(m));
+exception when unique_violation then
+  return jsonb_build_object('ok',false,'error','email_taken');
+end $$;
+
+-- 회원 탈퇴: 개인 데이터는 FK cascade로 함께 삭제
+create or replace function public.hr_member_delete(token text) returns boolean
+language plpgsql security definer set search_path=public as $$
+declare mid uuid;
+begin
+  mid := hr_member_id_of(token);
+  if mid is null then return false; end if;
+  delete from hr_members where id=mid;
+  return true;
+end $$;
+
+revoke execute on function public.hr_kakao_login(),
+  public.hr_kakao_signup(text,text,text,text,int,text,text,text,jsonb,jsonb,boolean,boolean)
+  from public,anon;
+grant execute on function public.hr_kakao_login(),
+  public.hr_kakao_signup(text,text,text,text,int,text,text,text,jsonb,jsonb,boolean,boolean)
+  to authenticated;
+grant execute on function public.hr_member_delete(text) to anon,authenticated;

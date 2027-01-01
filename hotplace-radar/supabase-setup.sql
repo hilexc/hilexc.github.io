@@ -1,4 +1,4 @@
--- 핫플 레이더 Supabase 백엔드 (우리집 캘린더와 같은 프로젝트에 hr_* 표 추가)
+-- 핫플 레이더 Supabase 백엔드 (핫플 레이더 전용 프로젝트 hotplace-radar에 hr_* 표 추가)
 -- Supabase 대시보드 > SQL Editor > New query 에 전체 붙여넣고 Run. 여러 번 실행해도 안전합니다.
 -- 잠금 구조: 개인 데이터 표(hr_profile, hr_card_state, hr_region_favorites, hr_routes)는
 -- 익명 직접 접근을 차단하고, 어드민 비밀번호로 잠금을 해제해 받은 세션 토큰 RPC로만 읽고 쓴다.
@@ -10,7 +10,7 @@
 -- hr_member_reset_password(토큰) 또는 어드민이 hr_admin_reset_member_password로 처리한다.
 -- 공개 데이터 표(hr_influencers, hr_candidates, hr_cards, hr_popup_meta, hr_kids_meta,
 -- hr_collection_jobs)는 기존대로 anon 읽기·쓰기를 유지한다(Space 동기화 호환, 잠금 대상 아님).
-create extension if not exists pgcrypto;
+create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists public.hr_influencers (
   id bigint primary key, handle text not null unique, name text not null default '',
@@ -74,7 +74,7 @@ create table if not exists public.hr_sessions (
 
 -- 어드민 비밀번호 확인/변경은 해시를 노출하지 않는 RPC로만
 create or replace function public.hr_admin_login(pw text) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare r hr_admin_settings%rowtype;
 begin
   select * into r from hr_admin_settings where id=1;
@@ -87,7 +87,7 @@ begin
   return false;
 end $$;
 create or replace function public.hr_admin_change_password(old_pw text,new_pw text) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 begin
   if not hr_admin_login(old_pw) then return false; end if;
   update hr_admin_settings set password_hash=crypt(new_pw,gen_salt('bf')),updated_at=now() where id=1;
@@ -98,7 +98,7 @@ grant execute on function public.hr_admin_login(text), public.hr_admin_change_pa
 -- ── 비밀번호 잠금: 잠금 비밀번호 = 어드민 비밀번호(별도 비밀번호 없음) ──
 -- hr_unlock은 hr_admin_login과 실패 카운트·5회 실패 5분 잠금을 공유한다.
 create or replace function public.hr_unlock(pw text) returns text
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare r hr_admin_settings%rowtype; t uuid;
 begin
   delete from hr_sessions where expires_at<=now();
@@ -114,14 +114,14 @@ begin
   return null;
 end $$;
 create or replace function public.hr_lock_check(token text) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 begin
   return exists(select 1 from hr_sessions
     where hr_sessions.token=hr_lock_check.token::uuid and expires_at>now());
 exception when invalid_text_representation then return false;
 end $$;
 create or replace function public.hr_lock_revoke(token text) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 begin
   delete from hr_sessions where hr_sessions.token=hr_lock_revoke.token::uuid;
   return found;
@@ -129,7 +129,7 @@ exception when invalid_text_representation then return false;
 end $$;
 -- 개인 데이터 전체 읽기: 토큰이 무효면 null
 create or replace function public.hr_personal_get(token text) returns jsonb
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 begin
   if not hr_lock_check(token) then return null; end if;
   return jsonb_build_object(
@@ -140,7 +140,7 @@ begin
 end $$;
 -- 개인 데이터 쓰기: kind별 payload, updated_at은 서버 now()로 갱신. 토큰이 무효면 false
 create or replace function public.hr_personal_put(token text, kind text, payload jsonb) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 begin
   if not hr_lock_check(token) then return false; end if;
   if kind='profile' then
@@ -227,7 +227,7 @@ create table if not exists public.hr_password_resets (
 
 -- 회원 공개 정보(해시 제외) JSON. 내부용이라 anon 실행 권한을 주지 않는다.
 create or replace function public.hr_member_json(m public.hr_members) returns jsonb
-language sql stable security definer set search_path=public as $$
+language sql stable security definer set search_path=public,extensions as $$
   select jsonb_build_object(
     'id',m.id,'username',m.username,'name',m.name,'email',m.email,'gender',m.gender,
     'marital',m.marital,'child_count',m.child_count,'child_ages',m.child_ages,
@@ -238,7 +238,7 @@ $$;
 revoke execute on function public.hr_member_json(public.hr_members) from public,anon,authenticated;
 
 create or replace function public.hr_member_check_username(username text) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 begin
   if username is null or username !~ '^[A-Za-z0-9_]{4,20}$' then return false; end if;
   return not exists(select 1 from hr_members where lower(hr_members.username)=lower(hr_member_check_username.username));
@@ -248,7 +248,7 @@ create or replace function public.hr_member_signup(
   username text, pw text, name text, email text, gender text, marital text,
   child_count int, child_ages text, age_group text, home_region text,
   interest_regions jsonb, interests jsonb, terms_agreed boolean, privacy_agreed boolean)
-returns jsonb language plpgsql security definer set search_path=public as $$
+returns jsonb language plpgsql security definer set search_path=public,extensions as $$
 declare m hr_members%rowtype; t uuid;
 begin
   if not coalesce(terms_agreed,false) or not coalesce(privacy_agreed,false) then
@@ -283,7 +283,7 @@ exception when unique_violation then
 end $$;
 
 create or replace function public.hr_member_login(username text, pw text) returns jsonb
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare m hr_members%rowtype; t uuid;
 begin
   delete from hr_member_sessions where expires_at<=now();
@@ -303,7 +303,7 @@ begin
 end $$;
 
 create or replace function public.hr_member_logout(token text) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 begin
   delete from hr_member_sessions where hr_member_sessions.token=hr_member_logout.token::uuid;
   return found;
@@ -312,7 +312,7 @@ end $$;
 
 -- 토큰 -> 회원 id (내부용)
 create or replace function public.hr_member_id_of(token text) returns uuid
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare mid uuid;
 begin
   select member_id into mid from hr_member_sessions
@@ -324,7 +324,7 @@ revoke execute on function public.hr_member_id_of(text) from public,anon,authent
 
 -- 내 회원 정보 + 개인 데이터 전체. 토큰이 무효면 null (hr_personal_get과 같은 모양 + member)
 create or replace function public.hr_member_me(token text) returns jsonb
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare mid uuid; m hr_members%rowtype;
 begin
   mid:=hr_member_id_of(token);
@@ -348,7 +348,7 @@ end $$;
 
 -- 회원 개인 데이터 쓰기: kind/payload는 hr_personal_put과 동일. 토큰이 무효면 false
 create or replace function public.hr_member_personal_put(token text, kind text, payload jsonb) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare mid uuid;
 begin
   mid:=hr_member_id_of(token);
@@ -393,7 +393,7 @@ end $$;
 -- 비밀번호 찾기 요청: 아이디+이메일이 맞으면 재설정 토큰을 기록한다.
 -- 메일 발송 연동 전이라 email_sent=false를 정직하게 돌려준다(토큰 원문은 반환하지 않음).
 create or replace function public.hr_member_request_reset(username text, email text) returns jsonb
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare m hr_members%rowtype; raw text;
 begin
   select * into m from hr_members
@@ -408,7 +408,7 @@ end $$;
 
 -- 메일 링크 토큰으로 재설정(발송 연동 후 사용). 성공 시 기존 세션 전부 만료.
 create or replace function public.hr_member_reset_password(reset_token text, new_pw text) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare r hr_password_resets%rowtype;
 begin
   if new_pw is null or length(new_pw)<8 then return false; end if;
@@ -426,7 +426,7 @@ end $$;
 -- 어드민 회원 목록(Space 어드민·웹 어드민 팝업 공용): 어드민 비밀번호 확인 후에만.
 -- 비밀번호 해시는 포함하지 않는다. 실패 시 null.
 create or replace function public.hr_admin_list_members(pw text) returns jsonb
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 begin
   if not hr_admin_login(pw) then return null; end if;
   return coalesce((select jsonb_agg(x order by x->>'created_at' desc) from (
@@ -442,7 +442,7 @@ end $$;
 
 -- 어드민이 회원 비밀번호를 직접 재설정(메일 발송 연동 전 재설정 경로)
 create or replace function public.hr_admin_reset_member_password(pw text, username text, new_pw text) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare mid uuid;
 begin
   if new_pw is null or length(new_pw)<8 then return false; end if;
@@ -522,7 +522,7 @@ create unique index if not exists hr_members_supabase_user on public.hr_members(
 
 -- hr_member_json에 provider 포함 (기존 함수 교체)
 create or replace function public.hr_member_json(m public.hr_members) returns jsonb
-language sql stable security definer set search_path=public as $$
+language sql stable security definer set search_path=public,extensions as $$
   select jsonb_build_object(
     'id',m.id,'username',m.username,'name',m.name,'email',m.email,'gender',m.gender,
     'marital',m.marital,'child_count',m.child_count,'child_ages',m.child_ages,
@@ -534,7 +534,7 @@ revoke execute on function public.hr_member_json(public.hr_members) from public,
 
 -- 현재 Supabase Auth 사용자의 카카오 identity (내부용)
 create or replace function public.hr_kakao_identity() returns jsonb
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare uid uuid; ident jsonb; em text;
 begin
   uid := auth.uid();
@@ -551,7 +551,7 @@ revoke execute on function public.hr_kakao_identity() from public,anon,authentic
 
 -- 카카오 로그인: 이미 가입한 카카오 회원이면 세션 토큰 발급, 아니면 needs_signup
 create or replace function public.hr_kakao_login() returns jsonb
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare ident jsonb; m hr_members%rowtype; t uuid;
 begin
   ident := hr_kakao_identity();
@@ -578,7 +578,7 @@ create or replace function public.hr_kakao_signup(
   name text, email text, gender text, marital text, child_count int, child_ages text,
   age_group text, home_region text, interest_regions jsonb, interests jsonb,
   terms_agreed boolean, privacy_agreed boolean)
-returns jsonb language plpgsql security definer set search_path=public as $$
+returns jsonb language plpgsql security definer set search_path=public,extensions as $$
 declare ident jsonb; m hr_members%rowtype; t uuid; uname text;
 begin
   ident := hr_kakao_identity();
@@ -620,7 +620,7 @@ end $$;
 
 -- 회원 탈퇴: 개인 데이터는 FK cascade로 함께 삭제
 create or replace function public.hr_member_delete(token text) returns boolean
-language plpgsql security definer set search_path=public as $$
+language plpgsql security definer set search_path=public,extensions as $$
 declare mid uuid;
 begin
   mid := hr_member_id_of(token);
